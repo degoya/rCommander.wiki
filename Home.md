@@ -65,6 +65,5 @@ written in Rust. It is built for Windows first; Linux and macOS are planned afte
 
 ## Status
 
-Milestones and their state are in the repository's
-[ROADMAP.md](https://github.com/degoya/rCommander/blob/main/ROADMAP.md), what each release changed
-in its [CHANGELOG.md](https://github.com/degoya/rCommander/blob/main/CHANGELOG.md).
+What each release changed is in the repository's
+[CHANGELOG.md](https://github.com/degoya/rCommander/blob/main/CHANGELOG.md).
