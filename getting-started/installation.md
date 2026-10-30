@@ -5,10 +5,9 @@
 ## Download
 
 Every release is on [GitHub Releases](https://github.com/degoya/rCommander/releases), and the
-current one on [rcommander.net](https://rcommander.net). rCommander ships as a portable zip for
-Windows x64: unpack it anywhere and start `rcommander.exe`. No installer and no administrator
-rights are needed. The archive carries a `VERSION.txt` that names the version and the build
-profile.
+current one on [rcommander.net](https://rcommander.net). rCommander ships portable for Windows,
+Linux and macOS: no installer and no administrator rights are needed. Each archive carries a
+`VERSION.txt` that names the version and the build profile.
 
 - **Windows x64:** `rcommander-<version>-windows-x64.zip` - unpack it anywhere and start
   `rcommander.exe`.

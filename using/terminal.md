@@ -5,6 +5,13 @@
 Each panel shows **either** its files **or** one of its terminals. Switching is one key, Ctrl+Ö
 (as in VS Code on a German keyboard), and switching back keeps the terminal running.
 
+The terminal keys sit on a **physical key**, not on a character: Ctrl+Ö is the key right of L.
+On a US keyboard the same key is **Ctrl+;**, on a Spanish one **Ctrl+Ñ**; Ctrl+Ä is the key next
+to it (Ctrl+' on US, Ctrl+´ on Spanish). The toggle and the new terminal also sit on the key
+left of 1: **Ctrl+`** on US, Ctrl+^ on German, **Ctrl+²** on a French keyboard (where the key right
+of L is M, and Ctrl+M stays Multi-Rename). They stay on that key when you switch the keyboard
+layout, and the menus and the command palette show what your layout prints on it.
+
 ## Switching
 
 - **Ctrl+Ö** switches the active panel to a terminal in the folder the panel shows, and back to
@@ -12,8 +19,8 @@ Each panel shows **either** its files **or** one of its terminals. Switching is 
   (`\\wsl.localhost\<distribution>\...`) that distribution's shell; after that it returns to the
   same running shell while the panel stays on that shell's system. When the panel has moved to
   another system (from `C:` into a WSL share, or into another distribution), it opens a fitting
-  shell beside the first one. On a US keyboard the same key is **Ctrl+`**; both work.
-- **Ctrl+Shift+Ö** (Ctrl+Shift+`) starts a new terminal and lets you choose the shell: a numbered
+  shell beside the first one. On a US keyboard it is **Ctrl+;**; the key left of 1 (Ctrl+`, Ctrl+^, Ctrl+²) works too.
+- **Ctrl+Shift+Ö** (Ctrl+Shift+; or Ctrl+Shift+` on a US keyboard) starts a new terminal and lets you choose the shell: a numbered
   list where 1-9 or Enter starts one and Esc cancels. It works from the file list; with only one
   shell installed it starts that one. On a server panel there is nothing to choose: the new
   terminal is a shell on that server.

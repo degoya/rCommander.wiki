@@ -61,7 +61,6 @@ written in Rust. It is built for Windows first; Linux and macOS are planned afte
 
 - No remote desktop (RDP, VNC).
 - No Total Commander plugins (WCX, WDX, WFX, WLX) before 1.0.
-- No languages other than English before the end of the beta.
 
 ## Status
 

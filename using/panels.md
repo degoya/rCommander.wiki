@@ -16,8 +16,8 @@
 - **A `..` row** heads every folder that has a parent, as in Total Commander: Enter on it goes up,
   and after going up the cursor stands on the folder you came from.
 - **The window remembers** its size, position and whether it was maximized.
-- **A terminal in the panel:** Ctrl+Ö switches a panel to a shell in its folder and back; see
-  [Terminal](terminal).
+- **A terminal in the panel:** Ctrl+Ö / Ctrl+; switches a panel to a shell in its folder and
+  back; see [Terminal](terminal).
 - **An AI assistant can drive the panels** through the MCP server inside the app (the status bar
   shows its address); an assistant's `navigate` moves the panel you are looking at. See
   [MCP server](mcp).
@@ -44,7 +44,8 @@ Each panel has its own view and sort order.
   the same for both panels and are kept across restarts.
 - **The divider between the panels:** drag the gap between them to share the width differently
   (each panel keeps at least a usable width); a double click puts it back in the middle. The
-  share is kept across restarts. While a terminal fills both panels (Ctrl+Ä) there is no divider.
+  share is kept across restarts. While a terminal fills both panels (Ctrl+Ä / Ctrl+') there is no
+  divider.
 - **Every other row is lightly tinted** so the eye keeps its line; the cursor and marked files
   always show their own colour. Turn it off under Settings, *Appearance*, *Alternate row
   colours*.
@@ -574,7 +575,8 @@ works as on a local drive:
   ([resume](connections#transfers)). A target with a drive or a share (`D:\`, `\\nas\share`)
   typed or offered in the dialog of a server panel is a place on this machine.
 - **New folder (F7), rename and delete** work on the server through the background queue.
-- **Ctrl+Ö** opens a [terminal on an SSH server](terminal#ssh-terminals), in the panel's folder.
+- **Ctrl+Ö / Ctrl+;** opens a [terminal on an SSH server](terminal#ssh-terminals), in the panel's
+  folder.
 - **The command line** runs a line on an SSH server in the *Run a command* dialog.
 - **Ctrl+Shift+F** closes the server connection.
 - **When the server fails** - no rights, a lost connection, no answer in time - the panel shows

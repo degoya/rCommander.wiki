@@ -14,6 +14,11 @@ name, also the ones without a key.
 These are the standard keys. **Settings > Keyboard > Shortcuts** changes, adds or removes any of
 them; the menus, the context menus and the command palette then show your keys.
 
+A key written like **Ctrl+Ö / Ctrl+;** is one key, named by where it sits: the key right of L
+is Ctrl+Ö on a German keyboard, Ctrl+; on a US one and Ctrl+Ñ on a Spanish one, also after
+you switch the layout; **Ctrl+^ / Ctrl+`** is the key left of 1 (Ctrl+² on a French keyboard).
+The menus and the palette show what your layout prints on it.
+
 ## Keys of the panels
 
 While the active panel shows its files; a terminal keeps every key but the ones marked.
@@ -57,9 +62,9 @@ While the active panel shows its files; a terminal keeps every key but the ones 
 | Ctrl+F4 | Sort by extension (again: reverse) | `panel.sort` |
 | Ctrl+F5 | Sort by date (again: reverse) | `panel.sort` |
 | Ctrl+F6 | Sort by size (again: reverse) | `panel.sort` |
-| Ctrl+Ö, Ctrl+\` | Switch between file list and terminal (also in a terminal) | `panel.toggle_terminal` |
-| Ctrl+Shift+Ö, Ctrl+Shift+\` | New terminal, with a shell choice | `terminal.open` |
-| Ctrl+Ä, Ctrl+' | Terminal over the whole window width, and back (also in a terminal) | `terminal.maximize` |
+| Ctrl+Ö / Ctrl+;, Ctrl+^ / Ctrl+\` | Switch between file list and terminal (also in a terminal) | `panel.toggle_terminal` |
+| Ctrl+Shift+Ö / Ctrl+Shift+;, Ctrl+Shift+^ / Ctrl+Shift+\` | New terminal, with a shell choice | `terminal.open` |
+| Ctrl+Ä / Ctrl+' | Terminal over the whole window width, and back (also in a terminal) | `terminal.maximize` |
 | Ctrl+Alt+V | Paste the clipboard's image into the terminal as a file path (also in a terminal) | `terminal.paste_image` |
 | Ctrl+S | Quick filter | `panel.filter` |
 | Ctrl+Shift+S | Quick filter: the last filter again | `panel.filter` |
@@ -319,12 +324,11 @@ The table is `crates/rc-engine/keymap/tc.json`; a test holds it against the keym
 
 | Key | Why |
 | --- | --- |
-| Ctrl+Ö | The terminal toggle, as VS Code on a German layout (owner 2026-10-17); Total Commander has no terminal panel |
-| Ctrl+\` | The same key as Ctrl+Ö on a US layout (VK_OEM_3) |
-| Ctrl+Shift+Ö | A new terminal with a shell choice, beside the toggle |
-| Ctrl+Shift+\` | The same key as Ctrl+Shift+Ö on a US layout |
-| Ctrl+Ä | The active terminal over the whole window width and back, beside the toggle (owner 2026-10-18) |
-| Ctrl+' | The same key as Ctrl+Ä on a US layout (VK_OEM_7) |
+| Ctrl+Ö / Ctrl+; | The terminal toggle on the key right of L, wherever the layout puts it: Ctrl+Ö on a German keyboard as in VS Code (owner 2026-10-17), Ctrl+; on a US one, Ctrl+Ñ on a Spanish one (owner 2026-10-29); Total Commander has no terminal panel |
+| Ctrl+^ / Ctrl+\` | The toggle also on the key left of 1, wherever the layout puts it: Ctrl+\` on a US keyboard as in VS Code, Ctrl+² on a French AZERTY one, where the key right of L is M and Ctrl+M stays Multi-Rename (owner 2026-10-29), Ctrl+^ on a German one, Ctrl+º on a Spanish one |
+| Ctrl+Shift+Ö / Ctrl+Shift+; | A new terminal with a shell choice, on the toggle's key |
+| Ctrl+Shift+^ / Ctrl+Shift+\` | A new terminal with a shell choice on the key left of 1 too |
+| Ctrl+Ä / Ctrl+' | The active terminal over the whole window width and back, on the key beside the toggle's: Ctrl+Ä on a German keyboard (owner 2026-10-18), Ctrl+' on a US one |
 | Ctrl+Shift+C | Copies the full paths of the selection; TC has the command (cm_CopyFullNamesToClip) without a default key |
 | Ctrl+Shift+P | The command palette, as VS Code: every command by name, also the ones without a key |
 
@@ -506,8 +510,8 @@ progress window sends the running job to the background, where the queue window 
 | Shift+PgUp / Shift+PgDn, mouse wheel | Scroll back through the terminal's history |
 | 1-9, Enter / Esc (in the shell choice) | Start a shell / cancel |
 
-Every other key goes to the shell; only the terminal toggle (Ctrl+Ö, Ctrl+` on a US keyboard),
-the terminal over the whole window (Ctrl+Ä, Ctrl+') and the list of the terminal's sessions
+Every other key goes to the shell; only the terminal toggle (Ctrl+Ö or Ctrl+^, Ctrl+; or Ctrl+` on
+a US keyboard, Ctrl+² on a French one), the terminal over the whole window (Ctrl+Ä, Ctrl+') and the list of the terminal's sessions
 (Ctrl+Shift+A) leave it.
 
 ### Function-key bar and mouse
