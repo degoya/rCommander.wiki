@@ -385,6 +385,14 @@ got in, never a secret. When a stored secret is needed and the vault is locked, 
 for the master password; an assistant's call is refused with *vault locked* instead and never
 unlocks it.
 
+**Upper and lower case.** An SFTP server on Windows or macOS takes `Data` and `data` for one name,
+one on Linux for two. rCommander finds out once when it opens the server's files, by looking at
+the home folder under its own name and in the other case - it writes nothing. Where case does not
+count, copying `Data` into `data\sub` is refused as a copy into itself, and renaming `a.txt` to
+`A.TXT` goes through a temporary name, so the new case sticks. *Upper and lower case on SFTP
+servers* (Settings, page *Transfers*, *Detect for each server*) sets it for every server instead,
+where the check guesses wrong - for connections made after the change.
+
 **When it fails**, the answer says why:
 
 | Message | Meaning |

@@ -19,6 +19,11 @@ is Ctrl+Ö on a German keyboard, Ctrl+; on a US one and Ctrl+Ñ on a Spanish one
 you switch the layout; **Ctrl+^ / Ctrl+`** is the key left of 1 (Ctrl+² on a French keyboard).
 The menus and the palette show what your layout prints on it.
 
+On macOS **Cmd** does what Ctrl does (Cmd+R refreshes, Cmd+Shift+P opens the palette; Ctrl still
+works), and the menus and the palette write the keys as the Mac does: Ctrl+Shift+F is ⇧⌘F.
+**Settings > Keyboard > Cmd works as Ctrl on macOS** turns that off: Cmd is left to the system and
+Ctrl shows as ⌃.
+
 ## Keys of the panels
 
 While the active panel shows its files; a terminal keeps every key but the ones marked.
@@ -436,7 +441,7 @@ The drive menu lists every drive, also those behind the drive bar's `»`.
 | F7, Ctrl+F | Search text (with or without case) or hex bytes |
 | F3 / Shift+F3 | Find next / previous |
 | Ctrl+G | Go to an offset (*rC*) |
-| Ctrl+C | Copy the selected text |
+| Ctrl+C, Ctrl+A | Copy the selected text, select all - also in the Markdown preview |
 | Num `+` / Num `-` (also `+`, `=` / `-`) | Zoom an image in / out |
 | Ctrl+`+` / Ctrl+`-` (also Ctrl+Num `+` / Ctrl+Num `-`, Ctrl+`=`), Ctrl+wheel | Text a step larger / smaller, 6 to 72 pt; an image zooms (*rC*) |
 | Ctrl+0 | Text back to the viewer font size; an image fits the window (*rC*) |

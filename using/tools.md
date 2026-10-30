@@ -107,6 +107,11 @@ other, and Esc closes the top one.
   between the preview and the text, as Total Commander's 5 does for HTML; 1 to 4, a search or an
   encoding key show the text. Settings, page *Appearance*, *Show Markdown files as a preview* off
   opens such files as text, and 5 still shows the preview.
+  - Select in the preview as in a browser: drag with the mouse, also across paragraphs, lists,
+    tables and code; **Shift**+click extends, a double click takes a word, a triple click a line.
+    **Ctrl+A** selects all, **Ctrl+C** copies the selection as plain text. Settings, page
+    *Appearance*, *Select and copy in the Markdown preview* off turns this off for the files
+    opened afterwards.
   - The file is never trusted: images are not loaded, only their alt text shows; HTML in the
     file is shown as text, never run; a link opens only on a click and only when it is `http`,
     `https` or `mailto`, in your browser or mail program. Any other link (`file:`,

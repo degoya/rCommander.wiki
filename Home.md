@@ -3,10 +3,11 @@
 ![rCommander](images/rcommander-logo.png)
 
 rCommander is a two-panel file manager in the tradition of Total Commander and Double Commander,
-written in Rust. It is built for Windows first; Linux and macOS are planned after the beta.
+written in Rust. It is built for Windows first; Linux and macOS packages ship with every release
+since 0.9.0.
 
-> **Early development.** Releases run on Windows. Every page marks a feature as *planned* until it
-> ships, so "planned" disappears feature by feature.
+> **Early development.** Releases run on Windows, Linux and macOS. Every page marks a feature as
+> *planned* until it ships, so "planned" disappears feature by feature.
 
 ## Start here
 
