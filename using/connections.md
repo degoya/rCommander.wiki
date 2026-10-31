@@ -64,7 +64,8 @@ narrow tree shows the names alone. The manager fills the window but for a margin
 FTPS (implicit TLS)), *Host*, *Port*, *User*, *Log in with* (*Password*, *Private key*, *SSH agent
 or Pageant*, *Keyboard-interactive*, *Anonymous*), *Password*, *Private key file* (**Browse...** opens
 Windows' file dialog in `~/.ssh`; with *Take the key file into the vault when saving*), *Key passphrase*, *Login script*, *Opens as* (*Files* or
-*Terminal*), *Start folder*, *Notes* and *Show in the drive bar*. *Save* checks every field and
+*Terminal*), *Start folder*, *Theme (light)* and *Theme (dark)* (see below), *Notes* and *Show in
+the drive bar*. *Save* checks every field and
 shows a problem at the field; nothing is saved while one is wrong - a name, user or start folder
 with a line break or another control character included. A save is all or nothing: when a part
 is refused - a key file that cannot be read, a wrong passphrase, a locked vault - the connection
@@ -76,6 +77,16 @@ user and secrets from a [shared credential](#shared-credentials) instead.
 alike: connect, check the host key, log in, disconnect; it shows the login method and the time it
 took, or why it failed. An SSH connection's form also shows its session - *No session open.*,
 *Connecting...* or *Connected, 2 channels open.* - with **Connect** or **Disconnect**.
+
+**Colours per connection:** *Theme (light)* and *Theme (dark)* give a connection a
+[theme](themes) of its own for each mode (*Default*: the window's theme). The panel that shows the
+connection - its list, headers and tab - and its SSH terminal draw in that theme, so you tell
+servers apart at a glance; the other panel, the menus and the dialogs keep the window's theme.
+Local and WSL terminals always use the window's theme. Only themes of the matching mode are
+offered; a theme you delete falls back to *Default*. **Settings > Appearance > Theme and window >
+Themes of the connections** turns the colours per connection off without forgetting them.
+Duplicate, the export and the import carry the two themes; an import into a rCommander that lacks
+the theme brings the connection in without one and says so.
 
 ## Opening a server
 
@@ -321,10 +332,10 @@ with passwords.
   with its own master password cannot be read; such a connection comes without one and asks you
   to enter it again. Total Commander's password scrambling is not encryption, so rCommander treats
   these passwords as secrets from the first byte: never shown, never logged.
-- **Colours and fonts:** the colours of Total Commander's *Configuration → Color* go to the
-  [Colours tab](settings) - those of the normal look to rCommander's light look,
-  those of Total Commander's dark mode to the dark look: text, background, second background,
-  cursor, cursor text and marked names. A colour Total Commander leaves at its default, and its
+- **Colours and fonts:** the colours of Total Commander's *Configuration → Color* go into your
+  [themes](themes) *Custom (light)* and *Custom (dark)*, which are then chosen for their mode -
+  those of the normal look to the light one, those of Total Commander's dark mode to the dark
+  one: text, background, second background, cursor, cursor text and marked names. A colour Total Commander leaves at its default, and its
   cursor when it follows the theme, stays as it is in rCommander. Its *Define colors by file type*
   rules are added after yours (a rule for the same mask is replaced where it stands); rules on a
   saved search filter are not imported, since rCommander colours by file mask only, and at most

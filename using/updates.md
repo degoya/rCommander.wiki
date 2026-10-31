@@ -26,6 +26,14 @@ say so - or, if you choose, when you quit or while it is idle.
 - Every archive is checked for its size and SHA-256 before it is unpacked.
 - The database is copied before the update.
 
+## Installed through a package manager
+
+When rCommander came through Homebrew, Scoop, winget, apt or dnf, that package manager updates it.
+rCommander still checks and shows a newer version, but it never installs it itself, reads the
+stable channel only, and *Install updates by themselves* is off: the page names the reason and
+the command instead (for example `scoop update rcommander`), with *Copy command*. See
+[Installation](installation#package-managers).
+
 ## Installing
 
 When an update is there, the status line says so. *Install* (on the notice or on the *Updates*

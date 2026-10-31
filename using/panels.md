@@ -49,15 +49,9 @@ Each panel has its own view and sort order.
 - **Every other row is lightly tinted** so the eye keeps its line; the cursor and marked files
   always show their own colour. Turn it off under Settings, *Appearance*, *Alternate row
   colours*.
-- **Your own colours**, as in Total Commander: Settings, *Appearance*, tab *Colours* sets, for
-  the light and the dark look each, the lists' text, background and second background, the
-  cursor in the active and in the other panel, the cursor's text, the colour of marked names and
-  the accent. Each has a swatch, *Choose...* - Windows' colour dialog, with the basic colours,
-  the spectrum and your custom colours -, its `#rrggbb` (empty: the look's own) and *Reset*; a
-  preview
-  under each look shows the list as it will be and warns when text gets hard to read (contrast
-  below 4.5:1). The colours apply to the panels and lists, never to the dialogs.
-- **Colours by file type:** below them, *Colours by file type* holds rules - a mask as for Num+
+- **Colours**: the panels draw with the colour theme of the light or the dark mode - see
+  [Themes](themes): built-in themes, your own ones and their editor.
+- **Colours by file type:** Settings, *Appearance*, tab *Themes*, below the themes, *Colours by file type* holds rules - a mask as for Num+
   (`*.exe;*.bat`, `*\` for folders, `|` before exclusions) with a colour for the light look and
   one for the dark (empty: the light one); *...* beside a colour opens the colour dialog for it.
   A name - and its extension in the full view - takes the colour of the first rule it matches;

@@ -316,8 +316,12 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `update.download` | The Updates page of the settings: Download | Download the offered version, kept only when its size and SHA-256 match the manifest |
 | `update.install` | The Updates page of the settings: Install and restart | Install the downloaded version and restart; the old one comes back if the new fails |
 | `update.status` | Shown: the Updates page of the settings and the notice in the status bar show it | Running version, channel, last check and its result, the offer with its notes, download and install state |
+| `theme.delete` | Delete at an own theme on the settings' Themes tab, while no mode draws with it | Delete an own colour theme; not a built-in one, nor the theme a mode draws with |
+| `theme.list` | Shown: the Themes tab of the settings' Appearance page lists every theme, the one of each mode chosen | The colour themes: id, name, mode (light or dark), built in or own, and whether it is the mode's theme |
+| `theme.save` | New, Duplicate, Rename, Import and the editor's Save on the settings' Themes tab | Save an own colour theme from the Themes tab's editor or import; never over a built-in one |
+| `theme.select` | OK or Apply after a theme was chosen for the light or the dark mode on the settings' Themes tab | Choose the colour theme of the light or the dark mode; the window draws with it at once |
 
-229 commands: 57 with a key, 9 in the command palette, 119 in a dialog, 9 asked by the window, 25 shown by it, 10 without a way in, each for the reason it gives.
+233 commands: 57 with a key, 9 in the command palette, 122 in a dialog, 9 asked by the window, 26 shown by it, 10 without a way in, each for the reason it gives.
 
 ## Total Commander
 

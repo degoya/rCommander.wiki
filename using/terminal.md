@@ -60,7 +60,8 @@ layout, and the menus and the command palette show what your layout prints on it
   only for now; the key can be changed in Settings > Keyboard > Shortcuts, and the feature
   switched off in Settings > Terminal.
 - **Scroll back** with Shift+Page Up / Page Down or the mouse wheel.
-- Colours follow rCommander's light or dark theme.
+- Colours follow the [theme](themes) of the light or dark mode: its text, background and sixteen
+  colours; a change of theme recolours open terminals.
 
 ## Panel and terminal in the same folder
 

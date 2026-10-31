@@ -8,6 +8,7 @@
 **Using rCommander**
 
 - [Panels](panels)
+- [Themes](themes)
 - [Connections](connections)
 - [Terminal](terminal)
 - [Archives](archives)

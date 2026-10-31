@@ -24,6 +24,47 @@ Linux and macOS: no installer and no administrator rights are needed. Each archi
 
 Every release lists its files with their SHA-256 in `SHA256SUMS`.
 
+## Package managers
+
+rCommander installs and updates through the usual package managers as well:
+
+| System | Install | Update |
+| --- | --- | --- |
+| macOS (Homebrew) | `brew install --cask degoya/rcommander/rcommander` | `brew upgrade rcommander` |
+| Linux (Homebrew) | `brew install degoya/rcommander/rcommander` | `brew upgrade rcommander` |
+| Windows (Scoop) | `scoop bucket add rcommander https://github.com/degoya/scoop-rcommander`, then `scoop install rcommander` | `scoop update rcommander` |
+| Windows (winget) | `winget install degoya.rCommander` | `winget upgrade degoya.rCommander` |
+| Debian, Ubuntu | the apt repository below, then `sudo apt install rcommander` | `sudo apt update && sudo apt install --only-upgrade rcommander` |
+| Fedora | the dnf repository below, then `sudo dnf install rcommander` | `sudo dnf upgrade --refresh rcommander` |
+
+winget lists rCommander once Microsoft has reviewed its first submission. The Homebrew cask
+installs the same not-notarised app as the zip, so the first start needs the right-click and
+*Open* described above.
+
+**apt** (Debian, Ubuntu), the repository signed with the key
+`56CC FFDA 649C C165 4735 8850 48F1 6D81 F44C B87E`:
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://degoya.github.io/rcommander-packages/rcommander-packages.asc | sudo tee /etc/apt/keyrings/rcommander-packages.asc > /dev/null
+curl -fsSL https://degoya.github.io/rcommander-packages/rcommander.sources | sudo tee /etc/apt/sources.list.d/rcommander.sources > /dev/null
+sudo apt update
+sudo apt install rcommander
+```
+
+**dnf** (Fedora):
+
+```bash
+sudo curl -fsSL -o /etc/yum.repos.d/rcommander.repo https://degoya.github.io/rcommander-packages/rcommander.repo
+sudo dnf install rcommander
+```
+
+The `.deb` and `.rpm` packages put rCommander into the start menu. Every release also carries them
+for download beside the archives.
+
+An installation through a package manager is updated by that package manager: rCommander never
+replaces it itself, and **Settings > Updates** shows the command to run, with *Copy command*.
+
 ## Updates
 
 rCommander checks for new versions by itself and installs a signed update on your word, or by

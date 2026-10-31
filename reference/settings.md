@@ -20,7 +20,8 @@ name an exported settings file carries.
 | Setting | Key | Values | Default | Description |
 | --- | --- | --- | --- | --- |
 | Language | `appearance.language` | One of Automatic (`auto`), English (`en`), Deutsch (`de`), Français (`fr`), Español (`es`) | Automatic | The language of menus, dialogs and messages. Automatic uses the language of Windows when rCommander has it, English otherwise. **Restart.** |
-| Theme | `appearance.theme` | One of System (`system`), Light (`light`), Dark (`dark`) | System | Light or dark; System follows Windows, also when it changes while rCommander runs. |
+| Theme | `appearance.theme` | One of System (`system`), Light (`light`), Dark (`dark`) | System | Light or dark; System follows Windows, also when it changes while rCommander runs. Each mode draws with its theme (Themes tab). |
+| Themes of the connections | `appearance.connection_themes` | On or off | On | A connection can have a theme of its own for each mode (in the connection manager): its panel - the list, the headers, the tabs - and its SSH terminal draw with it, so the servers are told apart at a glance. Off: every panel draws with the window's theme; the connections keep theirs. |
 | Show the function-key bar | `appearance.function_key_bar` | On or off | On | The row of F3 to F8 at the bottom of the window; the keys work either way. |
 | Menu bar | `appearance.menu_bar` | On or off | On | The menu bar at the top of the window, opened with Alt and a menu's underlined letter. Without it every command keeps its key and its row in the command palette (Ctrl+Shift+P). |
 | Mac look on macOS | `appearance.macos_look` | On or off | On | On: macOS's greys for light and dark mode with the accent chosen in System Settings, San Francisco and Menlo as fonts, and a transparent title bar over the window. Off: the look rCommander has on Windows and Linux, with the system's title bar. The menus stay in the system's menu bar either way. Only on macOS. **Restart.** |
@@ -38,10 +39,12 @@ name an exported settings file carries.
 | Viewer font | `viewer.font` | The name of an installed font | *empty* | The font of the viewer's text and hex views (F3, Quick View). Default is Cascadia Mono. |
 | Viewer font size | `viewer.font_size` | A whole number from 6 to 72 | 13 | In points, 6 to 72. Ctrl+wheel, Ctrl++ and Ctrl+- in the viewer change it for one window, or store it here when the setting below says so. |
 
-### Appearance > Colours
+### Appearance > Themes
 
 | Setting | Key | Values | Default | Description |
 | --- | --- | --- | --- | --- |
+| Theme of the light mode | `appearance.theme_light` | The id of a colour theme, built in (such as `fluent-dark`, `nord-light`) or the person's own; one of the other mode or none at all draws with Fluent | `fluent-light` | The colours rCommander draws with while the look is light, the terminals' included. |
+| Theme of the dark mode | `appearance.theme_dark` | The id of a colour theme, built in (such as `fluent-dark`, `nord-light`) or the person's own; one of the other mode or none at all draws with Fluent | `fluent-dark` | The colours rCommander draws with while the look is dark, the terminals' included. |
 | Light: Text | `appearance.colours.light.text` | A colour `#rrggbb`; empty for the look's own | *empty* | The names and the other text of the file lists, the tree and the panels. Empty: the look's own. |
 | Light: Background | `appearance.colours.light.background` | A colour `#rrggbb`; empty for the look's own | *empty* | The fill of the file lists, the tree and the panels. Empty: the look's own. |
 | Light: Second background | `appearance.colours.light.stripe` | A colour `#rrggbb`; empty for the look's own | *empty* | Every other row, while Alternate row colours (Lists) is on. Empty: the look's own tint. |
@@ -232,4 +235,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a proven update only the newest copy stays, and after these days it goes too. 0 keeps it for good. **Protected.** |
 
-138 settings on 11 pages: 30 protected, 4 taking effect at the next start.
+141 settings on 11 pages: 30 protected, 4 taking effect at the next start.
