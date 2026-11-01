@@ -12,6 +12,13 @@ background. Every theme is either light or dark.
 *System* follows Windows (or macOS) when it switches between light and dark, also while
 rCommander runs. A change takes effect at once, open terminals included; their text stays.
 
+Faster still: the command palette (Ctrl+Shift+P) has a row per theme and mode, such as
+*Theme (dark): Nord*, own themes included; the themes in use are marked, and choosing a row
+switches at once. **Settings > Keyboard > Shortcuts > Add key for a theme...** puts a theme on a
+key of its own: choose the theme (each named with its mode), *Record key*, then press the key. Such a key is changed, removed and
+reset like any other and works in the file list. When its theme is deleted, the row stays,
+marked *Theme deleted*, and the key says so instead of switching.
+
 Built-in themes, each in a light and a dark version:
 
 | Theme | Look |
@@ -60,6 +67,19 @@ The colours by file type stay on their own, below the themes in the same tab (se
 A server's panel and its SSH terminal can have a theme of their own, so that production and test
 machines look different: the fields *Theme (light)* and *Theme (dark)* of a connection in the
 connection manager (Ctrl+F). See [Connections](connections#the-connection-manager).
+
+## A theme per WSL distribution
+
+On Windows, **Settings > Appearance > Themes** has a section *WSL distributions*: each
+distribution of the drive bar gets a *light* and a *dark* theme, or *Default* for the window's.
+A panel on the distribution (`\\wsl.localhost\<distro>\...` or `\\wsl$\<distro>\...`), its tab and
+the distribution's WSL terminal draw with it; the other panel, menus and dialogs keep the
+window's theme. A change recolours open terminals.
+
+The switch **Themes of connections and WSL distributions** (tab *Theme and window*) turns both
+off: then everything draws in the window's theme, and the choices are kept. The choices travel
+with the settings export; a theme the importing machine lacks is left out, and the import says
+so.
 
 ## Sharing a theme
 

@@ -61,7 +61,9 @@ layout, and the menus and the command palette show what your layout prints on it
   switched off in Settings > Terminal.
 - **Scroll back** with Shift+Page Up / Page Down or the mouse wheel.
 - Colours follow the [theme](themes) of the light or dark mode: its text, background and sixteen
-  colours; a change of theme recolours open terminals.
+  colours; a change of theme recolours open terminals. A WSL terminal takes the theme of its
+  distribution and an SSH terminal that of its connection, when they have one (see
+  [Themes](themes#a-theme-per-wsl-distribution)).
 
 ## Panel and terminal in the same folder
 

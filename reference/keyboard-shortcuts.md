@@ -319,9 +319,9 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `theme.delete` | Delete at an own theme on the settings' Themes tab, while no mode draws with it | Delete an own colour theme; not a built-in one, nor the theme a mode draws with |
 | `theme.list` | Shown: the Themes tab of the settings' Appearance page lists every theme, the one of each mode chosen | The colour themes: id, name, mode (light or dark), built in or own, and whether it is the mode's theme |
 | `theme.save` | New, Duplicate, Rename, Import and the editor's Save on the settings' Themes tab | Save an own colour theme from the Themes tab's editor or import; never over a built-in one |
-| `theme.select` | OK or Apply after a theme was chosen for the light or the dark mode on the settings' Themes tab | Choose the colour theme of the light or the dark mode; the window draws with it at once |
+| `theme.select` | Command palette: a row per theme of each mode, such as Theme (dark): Nord - also OK or Apply after a theme was chosen on the settings' Themes tab, and a key of its own from the Shortcuts tab's Add key for a theme | Choose the colour theme of the light or the dark mode; the window draws with it at once |
 
-233 commands: 57 with a key, 9 in the command palette, 122 in a dialog, 9 asked by the window, 26 shown by it, 10 without a way in, each for the reason it gives.
+233 commands: 57 with a key, 10 in the command palette, 121 in a dialog, 9 asked by the window, 26 shown by it, 10 without a way in, each for the reason it gives.
 
 ## Total Commander
 
