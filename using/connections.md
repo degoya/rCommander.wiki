@@ -42,13 +42,25 @@ unique within a folder. A folder lists its folders, its connections, then its
 | F7 | New folder |
 | F2 | Rename |
 | F8, Del | Delete, after a question; a folder goes with everything in it and their stored secrets |
-| Space | Show the connection in the drive bar, or no longer |
-| Ctrl+X, Ctrl+V | Move: cut, choose a folder, paste; dragging with the mouse works too |
+| Space | Show the connection - or the folder - in the drive bar, or no longer |
+| Ctrl+Up, Ctrl+Down | Move the entry up or down among its neighbours (folders stay before connections) |
+| Ctrl+Left, Ctrl+Right | Outdent: out of its folder into the one that holds it; indent: into the folder just above it on the same level |
+| Shift+F10, the Menu key | The context menu of the entry at the cursor, as a right click |
+| Ctrl+X, Ctrl+V | Move: cut, choose a folder, paste |
 | A letter | Into the filter, which then has the keyboard |
 | Tab | On to the buttons under the tree, then the form |
 | Alt+O, Alt+M, Alt+U | *Open in panel*, *Terminal*, *Run command...* of the SSH server whose form shows, from anywhere in the manager; holding Alt underlines these letters on every button |
 
 Enter, Shift+Enter and Ctrl+Enter work in the filter too, on the row the cursor is on.
+
+**The toolbar** above the tree does the same with a click: *Rename*, *Up*, *Down*, *Outdent*,
+*Indent*, the star (*Show in the drive bar*) and *Delete*; a button that cannot act on the entry
+at the cursor is greyed out, and its tooltip names its key. A right click on an entry opens the
+same actions as a menu, with *New connection*, *New folder* and *Duplicate* besides.
+
+**Dragging** an entry shows where it lands: a line above or below a row puts it there, a folder
+lit up takes it in, and below the last row it goes to the end of the top level. Folders always
+stand before connections; leaving the tree with the pointer cancels the drag.
 
 **Duplicate** under the tree (or Shift+F5) copies the connection at the cursor: every field, its
 login script, the shared credential it uses and its own secrets, which are encrypted again for the
@@ -102,9 +114,11 @@ local drive (see [Panels](panels#server-panels)).
   these are for SSH servers.
 - **From the drive bar:** a click on a server shows it in that panel. The bar shows each server
   marked *Show in the drive bar* (Space in the tree) as a button of its own; by default those are
-  the connections at the top of the tree. Every folder at the top of the tree is one button too: it
-  opens the drive menu at its servers, marked or not, and in the menu each server stands under its
-  folder path. Alt+F1 and Alt+F2 list every server.
+  the connections at the top of the tree. A folder carries the star too: the folders at the top of
+  the tree have it by default, and a folder deeper down gets it with Space, the toolbar's star or
+  its *Show in the drive bar* switch. Each starred folder with servers in it is a button that opens
+  a list of only its servers, marked or not, right under the button, a subfolder's indented under
+  its name. Alt+F1 and Alt+F2 list every server.
 - **Typed:** the path bar's *Go to:* field takes `sftp://<connection name>/<path>` and
   `ftp://<connection name>/<path>` (also `ftps://`).
 - **Back where you were:** opening a server again returns to the folder the panel last showed

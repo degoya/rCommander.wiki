@@ -136,6 +136,7 @@ While the active panel shows its files; a terminal keeps every key but the ones 
 | Shift+Alt+F2 | Synchronize folders | `sync.open_dialog` |
 | Shift+F2 | Select the files that differ from the other panel | `compare.select_differences` |
 | Ctrl+Shift+Q | Queue of the file operations | `queue.window` |
+| Ctrl+Shift+W | Workspaces | `workspaces.manager` |
 
 ## Commands without a key
 
@@ -216,6 +217,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `mcp.answer` | Asked: the question of an MCP call waiting in the window | Answer the question of an MCP call waiting in the window: allow, allow for the session, or deny |
 | `mcp.revoke` | Command palette: *Take back what MCP may do without asking* | Take back every MCP call a person allowed for a session: the next one asks again |
 | `connections.set_favourite` | Space on a connection marks it for the drive bar (`connections.manager`) | Show a connection among the servers of the drive bar, or take it away |
+| `connections.set_folder_favourite` | Space on a folder, or its star in the toolbar, marks it for the drive bar (`connections.manager`) | Show a folder of the connection tree as a button of the drive bar, or take it away |
 | `ops.answer` | Asked: the question of a running job: a conflict or a failing file | Answer the question a job waits on: a conflict or a failing file |
 | `ops.cancel` | The progress window of a job the dialog started (`ops.dialog`) | Cancel a job; the file being written is removed |
 | `ops.copy` | The copy dialog (F5) runs it as ops.copy_to (`ops.dialog`) | Copy files and directories into a directory, as a queued job |
@@ -320,8 +322,17 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `theme.list` | Shown: the Themes tab of the settings' Appearance page lists every theme, the one of each mode chosen | The colour themes: id, name, mode (light or dark), built in or own, and whether it is the mode's theme |
 | `theme.save` | New, Duplicate, Rename, Import and the editor's Save on the settings' Themes tab | Save an own colour theme from the Themes tab's editor or import; never over a built-in one |
 | `theme.select` | Command palette: a row per theme of each mode, such as Theme (dark): Nord - also OK or Apply after a theme was chosen on the settings' Themes tab, and a key of its own from the Shortcuts tab's Add key for a theme | Choose the colour theme of the light or the dark mode; the window draws with it at once |
+| `workspaces.apply` | Command palette: a row per workspace, such as Workspace: Servers - also Enter or a double click in the workspaces window, the menu bar's Workspaces menu, and a key of its own from the Shortcuts tab's Add key for a workspace | Make both panels show a workspace: its tabs, the file list or a terminal (a shell may start), the active panel, the divider |
+| `workspaces.capture` | Insert or New: a new workspace of the panels as they are, named first; Take current state into the one at the cursor; also the menu's Save current state as (`workspaces.manager`) | Save what both panels show now as a new workspace, or over the panels of a stored one |
+| `workspaces.create` | No key: the window makes a workspace of the panels as they are (workspaces.capture); one from a whole spec is for agents over MCP | Save a new workspace: a name, what each panel shows, a theme for each mode |
+| `workspaces.delete` | Delete or F8 on a workspace, after a question (`workspaces.manager`) | Delete a workspace |
+| `workspaces.get` | Shown: the workspaces window's form shows the workspace at the cursor | One workspace: its name, what each panel shows, its themes, whether it is active |
+| `workspaces.list` | Shown: the workspaces window's list, the Workspaces menu and the palette's rows | The workspaces in their order, the one applied last marked active |
+| `workspaces.move` | Ctrl+Up and Ctrl+Down, or the arrow buttons, move the workspace at the cursor (`workspaces.manager`) | Give a workspace another place in the list |
+| `workspaces.rename` | F2 or Rename on the workspace at the cursor, the new name typed in the list (`workspaces.manager`) | Give a workspace another name |
+| `workspaces.update` | Save, or Apply with changes, stores the form: name, themes, active panel, split, tabs and terminals (`workspaces.manager`) | Change a workspace's name, panels or themes |
 
-233 commands: 57 with a key, 10 in the command palette, 121 in a dialog, 9 asked by the window, 26 shown by it, 10 without a way in, each for the reason it gives.
+244 commands: 58 with a key, 11 in the command palette, 127 in a dialog, 9 asked by the window, 28 shown by it, 11 without a way in, each for the reason it gives.
 
 ## Total Commander
 
@@ -349,6 +360,7 @@ The table is `crates/rc-engine/keymap/tc.json`; a test holds it against the keym
 | Ctrl+Shift+F | Disconnect from the FTP server | Closes whatever connection the active panel shows, SSH or FTP |
 | Ctrl+Shift+F5 | Create a shortcut (.lnk) | The dialog also makes symbolic links, hard links and junctions; .lnk stays the default |
 | Ctrl+Shift+A | List of the open tabs | While the panel shows its terminal it lists the terminal's sessions instead, and it works from inside a terminal too (RC-080-16) |
+| Ctrl+Shift+W | Close all tabs | The workspaces window (RC-100-68, owner 2026-11-01): both panels' tabs, views and terminals called up at once; closing all tabs is not planned |
 | Ctrl+Shift+Q | Quick View window | The queue window (RC-010-14): Ctrl+Q shows the Quick View in the other panel, and a separate Quick View window is not planned |
 | F10 | The menu bar | RCommander opens its menu bar with Alt, so F10 closes the open dialog as Escape does and quits without one (owner 2026-10-18, RC-080-17); the setting keys.f10 narrows or switches it off |
 
@@ -365,7 +377,6 @@ The table is `crates/rc-engine/keymap/tc.json`; a test holds it against the keym
 | Ctrl+F10 | Show all files | File filters are not planned yet (later) |
 | Ctrl+F11 | Show programs only | File filters are not planned yet (later) |
 | Ctrl+F12 | User-defined file filter | File filters are not planned yet (later) |
-| Ctrl+Shift+W | Close all tabs | Not planned yet (later) |
 | Alt+F3 | Alternative viewer | F3 opens the external viewer when one is set; a second one is not planned yet |
 | Shift+F3 | View only the file under the cursor | Not planned yet (later) |
 | Shift+Alt+F7 | Find files in a separate process | The find dialog searches in the background already |
@@ -463,7 +474,10 @@ The drive menu lists every drive, also those behind the drive bar's `»`.
 | Enter | Open a folder |
 | F2 / F7 / Insert | Rename / new folder / new connection |
 | F8, Del | Delete, after a question |
-| Space | Show the connection in the drive bar, or not |
+| Space | Show the connection in the drive bar, or not; a folder as a button there, or not |
+| Ctrl+Up / Ctrl+Down | Move a connection or folder up / down among its kind |
+| Ctrl+Left / Ctrl+Right | Outdent into the folder's folder / indent into the folder above |
+| Shift+F10, context-menu key | The tree's menu: the toolbar's actions, new connection, new folder, duplicate |
 | Ctrl+X / Ctrl+V | Move a connection or folder |
 | Tab / Shift+Tab | Into the form and through its fields; Shift+Tab from the tree reaches the filter |
 | Enter / Esc (in the form) | Save / back to the tree |

@@ -31,6 +31,14 @@ Built-in themes, each in a light and a dark version:
 | **High contrast** | Black and white with strong colours, for reading at a glance. |
 | **Solarized** | Ethan Schoonover's Solarized palette. |
 | **Nord** | Arctic Ice Studio's Nord palette. |
+| **Gruvbox** | Warm and earthy: browns, orange and ochre. |
+| **Dracula** | Dark violet with pink and cyan; the light version is Alucard. |
+| **Catppuccin** | Soft pastels: Latte for light, Mocha for dark. |
+| **Tokyo Night** | Deep indigo with neon blue and violet. |
+| **Everforest** | Muted forest greens and beige, easy on the eyes. |
+| **Rosé Pine** | Dusty rose and plum; the light version is Dawn. |
+| **Kanagawa** | Japanese ink: indigo, autumn red and gold; the light version is Lotus. |
+| **Ayu** | Clear, with orange and yellow accents; the dark version is almost black. |
 
 Every built-in theme keeps text and its background at a contrast of at least 4.5:1. A built-in
 theme cannot be changed: **Duplicate** makes an own copy that you can edit.

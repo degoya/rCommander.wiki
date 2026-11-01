@@ -10,6 +10,7 @@
 - [Panels](panels)
 - [Themes](themes)
 - [Connections](connections)
+- [Workspaces](workspaces)
 - [Terminal](terminal)
 - [Archives](archives)
 - [Tools](tools)

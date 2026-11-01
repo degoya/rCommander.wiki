@@ -139,6 +139,15 @@ rows at once. A click with Ctrl or Shift never starts a drag.
 - **F2** or **Ctrl+R** reads the folder again, keeping cursor and selection where they can stay.
 - A folder that cannot be read shows its message in the panel; the panel stays usable.
 
+## Coming back from another program
+
+When you switch to rCommander from another program, both panels read their folder again if it
+is on this computer (WSL included): a file you just saved elsewhere is there, and the cursor, the
+selection and the scroll position stay. Moving between rCommander's own windows reads nothing
+again. Server panels and archives are never read again this way; network drives and shares only with
+*Also network drives and shares* on. Both switches are on the *Folders* page of the settings
+(*Read the panels again on return to the window*).
+
 ## Hidden and system files
 
 Hidden files (the hidden or system attribute on Windows, a leading dot elsewhere) are hidden by
@@ -152,7 +161,8 @@ page *Appearance*).
 
 Above each panel sits a drive bar; the button at its end switches to one bar above both panels
 and back, and the choice is kept. When a bar is too narrow for every drive, it shows the drives
-that fit, in their order, and ends with **»**, which opens the drive menu with all of them.
+that fit, in their order, and ends with **»**, which lists exactly the ones left out, in the same
+order. Every menu of the bar opens right under the button you click, kept inside the window.
 From the keyboard, Alt+F1 and Alt+F2 open the same menu; Shift+F10 or the Menu key in it open the
 context menu of the drive under the cursor, as a right click on the drive does.
 
@@ -163,9 +173,9 @@ context menu of the drive under the cursor, as a right click on the drive does.
   `\\wsl.localhost\<distro>\`.
 - **Servers:** the connections marked *Show in the drive bar* in the connection manager (by
   default those at the top level of the tree) and the quick connections open now (Ctrl+N), each a
-  button of its own; each folder at the top of the tree is one button that opens the drive menu
-  at its servers, which stand indented under the folder's path. A click on a server shows it in
-  that panel ([server panels](#server-panels)).
+  button of its own; each folder with the star (by default those at the top of the tree) is one
+  button that lists only its servers, a subfolder's indented under its name. A click on a server shows it in that panel
+  ([server panels](#server-panels)).
 - **The drive line** under the bar stands out from the window; the active panel's is tinted in
   your accent colour. It shows the panel's drive (a click opens the drive menu), the volume name in
   brackets - for a server its name, for WSL the distribution - and the free space, for example

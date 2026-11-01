@@ -65,6 +65,23 @@ for download beside the archives.
 An installation through a package manager is updated by that package manager: rCommander never
 replaces it itself, and **Settings > Updates** shows the command to run, with *Copy command*.
 
+### Tiling window managers (Hyprland, Sway, i3)
+
+rCommander's main window has the window class `rcommander`, every dialog window
+`rcommander-popup` (Wayland `app_id`, X11 `WM_CLASS`). One rule makes the dialogs float:
+
+```
+# Hyprland
+windowrulev2 = float, class:^(rcommander-popup)$
+# Sway
+for_window [app_id="rcommander-popup"] floating enable
+# i3
+for_window [class="rcommander-popup"] floating enable
+```
+
+`hyprctl clients` or `xprop WM_CLASS` shows the classes. The interface and monospace fonts are
+the system's (what `fc-match sans-serif` and `fc-match monospace` name).
+
 ## Updates
 
 rCommander checks for new versions by itself and installs a signed update on your word, or by
