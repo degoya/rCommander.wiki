@@ -7,6 +7,8 @@ background. Every theme is either light or dark.
 
 ## Choosing a theme
 
+![The Themes tab of the settings with the theme of the light and the dark mode and the list of built-in and own themes](images/screenshots/settings-themes.png)
+
 **Settings > Appearance > Themes** names one theme for the light mode and one for the dark mode.
 **Settings > Appearance > Theme** (System, Light, Dark) still decides which mode is in use:
 *System* follows Windows (or macOS) when it switches between light and dark, also while
@@ -69,6 +71,8 @@ machines look different: the fields *Theme (light)* and *Theme (dark)* of a conn
 connection manager (Ctrl+F). See [Connections](connections#the-connection-manager).
 
 ## A theme per WSL distribution
+
+![Two panels: on the left a local folder in the window's dark theme, on the right a WSL distribution's /usr folder in the Solarized dark theme it is given](images/screenshots/wsl-theme.png)
 
 On Windows, **Settings > Appearance > Themes** has a section *WSL distributions*: each
 distribution of the drive bar gets a *light* and a *dark* theme, or *Default* for the window's.
