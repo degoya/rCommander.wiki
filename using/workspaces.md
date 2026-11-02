@@ -6,6 +6,8 @@ stands and, if you like, a colour theme of its own. Calling one up makes the win
 way in one step - for example a server on the left and another on the right, both as terminals,
 or your local projects folder on the left and a web server on the right.
 
+![The workspaces window over the panels: three saved workspaces on the left, and on the right the form of the selected one with its name, themes, active panel and split, and the tabs and view of each panel](images/screenshots/workspaces.png)
+
 ## Calling one up
 
 - **Ctrl+Shift+W** opens the workspaces window: type a few letters to narrow the list, then Enter
