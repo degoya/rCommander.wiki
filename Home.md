@@ -42,7 +42,7 @@ since 0.9.0.
   or a shell on an SSH server and back with one key; a local shell and the panel follow each
   other's folder. *In the current build.*
 - **WSL and servers in the drive bar.** WSL distributions next to `C:`, SSH and FTP servers next
-  to them. *In the current build: SSH servers open in a panel over SFTP, FTP and FTPS servers
+  to them, phones and cameras on USB (MTP) as devices. *In the current build: SSH servers open in a panel over SFTP, FTP and FTPS servers
   over FTP.*
 - **A small connection manager.** SSH, FTP and FTPS servers in folders (Ctrl+F), passwords and
   keys in an encrypted vault, ssh-agent and Pageant, import from `~/.ssh/config` and, under Settings → Import,

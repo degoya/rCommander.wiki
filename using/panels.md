@@ -176,6 +176,15 @@ context menu of the drive under the cursor, as a right click on the drive does.
   button of its own; each folder with the star (by default those at the top of the tree) is one
   button that lists only its servers, a subfolder's indented under its name. A click on a server shows it in that panel
   ([server panels](#server-panels)).
+- **Devices:** phones, tablets and cameras on USB (MTP) under their own name, with a phone
+  symbol; on Windows through Windows Portable Devices, on Linux through gvfs (GNOME, KDE). Their
+  storages ("Internal storage", "SD card") are the top folders. On an Android phone choose *File
+  transfer* in its USB notification first; a locked phone shows a hint instead of an empty
+  list. Files copy both ways (F5, F6), folders are made (F7) and deleted (F8) where the device
+  allows it; what it does not allow is refused before anything starts. A copy to the device is
+  sent whole once it is complete, so its bar reaches 100 % a moment before the file is there.
+  Devices appear and disappear within a few seconds of plugging them in; Settings > Folders >
+  *Show portable devices in the drive bar* turns them off. Not on macOS.
 - **The drive line** under the bar stands out from the window; the active panel's is tinted in
   your accent colour. It shows the panel's drive (a click opens the drive menu), the volume name in
   brackets - for a server its name, for WSL the distribution - and the free space, for example

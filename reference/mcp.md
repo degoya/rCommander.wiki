@@ -127,7 +127,7 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `drives_list` | read | The drive bar: drives with kind, volume name, state and free space, the WSL distributions and every saved server (`server:<connection id>`) with its folders in the connection tree and whether the bar shows it as a button. A drive that does not answer within 2 seconds is *waiting*. |
+| `drives_list` | read | The drive bar: drives with kind, volume name, state and free space, the WSL distributions, the portable devices on USB (MTP) and every saved server (`server:<connection id>`) with its folders in the connection tree and whether the bar shows it as a button. A drive that does not answer within 2 seconds is *waiting*. |
 | `panel_change_drive` | read | Shows a drive in a panel, as a click in the drive bar does: in the folder the panel last showed on it. An SSH server opens over SFTP, in its start or home folder the first time. |
 
 ### Files
