@@ -1,8 +1,8 @@
 # Plugins
 
 > **Pre-alpha.** Viewer plugins - the first kind - are in the current build, and rCommander ships
-> twelve - viewers for JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
-> PowerShell, diffs, logs, web code and SVG. Packers, file systems, connection types, columns and the
+> thirteen - viewers for JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
+> PowerShell, Python, diffs, logs, web code and SVG. Packers, file systems, connection types, columns and the
 > other kinds come later, one stage at a time.
 
 A plugin adds a file format to rCommander. It is a signed package (`.rcplug`) that runs in a
@@ -51,7 +51,11 @@ signer. A plugin runs at most as many calls at once as its package declares. An 
   *Suspended*: *Resume* lets it run again. *Failures before a plugin is suspended* sets the
   number (1-10).
 - *The plugin's settings* are the plugin's own choices, saved with *Save plugin settings*.
-- *Latest calls* shows what the plugin was asked and how each call ended.
+- *Calls* sums up the plugin's calls: how many, how many failed (with the last failure's code)
+  and how long one took on average. *Latest calls* opens the list of the last ones - what the
+  plugin was asked and how each call ended; it starts closed. *Latest calls listed per plugin*
+  (`plugins.recent_calls_shown`, 0-100, default 10) sets how many; 0 hides the list, the summary
+  stays.
 
 ### Global settings
 
@@ -246,6 +250,17 @@ here-strings, numbers with `kb`/`mb`, line and block comments; a string left ope
 - **Encoding**: *auto* (byte-order mark, else UTF-8 when the file is, else Windows-1252 - how
   Windows PowerShell 5.1 saves), *UTF-8*, *UTF-16 LE*, *Windows-1252*. A UTF-16 file without a
   byte-order mark needs *UTF-16 LE*.
+
+### The Python viewer
+
+The **Python viewer** colours `.py`, `.pyw` and `.pyi`, and a file without one of those
+extensions whose first line is a `#!` line naming `python`: keywords (`match`, `case` and `type`
+where Python reads them as keywords), built-in functions, types and exceptions, decorators,
+numbers, comments, and strings with any prefix (`r`, `b`, `f`, `rb` ...), triple-quoted strings
+over several lines and the expressions inside f-strings; a string left open shows red.
+
+- **Encoding**: *auto* (byte-order mark, else UTF-8 when the file is - Python 3's own default -
+  else Windows-1252), *UTF-8*, *UTF-16 LE*, *Windows-1252*.
 
 ### The diff viewer
 

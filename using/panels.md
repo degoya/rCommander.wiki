@@ -198,10 +198,11 @@ context menu of the drive under the cursor, as a right click on the drive does.
   folder, as in Total Commander: with the left panel in `D:\test`, `d:` in the command line or
   *D:* in the right panel's drive bar or drive menu opens `D:\test` on the right too. Otherwise
   the panel returns to the folder it last showed on that drive, else the drive's root. Changing to
-  the drive the panel is already on by the drive bar or drive menu leaves it where it is; `d:` in
-  the command line opens the other panel's folder then too (with the right panel in `D:\` and the
-  left in `D:\x\y`, `d:` on the right opens `D:\x\y`) - turn off *d: in the command line follows
-  the other panel on the same drive too* to leave it there as well. Turn off *A drive change goes to the
+  the drive the panel is already on by the drive bar or drive menu leaves it where it is; a drive
+  letter in the command line opens the other panel's folder then too (with the right panel in
+  `D:\` and the left in `D:\x\y`, `d:` on the right opens `D:\x\y`) - turn off *A drive letter in
+  the command line (such as d:) follows the other panel on the same drive too* to leave it there
+  as well. Turn off *A drive change goes to the
   other panel's folder* (Settings, page *Folders*; on by default) to go by the panel's own memory
   only. WSL distributions and servers count as drives here too.
 - **No waiting for slow drives.** Volume names and free space are asked in the background with a

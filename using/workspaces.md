@@ -23,9 +23,12 @@ What happens to the tabs a panel already has is the setting *Calling up a worksp
 
 | Choice | Effect |
 | --- | --- |
-| Replace the tabs, keep locked ones (default) | The workspace's tabs replace the panel's; a locked tab stays |
-| Replace all tabs | The workspace's tabs replace every tab of the panel |
+| Replace all tabs (default) | The panel shows exactly the workspace's tabs; every other tab is closed |
+| Replace the tabs, keep locked ones | The workspace's tabs replace the panel's; a locked tab stays |
 | Add the tabs | The workspace's tabs come after the panel's |
+
+In every mode a folder the panel already shows is not opened a second time - that tab stands for
+the workspace's, so switching between workspaces never adds tabs.
 
 A terminal of the same kind that already runs in the panel - the same shell, WSL distribution or
 SSH server - is reused, not started again. A tab on a server that has since been deleted, or that
