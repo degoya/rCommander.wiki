@@ -453,7 +453,10 @@ instead.
   them; hold Shift when you let go for the move dialog (F6). A selected entry drags the whole
   selection, an unselected one only itself.
 - **Out of rCommander** (Windows): drag files to the Explorer, the desktop, a mail or a browser's
-  upload; the program you drop on decides whether it copies or moves.
+  upload; the program you drop on decides whether it copies or moves. The drag shows Windows'
+  drag image and cursor from the start, and you can switch windows with Alt+Tab while dragging
+  and drop there, as in Total Commander. Over rCommander's own window the cursor always shows
+  copy; Shift when you let go still opens the move dialog.
 - **Into rCommander:** files dropped from the Explorer onto a panel are copied into its folder,
   moved with Shift, through the background queue with progress and conflict questions.
 - **Ctrl+C / Ctrl+X** put the selected files on the clipboard as the Explorer does; **Ctrl+V**

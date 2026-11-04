@@ -38,8 +38,9 @@ the command instead (for example `scoop update rcommander`), with *Copy command*
 
 When an update is there, the status line says so. *Install* (on the notice or on the *Updates*
 settings page) downloads it, checks it, closes rCommander, swaps the program files and starts the
-new version, which opens your folders and tabs again. The first start after an update shows what
-is new (*Show what is new after an update*).
+new version, which opens your folders and tabs again. The first start after an update says so
+in the status line (*Show what is new after an update*): *What's new* opens the changelog in your
+browser, *Close* puts the line away.
 
 - **On Windows** the running `rcommander.exe` is moved aside, which Windows allows even while the
   file is in use; the new files take its place.
