@@ -172,6 +172,7 @@ name an exported settings file carries.
 | Port | `mcp.http.port` | A whole number from 0 to 65535 | 0 | The port on 127.0.0.1; 0 picks a free one. The server restarts on the new port at once. **Protected.** |
 | Allow confirmation codes without a window | `mcp.ask.headless_code` | On or off | Off | When rCommander is not running, rcommander mcp has nobody to ask. Off, every tool that asks is refused there; on, the agent gets a one-time code and is told to ask you - but nothing proves you saw it. **Protected.** |
 | Minutes an executing call stays allowed | `mcp.ask.exec_session_minutes` | A whole number from 0 to 480 | 30 | "Allow here for ... min" lets an agent keep typing into the same terminal or running commands on the same server for this long without asking again; another terminal or server still asks. 0 never offers it. The status bar shows what is allowed; a click there takes it back. **Protected.** |
+| Ask before reading or writing outside the panels' folders | `mcp.ask.outside_panels` | On or off | Off | On, a reading or writing tool asks you first when a file or folder it names lies outside the two folders the panels show - wherever links lead. Off, the agent reads and writes where the policy allows; keys, credential files and start-up files stay refused either way. **Protected.** |
 
 ## Programs
 
@@ -243,4 +244,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a proven update only the newest copy stays, and after these days it goes too. 0 keeps it for good. **Protected.** |
 
-149 settings on 11 pages: 31 protected, 5 taking effect at the next start.
+150 settings on 11 pages: 32 protected, 5 taking effect at the next start.

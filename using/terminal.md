@@ -91,7 +91,9 @@ The file view and its terminal keep to one folder, in both directions:
 
 rCommander hands its shells these lines at their start, so you need them only for a shell it does
 not start itself - a nested shell, or one started while *Shell integration* is switched off. Each prints the folder and marks the prompt before every prompt;
-it types nothing and changes nothing else.
+it types nothing and changes nothing else. In a shell rCommander starts, every mark ends in the
+session's own random code (`RC_SHELL_NONCE`), so a mark that a program or a file prints moves
+no panel and types nothing; added by hand, without that code, the marks count as before.
 
 **PowerShell 7 and Windows PowerShell** - put this at the end of your `$PROFILE`:
 
@@ -99,24 +101,26 @@ it types nothing and changes nothing else.
 # rCommander shell integration for PowerShell 7 and Windows PowerShell 5.1: at every prompt the
 # folder (OSC 9;9) and the prompt marks (OSC 133), around the prompt you already have.
 # rCommander runs it with -EncodedCommand after your profile; to add it yourself, put it at the
-# end of your $PROFILE.
+# end of your $PROFILE. Started by rCommander, every mark ends in ;rc=$env:RC_SHELL_NONCE, the
+# session's nonce: a mark a program prints carries none and is ignored.
 if (-not $global:__rcPromptWrapped) {
     $global:__rcPromptWrapped = $true
     $global:__rcPrompt = $function:prompt
     function global:prompt {
         $esc = [char]27
-        $out = "$esc]133;D$esc\"
+        $mark = if ($env:RC_SHELL_NONCE) { ";rc=$env:RC_SHELL_NONCE" } else { '' }
+        $out = "$esc]133;D$mark$esc\"
         $location = $executionContext.SessionState.Path.CurrentLocation
         if ($location.Provider.Name -eq 'FileSystem') {
-            $out += "$esc]9;9;`"$($location.ProviderPath)`"$esc\"
+            $out += "$esc]9;9;`"$($location.ProviderPath)`"$mark$esc\"
         }
-        $out += "$esc]133;A$esc\"
+        $out += "$esc]133;A$mark$esc\"
         if ($global:__rcPrompt) {
             $out += & $global:__rcPrompt
         } else {
             $out += "PS $location> "
         }
-        $out + "$esc]133;B$esc\"
+        $out + "$esc]133;B$mark$esc\"
     }
 }
 ```
@@ -129,10 +133,13 @@ if (-not $global:__rcPromptWrapped) {
 # marks (OSC 133). rCommander runs it through PROMPT_COMMAND ('eval "$RC_SHELL_INTEGRATION"');
 # To add it yourself: save it as ~/.rcommander.bash and put
 # PROMPT_COMMAND="source ~/.rcommander.bash${PROMPT_COMMAND:+;$PROMPT_COMMAND}" in ~/.bashrc.
+# Started by rCommander, every mark ends in ;rc=$RC_SHELL_NONCE, the session's nonce: a mark a
+# program prints carries none and is ignored.
 # shellcheck shell=bash disable=SC1003  # the ST of an OSC is ESC and a backslash
 __rc_status=$?
 if [[ -z ${__rc_loaded-} ]]; then
     __rc_loaded=1
+    __rc_mark=${RC_SHELL_NONCE:+;rc=$RC_SHELL_NONCE}
     # The folder as a file URL, every byte but [A-Za-z0-9/._~-] percent-encoded.
     __rc_osc7() {
         local LC_ALL=C path=$PWD encoded='' char i
@@ -146,14 +153,14 @@ if [[ -z ${__rc_loaded-} ]]; then
                     ;;
             esac
         done
-        printf '\e]7;file://%s%s\e\\' "${HOSTNAME-}" "$encoded"
+        printf '\e]7;file://%s%s%s\e\\' "${HOSTNAME-}" "$encoded" "$__rc_mark"
     }
     __rc_precmd() {
-        printf '\e]133;D;%s\e\\' "$1"
+        printf '\e]133;D;%s%s\e\\' "$1" "$__rc_mark"
         __rc_osc7
-        printf '\e]133;A\e\\'
+        printf '\e]133;A%s\e\\' "$__rc_mark"
         # The end of the prompt, once in PS1 whatever ~/.bashrc made of it.
-        [[ $PS1 == *'133;B'* ]] || PS1+='\[\e]133;B\e\\\]'
+        [[ $PS1 == *'133;B'* ]] || PS1+="\[\e]133;B$__rc_mark\e\\\\\]"
     }
     __rc_return() { return "$1"; }
 fi
@@ -164,6 +171,7 @@ __rc_return "$__rc_status"
 **zsh** - put this into `~/.zshrc`:
 
 ```zsh
+__rc_mark=${RC_SHELL_NONCE:+;rc=$RC_SHELL_NONCE}
 # The folder as a file URL, every byte but [A-Za-z0-9/._~-] percent-encoded.
 __rc_osc7() {
     emulate -L zsh
@@ -178,15 +186,15 @@ __rc_osc7() {
             encoded+=$char
         fi
     done
-    printf '\e]7;file://%s%s\e\\' "$HOST" "$encoded"
+    printf '\e]7;file://%s%s%s\e\\' "$HOST" "$encoded" "$__rc_mark"
 }
 __rc_precmd() {
     local ret=$?
-    printf '\e]133;D;%s\e\\' $ret
+    printf '\e]133;D;%s%s\e\\' $ret "$__rc_mark"
     __rc_osc7
-    printf '\e]133;A\e\\'
+    printf '\e]133;A%s\e\\' "$__rc_mark"
     # The end of the prompt, once in PS1 whatever a theme made of it.
-    [[ $PS1 == *'133;B'* ]] || PS1+=$'%{\e]133;B\e\\%}'
+    [[ $PS1 == *'133;B'* ]] || PS1+=$'%{\e]133;B'"$__rc_mark"$'\e\\%}'
 }
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd __rc_precmd

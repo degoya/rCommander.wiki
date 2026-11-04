@@ -148,7 +148,7 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 | `files_stat` | read | One entry by its path: kind, size, modified time, hidden, read-only, link target; also on an FTP connection as `ftp://<connection name>/<path>` and on an SSH connection as `sftp://<connection name>/<path>`. |
 | `files_properties` | read | Properties of one or more entries as Alt+Enter shows them: kind and link target, size and size on disk, times, attributes, owner and mode, the `descript.ion` comment, with `count` each folder's contents, a total for several, and what can be changed there. Reads only metadata. |
 | `files_dir_size` | read | Occupied space of files and folders: bytes, files, folders, hard links counted once. |
-| `files_set_attributes` | write | Changes read-only, hidden, system, archive, the Unix mode and the times of entries, optionally down their folders. |
+| `files_set_attributes` | write | Changes read-only, hidden, system, archive, the Unix mode (at most 775: no set-uid, set-gid, sticky or everyone-writable bit) and the times of entries, optionally down their folders. |
 | `files_create_link` | write | Creates a `.lnk` shortcut (Windows), a symbolic link, a hard link or a junction; never replaces an entry. |
 | `files_set_comment` | write | Sets or removes an entry's comment in its folder's `descript.ion`, compatible with Total Commander. |
 | `multi_rename_preview` | read | Total Commander's multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, ...), case, search and replace, counter; per entry the new name, the kind of change and any conflict. |
@@ -393,8 +393,11 @@ Commander import into the vault. They form their own class, **GUI only**: the MC
 - **Protected places stay unwritten.** No write tool writes into rCommander's data or backup
   folder (nor any file named like its database), a `.ssh` folder, an autostart folder, a shell's
   start-up file (`.bashrc`, `.profile`, `.bash_logout`, `fish/config.fish`, `profile.ps1`, ...),
-  Git's hooks and configuration (`.git/hooks/`, `~/.gitconfig`), systemd user units
-  (`~/.config/systemd/user/`) or `.vscode/tasks.json` - writing there is running: such a call is refused with
+  Git's hooks and configuration (`.git/hooks/`, `.git/config`, `~/.gitconfig`,
+  `~/.config/git/config`), systemd user units (`~/.config/systemd/user/`), fish's `conf.d` and
+  `functions`, `.vscode/tasks.json` and `settings.json`, Cargo's configuration, `~/.local/bin`,
+  desktop launchers and the session's environment (`environment.d`, `.pam_environment`, the X
+  session files) - writing there is running: such a call is refused with
   `protected_target`, never asked. A copy, unpack, combine, split, link, rename or sync is judged
   for every place it would write. A restore file planted beside the database is never swapped in:
   only the one the window prepared, recognised by a digest kept inside the database.
@@ -406,6 +409,16 @@ Commander import into the vault. They form their own class, **GUI only**: the MC
   in full fails with `answer_unmaskable` instead of passing unmasked.
 - **A question shows all of a call.** A value longer than the 1000 characters a question shows is
   refused before you are asked; lowering a log retention and deleting a rename preset ask first.
+- **A changed connection asks again.** Changing a connection's server, port, user or key - in the
+  window, through a tool or by an import - takes back every *Allow here for 30 min* given for it.
+- **The start workspace is yours.** `settings_set` refuses `workspaces.on_start` with
+  `setting_protected`: a workspace opened at the next start could open terminals and SSH sessions
+  no one was asked about.
+- **Optionally, the panels are the agent's ground.** Settings, page *MCP server*, *Ask before
+  reading or writing outside the panels' folders* (off) makes every reading or writing tool ask
+  first when a file or folder it names lies outside the two folders the panels show - judged
+  where the path really leads, so neither `..` nor a link inside a panel leaves it unasked. The
+  protected files and places below stay refused either way.
 - **Trust is a human's.** Host keys are trusted only in the window (`host_key_unknown`,
   `host_key_changed`): an unknown key asks *Connect once*, *Trust and save* or *Cancel*, a changed
   one shows a red warning with both fingerprints. FTPS certificates are trusted the same way, in
@@ -428,7 +441,9 @@ them by size and time only, never by content. They are:
   `config`; GnuPG key rings; private keys and key stores by their extension (such as `.pem`,
   `.key`, `.ppk`, `.p12`, `.pfx`).
 - **Credential files:** for example `.env`, `.netrc`, `.git-credentials`, FileZilla's and
-  WinSCP's stored passwords, cloud and container credentials.
+  WinSCP's stored passwords, cloud and container credentials, the tokens of npm, PyPI, Cargo, gh,
+  Vault, Terraform and rclone, shell and client histories, the browsers' stored passwords, and
+  everything in the gcloud, Azure, keyring and `pass` folders.
 
 The rule looks at where a path really leads (links followed) and at the name it was given,
 ignoring case and the way Windows ignores trailing dots, spaces and stream names. Listing a folder still shows such files by name; you can open them yourself in the
