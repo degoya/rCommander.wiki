@@ -74,8 +74,11 @@ net_http = { loopback = 8087 }   # plain HTTP to localhost:8087, nothing else
 The install preview shows the port, so installing is the person's confirmation, and an update
 that moves it asks again. A request to anything else - another port, another host, `https`,
 rCommander's own MCP port - is refused before it leaves; a redirect is answered, never followed;
-an answer larger than `[limits] max_response_bytes` is refused. The scaffold speaks to an example
-bridge with three plain-text requests; replace them with your manager's local API.
+an answer larger than `[limits] max_response_bytes` is refused. The time a call waits for its
+requests does not count against the call's own time limit - each request at most up to its own
+limit, and 60 seconds per call in all; a call whose requests take longer together ends with
+`plugin_http_time_budget`. The scaffold speaks to an example bridge with three plain-text
+requests; replace them with your manager's local API.
 
 ## What the host promises a viewer
 
@@ -110,6 +113,7 @@ public_key = "...base64 Ed25519..."
 
 [match]                                        # which files rCommander offers the plugin
 extensions = ["csv", "tsv"]
+names = []                                     # whole file names: ["Dockerfile", "*.mk"]
 magic = []                                     # [{ offset = 0, hex = "25504446" }]
 max_size = 268435456
 
@@ -123,6 +127,7 @@ description = "Shows CSV files as a table."
 author = "Jane Doe"
 license = "MIT"
 min_app_version = "0.1.0"                      # the first rCommander that accepts api_version
+                                               # ("0.19.0" or later with [match] names)
 
 [limits]                                       # optional: memory_bytes, fuel, timeout_milliseconds
 timeout_milliseconds = 30000
@@ -133,6 +138,32 @@ At most 1 MiB, unknown keys refused. `[[settings]]` declares the plugin's own se
 with `masked = true` (a licence key, a token) is typed hidden and never shown to an AI assistant. A failure code
 the plugin reports starts with its id (`<id>.<condition>`) and has its text in
 `locales/en.json`; the host drops any other code.
+
+### Which plugin a file goes to
+
+`[match]` claims files three ways: `extensions` (what follows the last dot, without it, any
+case), `names` (whole file names) and `magic` (bytes at an offset). A file larger than
+`max_size` is never offered.
+
+`names` takes whole file names, never a folder: compared without regard to case, with `*` as the
+only wildcard (`Dockerfile`, `Dockerfile.*`, `*.mk`, `.env.*`). At most 32 names of at most 64
+characters each; no path separator or character Windows forbids in a name, none twice, and none
+made of `*` and `.` alone. A manifest with `names` needs `min_app_version = "0.19.0"` or later -
+an older rCommander refuses the package.
+
+rCommander asks the plugins in this order, each group by plugin name, up to four in all, and the
+first that does not turn the file down in `probe` shows it:
+
+1. the plugin the person gave the extension to (*Extensions given to a plugin*);
+2. an exact name in `names` (`Dockerfile`, `nginx.conf`);
+3. the extension in `extensions`;
+4. a name pattern with `*` in `names` (`Dockerfile.*`, `*.conf`);
+5. `magic`.
+
+So an exact name wins over every extension, and an extension over a pattern: `Dockerfile.dev`
+goes to a plugin claiming `Dockerfile.*`, while `Dockerfile.toml` stays with the one claiming
+`toml`. A plugin that claims broadly - `*.conf`, say - should decline in `probe` the files it
+cannot read, so the next one gets them.
 
 ## Package, sign, check
 

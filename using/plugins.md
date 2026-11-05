@@ -1,9 +1,10 @@
 # Plugins
 
 > **Pre-alpha.** Viewer plugins - the first kind - are in the current build, and rCommander ships
-> thirteen - viewers for JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
-> PowerShell, Python, diffs, logs, web code and SVG. Packers, file systems, connection types, columns and the
-> other kinds come later, one stage at a time.
+> eighteen - viewers for JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
+> PowerShell, Python, diffs, logs, web code, SVG, Dockerfiles, SQL, Makefiles, server
+> configuration and C, C++, C#, Java, Kotlin, Go and Rust. Packers, file systems, connection
+> types, columns and the other kinds come later, one stage at a time.
 
 A plugin adds a file format to rCommander. It is a signed package (`.rcplug`) that runs in a
 sandbox: it has no file system, no network and no access to your passwords or keys - it sees
@@ -17,7 +18,10 @@ two tabs: *Installed* and *Global settings* (**Ctrl+Tab** switches them).
 
 The tab *Installed* lists every installed plugin with its version, kind and state (*On*,
 *Off*, *Suspended*; *bundled* for one that came with rCommander, *unsigned* for one installed in
-development mode). Select a plugin to see who signed it, the files it shows, its versions, its
+development mode). A plugin that cannot run because none of its versions passes the signature
+check still shows its name, version and kind, read from its package for display only, with the
+reason: *key not trusted* when it is signed by a key you do not trust, else what was wrong. Select
+a plugin to see who signed it, the files it shows - extensions and file names -, its versions, its
 own settings and its latest calls.
 
 ### Install a plugin
@@ -76,10 +80,18 @@ These settings decide which code runs, so an AI assistant over MCP can read the 
 ## Viewer plugins in the Lister and Quick View
 
 F3 (Lister) and Ctrl+Q (Quick View) open a file with the plugin that claims it - by its
-extension, its first bytes and its size - unless rCommander shows the format itself (images,
-Markdown). Up to four plugins are asked in turn: the one *Extensions given to a plugin* names
-for the extension, then those that claim the extension, then those that claim how the file
-starts, each group by name. A plugin that turns the file down passes it to the next; if all turn
+extension, its whole file name, its first bytes and its size - unless rCommander shows the format
+itself (images, Markdown). Up to four plugins are asked in turn, each group by name:
+
+1. the one *Extensions given to a plugin* names for the extension;
+2. those that claim the file's exact name (`Dockerfile`, `Makefile`, `nginx.conf`, `.htaccess`);
+3. those that claim its extension;
+4. those that claim a name pattern (`Dockerfile.*`, `.env.*`, `*.conf`);
+5. those that claim how the file starts.
+
+So `Dockerfile` and `Dockerfile.dev` open in the Dockerfile viewer, while `Dockerfile.toml` stays a
+TOML file. Names are compared without regard to case, and only the file's name counts, never its
+folder. A plugin that turns the file down passes it to the next; if all turn
 it down, the built-in viewer shows it. The plugin runs in the background;
 Quick View moving on to the next file stops it. If a plugin fails or is suspended, the built-in
 viewer shows the file with a notice. Private keys, credential files and rCommander's own files
@@ -97,7 +109,10 @@ password manager instead of rCommander's vault - see
 [A secret from a password manager](connections#a-secret-from-a-password-manager). It reaches its
 manager only on the one port of this computer its package names; the install preview shows it as
 `net_http localhost:<port>`, and installing is your confirmation. rCommander never asks for the
-password manager's master password: you unlock it in the manager itself.
+password manager's master password: you unlock it in the manager itself. Waiting for the manager
+does not count against the plugin's own time limit, but one call waits at most 60 seconds for it
+in all; past that the call ends (*The plugin's requests to its service took too long together*),
+so a manager that answers slowly cannot hold a connection up for good.
 
 ### Bitwarden
 
@@ -127,8 +142,11 @@ documentation says: stop it (or `bw lock`) when you do not need it.
 
 ## The bundled viewers
 
-rCommander ships twelve viewer plugins. Each is installed at the first start and switched on;
-disable one on the Plugins page to get the built-in viewer back for its files. JSON, XML, YAML,
+rCommander ships eighteen viewer plugins. Each is installed at the first start and switched on;
+disable one on the Plugins page to get the built-in viewer back for its files. A bundled viewer
+that an older development build of rCommander installed, and that no longer passes the signature
+check, is replaced by the bundled one at the next start; its switch, its version choice and its
+settings stay as they were. JSON, XML, YAML,
 CSV, configuration files and diffs offer two views, coloured text first and a tree on **7**; the
 others colour the text only. All of them read a file once and keep only a small index, so files
 of hundreds of megabytes open without being held in memory. A file that is not valid UTF-8 shows
@@ -137,7 +155,8 @@ viewer's own settings applies to the next file opened.
 
 ### The JSON viewer
 
-The **JSON viewer** is for `.json` and `.geojson` files. It is
+The **JSON viewer** is for `.json` and `.geojson` files, and for the variants JSONC (`.jsonc`),
+JSON5 (`.json5`) and JSON Lines (`.jsonl`, `.ndjson`). It is
 installed at the first start and switched on; disable it on the Plugins page to get the built-in
 viewer back. It offers two views:
 
@@ -151,9 +170,16 @@ viewer back. It offers two views:
 It reads a file once and keeps only a small index, so a JSON file of hundreds of megabytes opens
 without being held in memory; colouring and unfolding read only what is on screen.
 
+- **JSONC** allows `//` and `/* */` comments and a comma before a closing bracket; **JSON5**
+  allows those too, and bare keys, single-quoted strings and its extra number forms. Comments
+  show in the comment colour, also every line inside a `/* */`.
+- **JSON Lines** holds one value per line: each line is checked and coloured on its own, and the
+  tree lists the lines' values. A broken line marks only itself.
+- The variant goes by the extension; a `.json` file is read as plain JSON.
+
 Its setting **Format** (Plugins page, the JSON viewer's settings): *as is* shows the file as it
 is written; *pretty* indents it, two spaces a level - a minified file of one long line becomes
-readable. A change applies to the next file opened.
+readable; comments are left out of the laid-out text. A change applies to the next file opened.
 
 ### The XML viewer
 
@@ -206,8 +232,10 @@ The **shell script viewer** colours sh, bash, zsh and ksh scripts: keywords, bui
 function names, variables, strings with the variables and `$(...)` inside them, heredocs,
 comments, numbers and operators; an unclosed quote shows red.
 
-- It is offered for `.sh`, `.bash`, `.zsh` and `.ksh`, for `.bashrc`, `.bash_profile`, `.profile`
-  and `.zshrc`, and for a file without an extension that starts with a shell's `#!` line
+- It is offered for `.sh`, `.bash`, `.zsh` and `.ksh`; for the start files of bash, zsh and ksh
+  (`.bashrc`, `.bash_profile`, `.bash_login`, `.bash_logout`, `.bash_aliases`, `.profile`,
+  `.zshrc`, `.zshenv`, `.zprofile`, `.zlogin`, `.zlogout`, `.kshrc`); for `.envrc`; for
+  `PKGBUILD` and `APKBUILD`; and for a file without an extension that starts with a shell's `#!` line
   (`#!/bin/sh`, `#!/bin/bash`, `#!/usr/bin/env bash` and the like - the full list is in the
   plugin's README). Any other file can be given to it under *Extensions given to a plugin*.
 - Bytes that are not UTF-8 show as `�`. No settings.
@@ -227,8 +255,10 @@ variables; `^` continuations and `( ... )` blocks carry over lines.
 ### The config viewer
 
 The **config viewer** colours the small key-and-value formats: INI (`.ini`, `.inf`, `.cfg`,
-`.conf`), registry exports (`.reg`, UTF-16 read automatically), `.env`, `.properties`,
-`.editorconfig`, `.gitconfig`, `.gitignore`, `.gitattributes`, and TOML (`.toml`, `Cargo.lock`).
+`.conf`, `.gitmodules`, `.npmrc`, and the systemd units `.service`, `.timer`, `.socket`,
+`.mount`, `.path` and `.target`), registry exports (`.reg`, UTF-16 read automatically), `.env`
+and `.env.local`, `.env.production` and the like, `.properties`, `.editorconfig`, `.gitconfig`,
+`.gitignore`, `.dockerignore`, `.gitattributes`, and TOML (`.toml`, `Cargo.lock`).
 
 - **Coloured text** - sections, TOML tables and registry keys, keys, values, numbers,
   `true`/`false`/`on`/`off`/`yes`/`no` and TOML dates, registry types such as `dword:`, comments.
@@ -237,8 +267,9 @@ The **config viewer** colours the small key-and-value formats: INI (`.ini`, `.in
 - **Encoding**: *auto*, *UTF-8*, *UTF-16 LE* or *Windows-1252*. *Auto* follows a byte-order mark,
   else reads UTF-8 when the file is, else Windows-1252.
 - `.env` values are shown as they are, not hidden - the built-in viewer shows them too.
-- `.env.local` and the like are not offered (their extension is `local`); give the extension to
-  the config viewer under *Extensions given to a plugin* if you want them coloured.
+- A `.conf` that reads like nginx or Apache configuration - its first line that is no comment
+  opens a block, ends with `;` or is a tag - is left to the server config viewer.
+- `.env.json` and the like keep their own viewer: a name pattern comes after every extension.
 
 ### The PowerShell viewer
 
@@ -316,6 +347,86 @@ The **SVG viewer** is for `.svg` and `.svgz` files.
 - **Size**: the longest side 512, 1024 (default) or 2048 pixels. **Background**: transparent,
   white or black.
 - It never loads anything from outside the file: links to other files or web addresses are
-  ignored, only pictures embedded in the SVG itself are drawn. A file nested more than 256 levels
+  ignored, only pictures embedded in the SVG itself are drawn. A `<!DOCTYPE ...>` is skipped, so
+  no entity it defines is ever expanded. A file nested more than 256 levels
   deep, one whose `<use>` references would expand beyond a million elements, or a `.svgz` that
   unpacks to more than 64 MiB is refused with a notice.
+
+### The Dockerfile viewer
+
+The **Dockerfile viewer** is for `Dockerfile` and `Containerfile`, in any case, for names such as
+`Dockerfile.dev` or `Containerfile.prod`, and for `.dockerfile` and `.containerfile` files. It
+colours the instructions (`FROM`, `RUN`, `COPY` ...), the image and stage names in `FROM`, flags
+such as `--from` or `--mount`, the keys of `ENV`, `ARG` and `LABEL`, variables (`$VAR`,
+`${VAR:-default}`), strings, ports, comments and parser directives (`# syntax=...`), continued
+lines and heredocs; an instruction Docker does not know shows red. The shell part of `RUN`, `CMD`,
+`ENTRYPOINT` and `HEALTHCHECK` gets the shell script viewer's colours. No settings.
+
+### The SQL viewer
+
+The **SQL viewer** is for `.sql`, `.ddl`, `.dml`, `.psql`, `.pgsql` and `.mysql` files - scripts,
+migrations, dumps. One set of keywords covers standard SQL, PostgreSQL, MySQL and MariaDB, SQLite
+and SQL Server: keywords, types, literals, function calls, strings (with `''` and prefixes such as
+`N'...'` or `E'...'`), quoted names (`"..."`, `` `...` ``, `[...]`), variables and parameters
+(`@x`, `:name`, `$1`), line and nested block comments, and PostgreSQL's `$$ ... $$` bodies over
+several lines. A `.mysql` file, or a dump that MySQL or MariaDB wrote, also reads `#` comments,
+`"..."` strings and backslash escapes as MySQL does.
+
+- **Encoding**: *auto* (byte-order mark, else UTF-8 when the file is, else Windows-1252),
+  *UTF-8*, *UTF-16 LE*, *Windows-1252*.
+
+### The Makefile viewer
+
+The **Makefile viewer** is for `Makefile`, `makefile`, `GNUmakefile` and `.mk` files: targets and
+special targets such as `.PHONY`, every kind of assignment (`=`, `:=`, `::=`, `?=`, `+=`, `!=`),
+variable references and function calls (`$(VAR)`, `$(wildcard ...)`, `$@`), directives
+(`include`, `ifeq`, `define` ...), continued lines, and the recipe lines after a tab in the shell
+script viewer's colours.
+
+- **Encoding**: as the SQL viewer.
+
+### The server config viewer
+
+The **server config viewer** colours server configuration, each in its own grammar:
+
+- **nginx** - `nginx.conf`, `.nginx` files and an nginx-like `.conf`: directives, blocks
+  (`server`, `location` ...), variables such as `$host`, operators, comments and strings.
+- **Apache** - `httpd.conf`, `apache2.conf`, `.htaccess` and an Apache-like `.conf`: directives,
+  sections such as `<VirtualHost *:80>`, variables such as `%{HTTP_HOST}`, comments.
+- **OpenSSH** - `ssh_config` and `sshd_config`: `Host` and `Match` blocks, keywords, `%h` and the
+  like, comments.
+- **crontab** - the five time fields, `@reboot`, `@daily` ..., `NAME=value` lines; the command
+  stays plain.
+- **hosts** - the address and its names, comments.
+
+Values share their colours: strings, numbers with a unit (`30d`, `512k`), addresses
+(`127.0.0.1:8080`, `10.0.0.0/8`) and `on`, `off`, `yes`, `no`. Any other `.conf` goes to the
+config viewer first; it passes an nginx- or Apache-like one on to this viewer, which in turn
+leaves an INI-like one to the config viewer. A file that is not well formed is coloured as far as
+it reads, never refused.
+
+- **Encoding**: as the SQL viewer.
+
+### The C-family viewer
+
+The **C-family viewer** colours seven languages, chosen by the file's extension, never by its
+content:
+
+| Language | Extensions |
+| --- | --- |
+| C | `.c` |
+| C++ | `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, `.hxx`, `.h`, `.ino` (Arduino) |
+| C# | `.cs`, `.csx` |
+| Java | `.java` |
+| Kotlin | `.kt`, `.kts` |
+| Go | `.go` |
+| Rust | `.rs` |
+
+Keywords, types and constants of each language, numbers, comments, strings and characters, and
+what each language has of its own: the C and C++ preprocessor (`#include <...>`, `#define`), C++
+raw strings, C#'s `#region`, verbatim, interpolated and raw strings, Java and Kotlin annotations
+and text blocks, Kotlin's `$x` and `${...}` templates, Go's raw strings, and Rust's lifetimes,
+attributes, macros (`println!`), raw strings and raw names (`r#type`). Rust and Kotlin comments
+nest. A `.h` file is read as C++, which covers C's words too.
+
+- **Encoding**: as the SQL viewer.

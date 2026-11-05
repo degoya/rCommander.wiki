@@ -352,6 +352,16 @@ first of your own jobs back into the progress window, and *Queue* opens the queu
 operation confirmed with OK run one after the other: a waiting one you cancel is gone at once, a
 paused one lets the next go first.
 
+**Links to folders** - a symbolic link or a junction to a folder - are copied and moved as in
+Total Commander. A move within one drive renames the link itself; its target stays where it is.
+To another drive or a server, *Links to folders* (Settings, page *Transfers*) decides: *Copy the
+folder's contents* (the default) brings the folder it leads to as a plain folder, and a move then
+removes only the link, once everything below it has arrived - never the folder it leads to;
+*Copy the link* makes the link anew at the target, leading where it led (where the target can
+hold no links, the error says so); *Skip* passes it over and counts it as skipped. A link that
+leads back into a folder on its own path is not followed, so a copy never runs without end.
+Broken links and special files are not copied.
+
 **When a target exists**, a dialog shows both files (*New*, *Existing*) and offers *Overwrite*,
 *Overwrite all*, *Skip*, *Skip all*, *Overwrite all older*, *Copy all larger*, *Copy all smaller*,
 *Rename*, *Rename all*, *Rename the existing one* and *Rename to* with an editable name. **When a

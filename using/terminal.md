@@ -46,7 +46,9 @@ layout, and the menus and the command palette show what your layout prints on it
   Ctrl+V goes to the running program, so Claude Code can paste the image. When a program takes
   the mouse - Claude Code, `vim` with the mouse on - hold **Shift** while you select to select in
   the terminal instead; a program that copies by itself (Claude Code does, also over SSH) puts
-  its text on the Windows clipboard. Ctrl+Shift+C and
+  its text on the Windows clipboard - only from the terminal a panel shows, at most 1 MiB of text,
+  and the status line names the terminal that did (*Clipboard set by terminal ...*); a copy from a
+  terminal in the background is dropped. Ctrl+Shift+C and
   Ctrl+Shift+V copy and paste either way. *Copy text as soon as it is
   selected* (off by default) copies when you let go of the mouse. Text with a line break asks
   first (*Paste 3 lines?*), because each line break runs what comes before it: Enter pastes, Esc
@@ -286,12 +288,13 @@ Settings, page *Terminal*:
 | *Terminal follows the panel* | on | The shell changes to the panel's folder |
 | *Panel follows the terminal* | on | The files show the shell's last folder when you turn back |
 | *Shell integration* | on | New shells report their folder and prompt; without it neither direction follows. Applies to shells started from then on |
-| *End programs started in a terminal with it* | on | Closing a terminal, or rCommander, also ends what its shell started - `ssh`, a build, a window opened from it - so nothing keeps running unseen; off, only the shell ends. Windows (elsewhere closing the terminal hangs them up). Applies to terminals opened from then on |
+| *End programs started in a terminal with it* | on | Closing a terminal, or rCommander, also ends what its shell started - `ssh`, a build, a window opened from it - so nothing keeps running unseen; off, only the shell ends. Windows; on Linux and macOS closing the terminal hangs its programs up, and one that ignores the hang-up is ended 2 seconds later, by force after 2 more - with this setting off only the shell's own program. A program you detached with `setsid` keeps running. Applies to terminals opened from then on |
 | *Ctrl+C copies selected text* | on | Ctrl+C copies the selection and clears it; with nothing selected it interrupts. Off, Ctrl+C always interrupts |
 | *Right click copies selected text* | on | A right click copies the selection and clears it; with nothing selected it pastes (Windows). Off, a right click always pastes |
 | *Copy text as soon as it is selected* | off | Letting go of the mouse after selecting copies the text at once |
 | *Shift with the mouse selects text* | on | Shift while selecting selects in the terminal even when a program takes the mouse. Off, the mouse always goes to such a program |
-| *Programs may copy to the clipboard* | on | A program - also on a server - may put text on the clipboard (OSC 52), as Claude Code does; programs can never read it this way. Off, such copies are dropped |
+| *Programs may copy to the clipboard* | on | A program - also on a server - may put text on the clipboard (OSC 52), as Claude Code does; programs can never read it this way. Only the terminal a panel shows sets it, with at most 1 MiB of text. Off, such copies are dropped |
+| *Programs on a server may copy to the clipboard* | on | Off, only the programs of local and WSL terminals may copy; a copy from an SSH terminal is dropped. On, as in Windows Terminal |
 | *Ctrl+Alt+V pastes an image as a file path* | on | The clipboard's image is saved as a PNG where the terminal's program reads it (temp folder, `/mnt/...` in WSL, `/tmp` on an SSH server, uploaded without asking) and its path pasted; removed when the terminal closes. Off, the key does nothing |
 | *Ctrl+V pastes text* | on | Ctrl+V pastes the clipboard's text; with no text on it the key goes to the program. Off, Ctrl+V always goes to the program |
 

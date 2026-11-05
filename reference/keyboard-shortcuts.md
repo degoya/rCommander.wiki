@@ -191,7 +191,9 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `hostkeys.answer` | Asked: the question about an unknown host key when a connection opens | Answer the question about an unknown SSH host key: connect once, trust, or cancel |
 | `hostkeys.import_known_hosts` | Import known_hosts on the settings' Host keys page | Import the host keys of an OpenSSH known_hosts file (the user's own by default) |
 | `hostkeys.list` | Shown: the settings' Host keys page lists the trusted keys; its search field filters them | The trusted SSH host keys, optionally filtered by host, key type or fingerprint |
+| `hostkeys.list_revoked` | Shown: the settings' Host keys page lists the revoked keys after the trusted ones; its search field filters them | The SSH host keys a known_hosts file revoked, optionally filtered |
 | `hostkeys.remove` | Remove or Delete on a key of the settings' Host keys page, after a question | Forget a trusted SSH host key; the next connection asks again |
+| `hostkeys.remove_revoked` | Remove or Delete on a revoked key of the settings' Host keys page, after a question | Remove an SSH host key from the revoked keys; it is judged as any other again |
 | `hostkeys.replace` | Asked: the question about a changed host key when a connection opens | Replace a stored SSH host key with the changed key a server presented |
 | `config.export` | The database dialog's Export: settings, connections, trusted keys and the hotlist to a file | Export settings, connections, trusted host keys and certificates, hotlist and tabs to a file, unencrypted or sealed with an export password |
 | `config.import` | The database dialog's Import: read an export, then import the rows ticked | Import an rCommander export: dry_run previews new, changed and conflicting rows; secrets go straight into the vault |
@@ -332,7 +334,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `workspaces.rename` | F2 or Rename on the workspace at the cursor, the new name typed in the list (`workspaces.manager`) | Give a workspace another name |
 | `workspaces.update` | Save, or Apply with changes, stores the form: name, themes, active panel, split, tabs and terminals (`workspaces.manager`) | Change a workspace's name, panels or themes |
 
-244 commands: 58 with a key, 11 in the command palette, 127 in a dialog, 9 asked by the window, 28 shown by it, 11 without a way in, each for the reason it gives.
+246 commands: 58 with a key, 11 in the command palette, 128 in a dialog, 9 asked by the window, 29 shown by it, 11 without a way in, each for the reason it gives.
 
 ## Total Commander
 

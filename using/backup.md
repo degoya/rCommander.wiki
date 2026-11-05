@@ -48,7 +48,8 @@ Scheduled backups are not built in; the command line is meant for your own task 
 A backup holds the connections and host keys **in plain text** - names, hosts, users, ports,
 notes - and passwords, private keys and passphrases **only encrypted**. Without your master
 password the stored secrets in a backup cannot be used, by you or by anyone who finds the file.
-Keep the master password; there is no way to recover it.
+Keep the master password; there is no way to recover it. On Linux and macOS the database and
+its working files are readable by you alone, from the moment they are created.
 
 ## Restore
 
@@ -58,7 +59,10 @@ done only in the window, never by a command line or an assistant.
 1. Choose **Configuration > Database...** in the menu bar and open the tab **Restore**.
 2. Enter the backup file, or pick it with **Browse...**, and click **Restore**.
 3. rCommander checks the file: it must be intact, an rCommander database, and not from a newer
-   rCommander version than the one you run. A file that fails is refused and nothing changes.
+   rCommander version than the one you run. A backup holding a table, trigger or view that
+   rCommander does not create - something added to the file by other means - is refused too
+   (*This backup holds a table, trigger or view rCommander does not create*). A file that fails
+   is refused and nothing changes.
 4. It backs up the current state first, as `rcommander-<date>-<time>-before-restore.db` in the
    `backups` folder next to the database, and tells you where.
 5. **Restart rCommander.** The backup replaces the database when rCommander starts next, before
@@ -68,7 +72,9 @@ done only in the window, never by a command line or an assistant.
    is set aside as `rcommander.db.restore-rejected`, the database stays, and rCommander tells you.
 
 After a restore, stored secrets need the master password that was in force when the backup was
-made.
+made. Changing the master password does not change the backups made before: they still open
+with the old one. Keep it while you keep them, or make a new backup after the change and delete
+the older ones.
 
 ## Export and import settings and connections
 
@@ -89,7 +95,8 @@ file and import that file there.
    - **Hotlist and tabs** - the directory hotlist and the folder tabs of both panels.
 3. Keep **Encrypt with an export password (recommended)** ticked and type an export password
    twice. It is the file's own password, not the master password (it may be the same). Without
-   it the file cannot be imported, and it cannot be recovered.
+   it the file cannot be imported, and it cannot be recovered. With passwords and keys in the
+   file it needs at least 8 characters.
 4. Tick **Include passwords, private keys and passphrases** only if they are to go along. In an
    encrypted file they are protected by the export password. In an unencrypted file they are
    written **in plain text**; rCommander asks you to confirm that before it writes such a file.
@@ -133,7 +140,10 @@ Some entries are shown unticked with a warning and are imported only if you tick
   connection's key file: opening it sends your Windows sign-in to that server.
 
 A wrong export password, a damaged or changed file, a file from a newer rCommander or one larger
-than 8 MiB is refused as a whole, and nothing changes.
+than 8 MiB is refused as a whole, and nothing changes. So is an encrypted file whose key settings
+ask for more memory or time than an import allows (more than 256 MiB of memory, 8 passes or 4
+parallel lanes) -
+refused before any work is done, so a crafted file cannot stall the computer.
 
 ### Security notes
 

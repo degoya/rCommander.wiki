@@ -97,6 +97,10 @@ other, and Esc closes the top one.
   down to that many, its own size still in the status line and for the zoom (Settings, page
   *Appearance*: *Largest picture shown at full detail*). Only files above 256 MiB, 256 million
   pixels or 32768 pixels a side are refused, and a damaged one says so.
+- **Viewer plugins** colour many more formats - JSON, XML, YAML, CSV, configuration files,
+  scripts, SQL, Dockerfiles, Makefiles, server configuration, diffs, logs, web code, SVG and
+  C-like languages from C to Rust - chosen by the file's extension or its whole name; **7**
+  switches between a plugin's views. See [Plugins](plugins#the-bundled-viewers).
 - **.nfo and .diz** open in the DOS character set (code page 437) without wrapping, so their
   box-drawing art stays whole; **S** switches any text to DOS, **A** back to ANSI (Settings, page
   *Appearance*: *Open as DOS text (code page 437)* lists the extensions). DOS text draws its lines
@@ -180,7 +184,12 @@ names its position.
 - **Preview first:** every new name, and every conflict - two entries getting the same name, a
   name already taken, a name Windows refuses. A plan with a conflict renames nothing.
 - **Swaps and rings** (`a` → `b` → `a`) and case-only changes (`readme.TXT` → `README.txt`) work,
-  through temporary names.
+  through temporary names. A name another program takes in the moment before a rename is never
+  overwritten.
+- **A rename that fails halfway** through a swap or a ring is undone at once: every name is as
+  before, and the message names the first error. With *Undo a failed multi-rename* (Settings,
+  page *Transfers*, on) switched off, or when undoing fails too, it stops there and lists each
+  file left under a temporary name with the name it was to get; **Undo** puts them back.
 - **Undo** reverses the latest multi-rename as far as it got, also after a cancel or a crash, and
   refuses as a whole when an entry has changed since.
 - Key and credential files are never renamed this way.

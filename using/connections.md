@@ -326,9 +326,11 @@ with passwords.
   Commander's registry entry says; `wcx_ftp.ini` where `wincmd.ini` names it or beside it. You can
   also type the path of either file or pick it with **Browse...**. They are read as UTF-16, UTF-8 or ANSI, at most 1 MiB each,
   and never changed. Of the `%variables%` in their paths only those Total Commander itself uses
-  are filled in (`%COMMANDER_PATH%`, `%APPDATA%`, `%USERPROFILE%`, `%ProgramFiles%` and the like);
-  any other one leaves its entry *Not imported*, so a file cannot pull other values from your
-  environment.
+  are filled in (`%COMMANDER_PATH%`, `%APPDATA%`, `%USERPROFILE%`, `%ProgramFiles%` and the like),
+  so a file cannot pull other values from your environment. As in Total Commander, any other
+  name, or one that is not set, stays in the path as written, one set to nothing becomes nothing,
+  and a `%` that opens no name (`C:\100% done`) is plain text. A path written as `\\?\C:\x` or
+  `\\?\UNC\server\share` is taken as `C:\x` or `\\server\share`.
 - **Preview first:** *Read* lists the hotlist entries, the tabs of the left and right panel and
   the connections, each as *New*, *Already there*, *Changed*, *Folder missing* or *Not imported*
   with its reason. You tick what to import, then *Import*.
@@ -451,8 +453,12 @@ rCommander keeps the SSH host keys you trusted with their SHA256 fingerprint, th
 - **An unknown key of another type** for a server whose key you trusted (say an Ed25519 key where
   an RSA one is stored) is shown as unknown with a warning that other key types are stored;
   rCommander asks the server for the stored key types first.
+- **A revoked key** - one an imported `known_hosts` file marks `@revoked` - stops the connection
+  at once, before any question and whatever server presents it: *This SSH server presented a host
+  key that an imported known_hosts file marks as revoked.* No password or key is sent, and such a
+  key can be neither trusted nor saved.
 - These are your decisions only: no assistant can trust, replace or forget a key. An assistant can
-  list the stored keys; over MCP an unknown key is refused.
+  list the stored keys and the revoked ones; over MCP an unknown key is refused.
 
 ### Managing trusted keys and certificates
 
@@ -468,7 +474,10 @@ without a port.
 - **Import known_hosts** reads your own OpenSSH file (`%USERPROFILE%\.ssh\known_hosts`). The note
   under the page says how many keys were new, already trusted, changed and skipped. A key in the
   file that differs from the one you trusted is never taken over: the trusted key stays, and the
-  note is shown as a warning.
+  note is shown as a warning. A line marked `@revoked` is kept as a revoked key.
+- **Revoked keys** are listed last, as *Revoked (...)* in the *Server* column with the server
+  names of their `known_hosts` line. Remove on one asks *Remove the revocation of the key ...?*; after Enter a
+  server presenting it is judged like any other key again.
 - Nothing on this page trusts a key; a new key is trusted only in the question of the connection
   that meets it.
 
@@ -555,6 +564,14 @@ worth a try. The data connection always goes to the server's own address, whatev
 names. An unencrypted **FTP** session says in the status line that the password and the files
 cross the network in clear.
 
+**Before a password goes over plain FTP** rCommander asks, before it sends the user name: *Send
+the password unencrypted?* - **Send this time** (the next connection only), **Send until
+rCommander closes** (that server, until you quit), or **Cancel**, which sends nothing. Connect
+again after a yes. An anonymous login sends no password and never asks. *Ask before a password
+goes over plain FTP* (Settings, page *Transfers*, on) off logs in at once and only warns
+afterwards. An assistant cannot answer this question: its FTP login is refused (*Allow it in
+rCommander first*) and the question waits in the window for you.
+
 ## FTPS certificates
 
 Many FTPS servers - NAS devices, routers, small hosters - sign their own certificate. rCommander
@@ -589,6 +606,11 @@ never switches the check off; it asks you once, as for an SSH host key.
   target fails, the error says so (*On the target:*); a lost connection on either side resumes
   as below.
 - **At once:** two transfers per server and four in all by default (settings page *Transfers*).
+- **Rights of an SFTP upload:** while it runs, the file on the server is readable by you alone;
+  once complete it gets *Rights of a completed SFTP upload* (Settings, page *Transfers*):
+  *Everyone may read* (644, the default), *The group may write too* (664) or *Only you* (600). A
+  copy that keeps the source's attributes sets those afterwards; a file overwritten in place keeps
+  its own rights. For connections made after the change.
 - **Resume:** when the connection breaks, the file is tried again after 5, 10 and 20 seconds on a
   new connection and continues where its `.rcpart` part ends - over SFTP and over FTP when the
   server supports `REST` (otherwise it starts over). It continues only while the source keeps its
