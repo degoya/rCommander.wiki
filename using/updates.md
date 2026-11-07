@@ -36,9 +36,13 @@ the command instead (for example `scoop update rcommander`), with *Copy command*
 
 ## Installing
 
-When an update is there, the status line says so. *Install* (on the notice or on the *Updates*
-settings page) downloads it, checks it, closes rCommander, swaps the program files and starts the
-new version, which opens your folders and tabs again. The first start after an update says so
+When an update is there, the status line says so. *Install and restart* on the *Updates* settings
+page is one click: if the update is not downloaded yet, it downloads it first (the page shows the
+progress), checks it, closes rCommander, swaps the program files and starts the new version, which
+opens your folders and tabs again. Closing the settings meanwhile does not stop it; a job running
+in the queue holds it back until the queue is empty, and a failed download installs nothing.
+An installation rCommander cannot update itself shows *Download* instead (or, from a package
+manager, the command to copy). The first start after an update says so
 in the status line (*Show what is new after an update*): *What's new* opens the changelog in your
 browser, *Close* puts the line away.
 
@@ -54,9 +58,10 @@ What runs while rCommander restarts ends with it: terminals and their programs, 
 
 *Install updates by themselves*:
 
-- **Off** (default): you install.
-- **When quitting:** a new version is downloaded in the background and installed as rCommander
-  ends; the next start runs it.
+- **Off:** you install.
+- **When quitting** (default): a new version is downloaded in the background and installed as
+  rCommander ends; the next start runs it. A download that is not finished when you quit never
+  holds quitting up - the next start downloads again, and the next quit installs.
 - **When idle:** also restarts into it once nothing has happened for *Minutes without input
   before an idle update* (30): no input, no job in the queue, no terminal or SSH session, no open
   dialog.

@@ -407,6 +407,17 @@ disconnects and tests over MCP (`connections_connect`, `connections_disconnect`,
 2. **Private key** - stored in the vault (with its passphrase), or referenced by its file path.
 3. **Password** - stored in the vault; *Keyboard-interactive* when the server only asks by prompt.
 
+**One-time codes (two-factor login).** A server that asks for a verification code after the
+password - PAM `google-authenticator`, Duo in TOTP mode - can be answered by rCommander itself:
+paste the `otpauth://totp/...` link or the Base32 secret from the authenticator setup into the
+connection's *One-time code seed*. The seed is stored in the vault, and at the login rCommander
+answers the server's question for a code (`verification code`, `one-time`, `OTP`, `token`) with
+the current code; the other questions are answered as before. Without a seed the question stays
+unanswered, as before. *Answer one-time code questions at the SSH login* (Settings, on by
+default) switches it off. A server that asks for the code only after the login gets it from a
+login script's *Send one-time code* step. The seed and the codes never appear in logs or MCP
+answers; an assistant only sees that a connection has a seed.
+
 The server's host key is checked before any secret is read, and the log names the method that
 got in, never a secret. When a stored secret is needed and the vault is locked, the window asks
 for the master password; an assistant's call is refused with *vault locked* instead and never
@@ -481,6 +492,28 @@ without a port.
 - Nothing on this page trusts a key; a new key is trusted only in the question of the connection
   that meets it.
 
+## Server inventories
+
+Servers kept in NetBox, Proxmox or another inventory need not be entered a second time. An
+inventory plugin reads the hosts of such a system, and rCommander keeps a folder of connections in
+step with them. **Inventories** under the connection manager's tree sets one up: a *Name*, the
+*Plugin*, the *Address* of the system and its API token. The token is stored in the vault and sent
+only to that address; the plugin never sees it, and a new address or plugin forgets it.
+
+*Preview* shows what a sync would do - new, changed, unchanged, no longer in the inventory, left
+out - without changing anything; *Sync* does it. Your own fields of a connection - credentials,
+login script, drive-bar mark, and the user, protocol, note and tags after the first sync - stay
+as they are. A host that left the inventory is counted, never deleted. *Inventory sync every
+(minutes)* (Settings, 60) syncs every inventory synced before again; 0 syncs only when you ask.
+An inventory that lists more than 10,000 hosts is refused, and a host with a broken name,
+address or folder is left out and counted.
+
+The inventory plugins for particular systems are installed like any plugin (*Settings, Plugins*);
+`rcommander plugin new --type inventory` starts one of your own
+([Plugin development](plugin-development)). An assistant lists the inventories and
+starts a sync over MCP (`inventory_sources`, `inventory_refresh`); setting one up or deleting it
+is always done in the window.
+
 ## Login scripts
 
 A login script types after an SSH login what you would type, step by step:
@@ -491,6 +524,7 @@ A login script types after an SSH login what you would type, step by step:
 | *Send text* | Types a text, optionally followed by Enter |
 | *Send secret* | Types the connection's password or a secret stored with the script, never shown |
 | *Send Enter* | Presses Enter |
+| *Send one-time code* | Types the current one-time code of the connection's seed |
 | *Pause* | Waits some milliseconds |
 
 Templates start the common cases: *sudo -i with password*, *su - root* and *Second password after

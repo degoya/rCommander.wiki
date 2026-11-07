@@ -1,9 +1,11 @@
 # Plugins
 
 > **Pre-alpha.** Viewer plugins - the first kind - are in the current build, and rCommander ships
-> eighteen - viewers for JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
+> twenty-two - viewers for JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
 > PowerShell, Python, diffs, logs, web code, SVG, Dockerfiles, SQL, Makefiles, server
-> configuration and C, C++, C#, Java, Kotlin, Go and Rust. Packers, file systems, connection
+> configuration, C, C++, C#, Java, Kotlin, Go and Rust, Terraform/HCL, Protocol Buffers and
+> GraphQL, Ruby, Perl, Lua and VBScript, reStructuredText, LaTeX and BibTeX. Secret sources and
+> server inventories ([Connections](connections#server-inventories)) are plugins too. Packers, file systems, connection
 > types, columns and the other kinds come later, one stage at a time.
 
 A plugin adds a file format to rCommander. It is a signed package (`.rcplug`) that runs in a
@@ -142,7 +144,7 @@ documentation says: stop it (or `bw lock`) when you do not need it.
 
 ## The bundled viewers
 
-rCommander ships eighteen viewer plugins. Each is installed at the first start and switched on;
+rCommander ships twenty-two viewer plugins. Each is installed at the first start and switched on;
 disable one on the Plugins page to get the built-in viewer back for its files. A bundled viewer
 that an older development build of rCommander installed, and that no longer passes the signature
 check, is replaced by the bundled one at the next start; its switch, its version choice and its
@@ -258,7 +260,9 @@ The **config viewer** colours the small key-and-value formats: INI (`.ini`, `.in
 `.conf`, `.gitmodules`, `.npmrc`, and the systemd units `.service`, `.timer`, `.socket`,
 `.mount`, `.path` and `.target`), registry exports (`.reg`, UTF-16 read automatically), `.env`
 and `.env.local`, `.env.production` and the like, `.properties`, `.editorconfig`, `.gitconfig`,
-`.gitignore`, `.dockerignore`, `.gitattributes`, and TOML (`.toml`, `Cargo.lock`).
+`.gitignore`, `.dockerignore`, `.gitattributes`, TOML (`.toml`, `Cargo.lock`) and Visual Studio
+solutions (`.sln`: its projects and sections, GUIDs and versions; the tree shows a node per
+project and section).
 
 - **Coloured text** - sections, TOML tables and registry keys, keys, values, numbers,
   `true`/`false`/`on`/`off`/`yes`/`no` and TOML dates, registry types such as `dword:`, comments.
@@ -350,7 +354,10 @@ The **SVG viewer** is for `.svg` and `.svgz` files.
   ignored, only pictures embedded in the SVG itself are drawn. A `<!DOCTYPE ...>` is skipped, so
   no entity it defines is ever expanded. A file nested more than 256 levels
   deep, one whose `<use>` references would expand beyond a million elements, or a `.svgz` that
-  unpacks to more than 64 MiB is refused with a notice.
+  unpacks to more than 64 MiB is refused with a notice. So is a drawing whose arcs would be cut
+  into more than a million curves (an arc of a huge radius), or whose transparent, filtered,
+  masked or clipped groups would need more than 64 million pixels of intermediate canvases -
+  a drop shadow over the whole picture draws at 1024 pixels but is refused at 2048.
 
 ### The Dockerfile viewer
 
@@ -428,5 +435,51 @@ raw strings, C#'s `#region`, verbatim, interpolated and raw strings, Java and Ko
 and text blocks, Kotlin's `$x` and `${...}` templates, Go's raw strings, and Rust's lifetimes,
 attributes, macros (`println!`), raw strings and raw names (`r#type`). Rust and Kotlin comments
 nest. A `.h` file is read as C++, which covers C's words too.
+
+- **Encoding**: as the SQL viewer.
+
+### The HCL viewer
+
+The **HCL viewer** colours Terraform's `.tf` and `.tfvars` and every other `.hcl` file (Packer,
+Nomad, Terragrunt, Vault policies, `.terraform.lock.hcl`): block types and labels, attribute
+names, strings with the `${...}` and `%{...}` sequences inside them, heredocs (`<<EOT`,
+`<<-EOT`), `for` expressions, type constraints, functions, numbers and comments. A quoted string
+its line leaves open shows red. A `.tfvars.json` is JSON and opens in the JSON viewer.
+
+- **Encoding**: as the SQL viewer.
+
+### The schema viewer
+
+The **schema viewer** colours Protocol Buffers (`.proto`, proto2, proto3 and editions) and
+GraphQL (`.graphql`, `.gql`, `.graphqls`), chosen by the extension: keywords, scalar and declared
+types, fields, an `rpc`'s name, options, strings, numbers and comments; in GraphQL also
+variables (`$id`), directives (`@deprecated`) and `"""` block strings.
+
+- **Encoding**: as the SQL viewer.
+
+### The script viewer
+
+The **script viewer** colours four scripting languages, chosen by the file's name:
+
+| Language | Names |
+| --- | --- |
+| Ruby | `.rb`, `Gemfile`, `Rakefile` |
+| Perl | `.pl`, `.pm` |
+| Lua | `.lua` |
+| VBScript | `.vbs` |
+
+Keywords, variables, constants and classes, functions, strings with what each language puts in
+them (Ruby's `%w[...]` and `#{...}`, Perl's `q`, `qq`, `qw`, `m`, `s` with any delimiter, Lua's
+long strings `[[...]]`), heredocs, numbers and comments - Ruby's `=begin` blocks, Perl's POD,
+Lua's long comments.
+
+- **Encoding**: as the SQL viewer.
+
+### The markup viewer
+
+The **markup viewer** colours reStructuredText (`.rst`), LaTeX (`.tex`, `.sty`) and BibTeX
+(`.bib`): section titles with their underlines, directives, roles, targets and literal blocks;
+LaTeX commands, environments, math and `%` comments; BibTeX entry types, citation keys, fields and
+values.
 
 - **Encoding**: as the SQL viewer.

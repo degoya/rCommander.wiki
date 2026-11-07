@@ -201,6 +201,10 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `import.remote_desktop_manager` | The manager's Import RDM export... page under the tree (`connections.manager`) | Import the SSH connections of a Remote Desktop Manager export (.rdm without a master key); dry_run only previews; never a password |
 | `import.total_commander` | The settings' Import page: Import from Total Commander... | Import Total Commander's hotlist, tabs, FTP connections, list colours and list font (wincmd.ini, wcx_ftp.ini); dry_run only previews; never a password |
 | `import.total_commander_passwords` | Take the passwords in the import from Total Commander the settings open, with the master password | Take the FTP passwords of connections imported from Total Commander into the vault |
+| `inventory.refresh` | Inventories under the tree: Preview or Sync on a source; the schedule of inventory.refresh_minutes syncs one synced before (`connections.manager`) | Sync an inventory source's folder of connections with the hosts its inventory lists now; with preview only the plan |
+| `inventory.source_delete` | Inventories under the tree: Delete on a source (`connections.manager`) | Remove an inventory source and its stored token; its connections stay |
+| `inventory.source_save` | Inventories under the tree: Save a source's name, plugin, address and token (`connections.manager`) | Set up or change an inventory source: plugin, address, folder and the token it sends |
+| `inventory.sources` | Shown: the connection manager's Inventories page | The inventory sources with their last sync, and the installed inventory plugins; never a token |
 | `login_scripts.assign` | The connection's form: its login script (`connections.manager`) | Set the login script a connection types after it logged in, or none |
 | `login_scripts.clear_secret` | The login-script editor: a step's secret (`connections.manager`) | Remove a secret stored with a login script |
 | `login_scripts.create` | The login-script editor (`connections.manager`) | Add a login script: steps that wait for prompts and send text or stored secrets |
@@ -318,7 +322,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `app.about` | Shown: the settings' About page (About rCommander in the command palette) | Which build runs: version, commit, build time, platform, licence, authors and addresses |
 | `update.check` | Command palette: *Check for updates* | Check for a newer rCommander now against the signed manifest; changes no file |
 | `update.download` | The Updates page of the settings: Download | Download the offered version, kept only when its size and SHA-256 match the manifest |
-| `update.install` | The Updates page of the settings: Install and restart | Install the downloaded version and restart; the old one comes back if the new fails |
+| `update.install` | The Updates page of the settings: Install and restart | Install the offered version and restart, downloading it first when needed; the old one comes back if the new fails |
 | `update.status` | Shown: the Updates page of the settings and the notice in the status bar show it | Running version, channel, last check and its result, the offer with its notes, download and install state |
 | `theme.delete` | Delete at an own theme on the settings' Themes tab, while no mode draws with it | Delete an own colour theme; not a built-in one, nor the theme a mode draws with |
 | `theme.list` | Shown: the Themes tab of the settings' Appearance page lists every theme, the one of each mode chosen | The colour themes: id, name, mode (light or dark), built in or own, and whether it is the mode's theme |
@@ -334,7 +338,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `workspaces.rename` | F2 or Rename on the workspace at the cursor, the new name typed in the list (`workspaces.manager`) | Give a workspace another name |
 | `workspaces.update` | Save, or Apply with changes, stores the form: name, themes, active panel, split, tabs and terminals (`workspaces.manager`) | Change a workspace's name, panels or themes |
 
-246 commands: 58 with a key, 11 in the command palette, 128 in a dialog, 9 asked by the window, 29 shown by it, 11 without a way in, each for the reason it gives.
+250 commands: 58 with a key, 11 in the command palette, 131 in a dialog, 9 asked by the window, 30 shown by it, 11 without a way in, each for the reason it gives.
 
 ## Total Commander
 
