@@ -298,6 +298,12 @@ Settings, page *Terminal*:
 | *Ctrl+Alt+V pastes an image as a file path* | on | The clipboard's image is saved as a PNG where the terminal's program reads it (temp folder, `/mnt/...` in WSL, `/tmp` on an SSH server, uploaded without asking) and its path pasted; removed when the terminal closes. Off, the key does nothing |
 | *Ctrl+V pastes text* | on | Ctrl+V pastes the clipboard's text; with no text on it the key goes to the program. Off, Ctrl+V always goes to the program |
 
+**Panels read again after a command.** When the shell of a local or WSL terminal is back at its
+prompt after a command you entered, the panels that show local folders are read again, so a file
+the command made appears at once - also with the [file watcher](panels#file-watcher) off. It needs
+the shell integration and never applies to SSH terminals. *Read the panels again when a terminal
+command ends* (Settings, page *Folders*, on) switches it off.
+
 When rCommander ends - closed, after a crash or from the task manager - its terminals end with
 it; nothing stays behind in the process list. Closing takes at most about three seconds, also
 while a network share does not answer or an assistant's MCP request is still open; after that

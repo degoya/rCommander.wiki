@@ -13,6 +13,14 @@
 - **The path bar** above each list shows the folder as segments: click one to go there. Click the
   free space after the last segment and the bar turns into a *Go to:* field for a typed path,
   also a server's as `sftp://<connection name>/<path>` or `ftp://<connection name>/<path>`; Enter goes, Esc cancels.
+  Environment variables are filled in as in Total Commander: `%LOCALAPPDATA%\Temp` or
+  `%USERPROFILE%\Documents` go there (the folder variables Windows sets - `APPDATA`,
+  `LOCALAPPDATA`, `USERPROFILE`, `ProgramFiles`, `ProgramData`, `TEMP` and the like); any other
+  `%NAME%` stays as typed. The same holds for `cd` in the [command line](#command-line).
+- **Compatibility folders such as `Anwendungsdaten` or `Application Data`** in your user folder are
+  links Windows keeps for old programs, and Windows refuses to list them. Entering one shows the
+  folder it leads to (`AppData\Roaming`) with that folder's path, as Total Commander does; a folder
+  that is no link and refuses you still says *access denied*.
 - **A `..` row** heads every folder that has a parent, as in Total Commander: Enter on it goes up,
   and after going up the cursor stands on the folder you came from.
 - **The window remembers** its size, position and whether it was maximized.
@@ -30,6 +38,8 @@ Each panel has its own view and sort order.
   `<DIR>` in the size column.
 - **Brief view** (Ctrl+F1): names only, in as many columns as fit; folders are shown as
   `[name]`. Left and Right move between the columns.
+- **Thumbnails** (Ctrl+Shift+F1, **View > Thumbnails**): a grid of tiles, each a picture's
+  thumbnail - or the entry's icon - over its name. See [Thumbnails](#thumbnails).
 - Both views draw only the rows you see, so large folders scroll without waiting.
 - **The scroll bar** works as in Windows: drag its thumb and the list follows until you let go,
   even with the pointer off the bar; a click above or below the thumb scrolls a screen.
@@ -61,6 +71,104 @@ Each panel has its own view and sort order.
 - **An *Owner* column** shows user and group (`alice:staff`) where they are known: on an SFTP
   server, and local folders on Linux and macOS. It is off at first; turn it on under Settings,
   *Appearance*, *Owner column*. Its width is dragged like the others.
+
+### Column sets and the comments view
+
+Besides the full and the brief view, a panel can show columns of your choosing, as Total
+Commander's custom columns.
+
+- **A column set** is a name and 1 to 16 columns, each a field - *Name*, *Extension*, *Size*,
+  *Packed size*, *Modified*, *Created*, *Last access*, *Attributes*, *Rights*, *Owner*, *Group*
+  or *Comment* - with a title (the field's name when empty), a width of 24 to 640 pixels and an
+  alignment. The name always comes first and takes the rest of the width; without an
+  *Extension* column it shows the whole name. *Attributes* shows Windows' flags (`rahs`, `-` for
+  one that is not set), elsewhere the rights. A field a place does not know - the last access on
+  an FTP server, say - stays empty.
+- **Settings, page *Appearance*, tab *Columns*** (or **View > Column sets...**) makes and edits
+  them: *New*, *Copy*, *Up*, *Down* and *Delete* for the list of sets; for the set chosen its
+  *Name*, its *Columns* (*Add column*, *Column up*, *Column down*, *Remove*) and *Folder masks*;
+  *Save* keeps it. Up to 64 sets are kept. Deleting asks nothing - a set is quickly made again.
+- **Showing a set:** a right click on the column header opens the menu of the views - *Full
+  view*, *Brief view*, *Comments*, each column set, and *Configure...*; the command palette has a
+  row *Column set: <name>* for each. Drag a column's edge to change its width; the set keeps it.
+- **Sorting** by *Created*, *Last access* and *Comment* works with a click on their title, as by
+  the other columns; attributes, rights, owner, group and the packed size do not sort.
+- **Automatic column sets:** a set's *Folder masks* (separated by `;`, such as
+  `D:\Photos\*;sftp://*`) are compared with the path as the path line shows it. A panel entering
+  a folder that a mask matches shows that set; the first set in the list wins. Where no mask
+  matches, *Where no folder mask matches* (*Unchanged*, *Full view*, *Brief view*) decides. A
+  view you choose by hand stays until the panel enters a folder of another set. *Switch to a
+  column set by folder* (same tab) or **View > Automatic column sets** turns this off. A tab
+  you switch to keeps the view it had.
+- **The comments view** (**Ctrl+Shift+F2**, **View > Comments**, again to go back) shows name,
+  extension and each entry's comment from the folder's `descript.ion` (see
+  [Properties](#properties-attributes-and-links)). Comments are read only while a view shows a
+  *Comment* column, after the list itself, so other views pay nothing for them; F2 reads them
+  again.
+
+An assistant lists, makes, changes and deletes column sets over [MCP](mcp) (deleting
+asks you first) and switches a panel to a set or to the comments view.
+
+### Thumbnails
+
+**Ctrl+Shift+F1** shows the panel as a grid of tiles, as Total Commander's thumbnail view: PNG,
+JPEG, GIF, WebP, BMP and ICO files show a small picture of themselves, everything else its icon,
+each over its name. Ctrl+F1 or Ctrl+F2 go back to a list.
+
+- **The arrows** move a tile left or right and a line up or down; PgUp and PgDn move a page of
+  lines less one. Selecting, opening and the F-keys work as in the lists.
+- **Ctrl and the mouse wheel** make the tiles larger or smaller; *Tile size* (Settings, page
+  *Appearance*, tab *Thumbnails*; 32 to 512 pixels, 96 at first) keeps it.
+- Only the tiles on screen and one line below are made, in the background, two at a time, with
+  the Lister's limits for pictures; a tile scrolled away before its turn is skipped, so a large
+  folder scrolls without waiting.
+- **On disk:** with *Keep thumbnails on disk* (on) the thumbnails of local files are kept in your
+  cache folder, so a folder shows them at once the next time. *Disk cache size (MiB)* (16 to
+  4096) bounds it: at the start the thumbnails used longest ago go. *Clear cache* empties it.
+- **Servers, devices and archives** show icons only, and nothing is read for a thumbnail, until
+  you turn on *Thumbnails on servers, devices and in archives*; then pictures up to 32 MiB are
+  read whole and their thumbnails stay in memory only.
+- **Explorer's thumbnails** (Windows): *Explorer's thumbnails for other files* (off) gives PDFs,
+  videos and documents the thumbnail Explorer shows. This runs the thumbnail handlers other
+  programs installed inside rCommander, on every file you look at - leave it off unless you trust
+  them.
+
+An assistant switches a panel to the thumbnails view over [MCP](mcp)
+(`panel_set_view`).
+
+## Folder tree
+
+A folder tree shows the folders of the drive or server a panel is on, as in Total Commander.
+Every tree reads only what you open: a folder lists its subfolders when you unfold it, so there
+is never a scan of a whole drive and no tree file is written. It works on local drives, network
+shares, WSL, in archives, on SFTP and FTP servers and on devices.
+
+- **Tree in the panel** (**Ctrl+F8**, **View > Tree in panel**): the panel shows the tree of its
+  drive in place of the files, unfolded down to its folder. The other panel follows the tree's
+  cursor once it rests for a moment; with *Tree: Enter opens the folder in the panel* (Settings,
+  page *Folders*) only after Enter or a double-click. **Ctrl+F1**, **Ctrl+F2**, Ctrl+F8 again or
+  another drive show the files again.
+- **Separate tree** (**Ctrl+Shift+F8**, **View > Separate tree**) switches between no tree, one
+  tree left of both panels that follows the active one, and one tree beside each panel - the
+  setting *Separate tree* (Settings, page *Appearance*). It follows its panel's folder and leads
+  it: a folder chosen in the tree opens in the panel, with the same rule as above. Drag the
+  tree's right edge to change its width (*Separate tree's width*); a double-click puts it back.
+  **Shift+Tab** moves the keyboard between a file list and its tree.
+- **Folder tree dialog** (**Alt+F10**, **View > Folder tree dialog...**): the tree of the active
+  panel's drive in a dialog; **Enter** (*OK*) sends the active panel to the folder chosen, **Esc**
+  cancels.
+
+| Key in a tree | Action |
+| --- | --- |
+| Up, Down, PgUp, PgDn, Home, End | Move the cursor |
+| Right / Left | Unfold the folder, or step to its first subfolder / fold it, or step to its parent |
+| Letters | Jump to the next folder with that start among those already read |
+| F2 | Read the folder under the cursor again |
+| Enter | Open the folder in the panel (in the dialog: go there and close) |
+
+A tree reads a folder again after its panel was read again. It holds at most 100,000 folders;
+past that it says so and reads no more. File operations, the context menu and drag and drop in a
+tree come later. An assistant shows or hides a panel's tree over MCP (`panel_show_tree`).
 
 ## Sorting
 
@@ -129,15 +237,57 @@ rows at once. A click with Ctrl or Shift never starts a drag.
 **The status line** under each panel sums the selection against the whole folder, for example
 *1.2 MiB of 40 MiB in 3 of 120 files, 0 of 8 folders*.
 
+**Saving and loading a selection** (menu **Mark**), as in Total Commander:
+
+- *Save selection* keeps the panel's selection; **Num `/`** (*Restore selection*) brings it back,
+  also in another folder with the same names.
+- *Save selection to file...* writes the selected names, one per line (in a flat view their
+  relative paths), to a text file in UTF-8.
+- *Load selection from file...* and *Load selection from clipboard* select the names a text file
+  (UTF-8, UTF-16 or ANSI, names in `"` allowed) or the clipboard's text lists. Names that are not
+  in the folder are passed over; the status line says *3 selected, 1 not found*.
+
+The files must lie on this computer's disks. **Commands > Load list file...** shows a list file -
+one full path per line - as a flat list, like the [branch view](#branch-view), with the folder
+they share as its root; missing entries are passed over and counted.
+
 ## Opening files
 
 - **Enter** or a **double-click** on a folder opens it; on a file it starts a program or opens
-  the file in the program Windows associates with it.
+  the file in the program Windows associates with it - unless one of rCommander's own
+  [internal associations](#internal-associations) takes the file first.
 - **Enter on a zip, 7z or tar archive** opens it like a folder; see [Archives](archives).
 - **Ctrl+PgDn** opens only folders and archives, never starts a program.
 - **Backspace** or **Ctrl+PgUp** goes up one level, **Ctrl+\\** to the root of the drive.
 - **F2** or **Ctrl+R** reads the folder again, keeping cursor and selection where they can stay.
 - A folder that cannot be read shows its message in the panel; the panel stays usable.
+
+## Internal associations
+
+As in Total Commander, rCommander can open files by type with programs of your choosing, ahead of
+the system's associations. **File > Internal associations by file kind...** (or Settings, page
+*Programs*, *Internal associations...*) lists the rules in the order they are tried; the first
+whose mask matches counts.
+
+- **A rule** has a **mask** as for Num+ (`*.log *.txt`, masks after `|` excluded), a description,
+  a symbol, the command **open** - what Enter and a double-click run - and further named commands
+  for the context menu, such as *view* or *print*.
+- **A command** is a program with parameters, rows of rCommander's or Total Commander's commands,
+  or one of your own commands - the same fields as *Own commands*. A program needs the file:
+  `%1` (or `"%1"`) is the file, `%2` every marked file, or `%N`, `%S`, `%L` as for own commands.
+  Nothing is added by itself, so a program without one of them cannot be saved.
+- **Ctrl+Up** and **Ctrl+Down** move the rule at the cursor; **Insert** makes a new one, **Delete**
+  or **F8** removes it, **Enter** saves. **Close** drops what was not saved.
+- **An archive** (zip, 7z, tar ...) is taken only by a mask that names its extension, such as
+  `*.zip`; with `*` or `*.*` it still opens like a folder. Folders are never associated.
+- **F3 and F4** do not use the internal associations, as in Total Commander: they stay with Lister
+  or your viewer and your editor.
+
+Settings, page *Programs*: *Use the internal associations* (on) switches them off and on; *Load
+extra commands from all matching types* (off) adds the named commands of every matching rule to
+the context menu, not only the first's. Only you change these settings; an agent over MCP can
+read them, and its *file_open* follows them as Enter does - a rule that starts as administrator or
+asks for its parameters is yours to run.
 
 ## Coming back from another program
 
@@ -148,6 +298,33 @@ again. Server panels and archives are never read again this way; network drives 
 *Also network drives and shares* on. Both switches are on the *Folders* page of the settings
 (*Read the panels again on return to the window*).
 
+## File watcher
+
+With *Read the panels again when their folder changes* (Settings, page *Folders*; off by
+default, as in Total Commander) the folders the two panels show are watched: a file another
+program creates, deletes or renames appears within about a second, and the cursor and the
+selection stay. The command palette's *Switch the file watcher on or off* toggles it; it has no
+key at first.
+
+- Only folders on this computer are watched; a WSL folder, or one the system does not report on,
+  is looked at once a second instead. Server panels and archives are never watched.
+- Many changes at once - a build, an unpacked archive - read the panel at most about once a
+  second, more rarely when the folder is large. A folder that is deleted leaves the panel in the
+  nearest folder above it.
+- *Also when size, date or attributes change* (off) reads the panel when a file only grows or
+  gets a new date - off by default, since a download in progress would read the panel over and
+  over.
+- *Also network drives and shares* (off) watches those too; some servers keep a connection open
+  for each watched folder or stop reporting without notice. *Drives never watched* takes drive
+  letters such as `DE`, and `\` for every network path.
+- *Read while another program is in front* (on); off, a change is only noted, and the panel is
+  read once when you come back.
+- With the watcher on, coming back to the window skips a panel whose folder did not change.
+
+A local or WSL terminal also reads the panels again when its shell is back at its prompt after a
+command, so a file the command made appears - without the watcher too; see
+[Terminal](terminal#settings) (*Read the panels again when a terminal command ends*).
+
 ## Hidden and system files
 
 Hidden files (the hidden or system attribute on Windows, a leading dot elsewhere) are hidden by
@@ -156,6 +333,49 @@ it applies to both panels and is kept across restarts. There is no default key f
 Total Commander (Ctrl+H stays free). Shown, a hidden or system file or folder has its icon faded
 with a red **!** over it, as in Total Commander (*Mark hidden and system files with !*, Settings,
 page *Appearance*).
+
+## Git status
+
+In a folder inside a git repository, the file list can show what git says about each entry, as
+VS Code's explorer does. Total Commander has nothing like it.
+
+- A letter at the right of a file's name: **M** changed, **A** added, **U** untracked (new),
+  **R** renamed, **C** a conflict to resolve. The letter is coloured; the name keeps the colour
+  of its file-type rule.
+- A dot after a folder that has changes below it, in the colour of the most important one
+  (conflict, changed, added, renamed, untracked).
+- Files and folders git ignores (`.gitignore`) are dimmed.
+- The panel's status line shows the branch with the commits ahead of (↑) and behind (↓) its
+  upstream, or `HEAD` and the commit when it is detached; the whole name is in a tooltip. Files
+  deleted from the folder are counted there, since they are no longer listed.
+- A column set can show a **Git** column with the status as a word.
+
+The marks follow about a third of a second after a panel shows a folder: when you open it,
+press F2 or Ctrl+R, after a copy or a move, and when you come back to the window. The list never
+waits for git; until git answers it shows no marks.
+
+**Switching it on.** *Git status in the file lists* (Settings, page *Folders*) is **off** by
+default: rCommander starts no git process until you choose *Local drives* (fixed and removable
+drives and WSL distributions) or *Also network drives* (network drives and shares too). Only you
+can switch it on - an agent over MCP cannot, and an agent's navigation starts git only where you
+did. *Dim the files git ignores* and *Git branch in the status line* switch those parts off. Server
+panels, archives and portable devices never show git marks.
+
+**Which git.** The first `git` in the folders of `PATH` (absolute folders only, never the panel's
+folder), on Windows then Git for Windows in `Program Files`; *Git program* (page *Programs*)
+names another one - also only yours to change. git 2.36 or newer is needed; an older one shows
+no marks. In a folder on a WSL distribution's share, the distribution's own `/usr/bin/git` runs,
+and only while the distribution is running: rCommander never starts it for this. Without git
+there are simply no marks.
+
+**Safety.** rCommander looks for `.git` itself, so outside a repository no process starts. A
+repository's own configuration could otherwise make `git status` run programs - an unpacked
+archive or a clone may carry such a configuration - so git runs hardened: no fsmonitor, every
+filter driver switched off, no index written, at most 5 seconds and 16 MiB of output. A
+repository owned by another user (git's `safe.directory`) shows nothing.
+
+**Git LFS.** Because filter drivers are switched off, an LFS file whose time stamp changed may
+show as changed (**M**) although its content did not. `git status` in a terminal shows the truth.
 
 ## Drive bar
 
@@ -255,7 +475,14 @@ path its tooltip.
   its full path; choose one with the arrows and Enter, or a click.
 
 - **With the mouse:** a click shows a tab, a middle click closes it, a right click opens its menu:
-  *Lock tab*, *Copy tab to the other panel*, *Close tab*.
+  *Lock tab*, *Copy tab to the other panel*, *Rename tab...*, *Close tab*, *Close all tabs*.
+- **Rename tab...** gives the tab a name of its own (*Tab name:*, at most 64 characters); it stays
+  as the tab moves to other folders, survives a restart and goes with workspaces. An empty name
+  shows the folder's name again.
+- **Close all tabs** (also in **Commands** and the palette; no key at first, set one under
+  Settings, page *Keyboard*) closes every tab of the panel but the active one, after asking
+  whether the locked tabs close too. *Ask before closing all tabs* (Settings, page *Folders*)
+  off closes the unlocked ones at once.
 - **With the keyboard:** in the list of tabs (Ctrl+Shift+A) the arrows or a tab's first letter
   choose, Enter shows the tab, Delete closes it, and Shift+F10 or the Menu key open its menu.
 - **A locked tab** shows `*` before its title and keeps its folder: opening another folder from it
@@ -269,7 +496,12 @@ path its tooltip.
 Each tab remembers the last 50 folders it showed.
 
 - **Alt+Left / Alt+Right** go back and forward.
-- **Alt+Down** lists the tab's folders; choose one with the arrows and Enter.
+- **Alt+Down** lists the tab's folders; choose one with the arrows and Enter. Typing filters the
+  list by part of a path (`*` and `?` work); Backspace takes a letter back, Escape clears the
+  filter first.
+- Below the history, *Most visited folders* lists the folders you open most, with their count.
+  *Most visited folders in the history list* (Settings, page *Folders*; 10) sets how many; the
+  counts halve every 30 days, and 0 shows none and counts nothing.
 
 ## Directory hotlist
 
@@ -298,7 +530,9 @@ page *Appearance*, hides the bar (*Show the function-key bar*); the keys work ei
 
 | Key | Action |
 | --- | --- |
-| F3 | View the file under the cursor: rCommander's own viewer, or the external viewer set in Settings (see [Tools](tools#lister-f3)) |
+| F3 | View the file under the cursor: rCommander's own viewer, or the external viewer set in Settings (see [Tools](tools#lister-f3)); with files marked, Lister steps through those |
+| Alt+F3 | View with the other viewer: Lister when an external viewer is set, else the program Windows associates with the file |
+| Shift+F3 | View only the file under the cursor, even with files marked |
 | F4 | Edit in your editor (Settings, page *Programs*; Notepad when empty) |
 | Shift+F4 | New text file: asks for a name, creates the file and opens it in the editor |
 | F5 | Copy to the other panel |
@@ -361,6 +595,31 @@ removes only the link, once everything below it has arrived - never the folder i
 hold no links, the error says so); *Skip* passes it over and counts it as skipped. A link that
 leads back into a folder on its own path is not followed, so a copy never runs without end.
 Broken links and special files are not copied.
+
+**Copying or moving under new names (a mask).** As in Total Commander, a `*` or `?` in the last
+part of the F5 or F6 target renames every entry on the way. F5 and F6 offer
+`<other folder>\*.*` with the cursor before the mask, so typing a mask is quick; **Shift+F5** on
+several selected entries offers `*.*` to copy them beside themselves, and **Shift+F6** on two or
+more opens a rename dialog with `*.*` (*Shift+F6 on several selected items opens a dialog*,
+Settings, page *Transfers*, on; off keeps the editor in the list). Name and extension are worked
+on apart, split at the last dot:
+
+| In the mask | Writes |
+| --- | --- |
+| a letter | that letter |
+| `?` | the old name's character at this place |
+| `*` | the rest of the old name from this place |
+| `**` | the whole old name (or extension), wherever it stands |
+| `*?` | nothing, and starts again at the old name's first character |
+
+So with `test.txt`: `*.bak` gives `test.bak`, `h?.txt` gives `he.txt`, `F*Rest.*` gives
+`FestRest.txt` and `start_**_rest.*` gives `start_test_rest.txt`. Every new name is worked out
+before anything is copied, and the whole operation is refused - nothing moves - when two entries
+would get the same name, a name is one the file system refuses, a copy beside itself keeps its
+name, a rename changes nothing, or one entry would take another's old name (*Multi-rename*,
+Ctrl+M, orders such chains). A mask into an archive, or a wildcard in a folder part of the target,
+is refused too. An answer *for all* in the conflict dialog holds for every entry. An assistant
+passes a mask over MCP (`rename_mask` of `ops_copy` and `ops_move`).
 
 **When a target exists**, a dialog shows both files (*New*, *Existing*) and offers *Overwrite*,
 *Overwrite all*, *Skip*, *Skip all*, *Overwrite all older*, *Copy all larger*, *Copy all smaller*,
@@ -484,9 +743,13 @@ type over a panel go into it**, as in Total Commander.
 
 - **Enter** runs the line in the active panel's folder. `cd <folder>`, `cd ..`, `cd..`, `chdir`,
   `cd /d <path>` and a drive such as `d:` move the panel without starting anything (`d:` opens
-  the other panel's folder when that panel is on `D:`, see [Drive bar](#drive-bar)). Any other line
+  the other panel's folder when that panel is on `D:`, see [Drive bar](#drive-bar));
+  `cd %LOCALAPPDATA%\Temp` fills in the folder variables as the path bar does. Any other line
   opens a console window (on Windows through `cmd`); **Shift+Enter** keeps that window open
   afterwards. **Esc** clears the line.
+- **`*` in front of the line** starts it as administrator on Windows (`*cmd` opens an
+  administrator console in the panel's folder) after Windows' own question; on Linux and macOS it
+  starts nothing. See [Own commands and the Start menu](commands#starting-as-administrator).
 - **Ctrl+Enter** adds the name under the cursor, **Ctrl+Shift+Enter** its full path, **Ctrl+P** the
   panel's folder - each in quotes when it needs them.
 - **History:** the last 30 lines are kept across restarts. Up and Down walk them while the line has
@@ -509,6 +772,36 @@ type over a panel go into it**, as in Total Commander.
   stays after Enter and shows in the path bar (*Filter: \*.txt*), and it goes when you leave the
   folder or press Esc. Entries it hides are deselected. **Ctrl+Shift+S** applies the last filter
   again.
+
+### File filters
+
+Total Commander's file filters show only some files and keep doing so in every folder:
+
+| Key | Menu **View** | Shows |
+| --- | --- | --- |
+| Ctrl+F10 | *All files* | Every file again; also lifts the quick filter |
+| Ctrl+F11 | *Programs* | Programs only: the extensions of *Programs (Ctrl+F11)* (Settings, page *Folders*; `exe com bat cmd pif` at first), and outside Windows also files with an execute bit |
+| Ctrl+F12 | *User-defined filter...* | The files a mask matches, typed into *File filter:* (with the masks you used before) |
+
+A file filter hides files only, never folders, stays when you change folders and shows in the
+path bar. Each tab keeps its own; off *Keep the file filter separately for each tab* (Settings,
+page *Folders*), the tabs of a panel share one. The tab keeps its filter across a restart.
+
+### Ignore list
+
+The ignore list hides names and folders you never want to see - `Thumbs.db`, `*.bak`,
+`%USERPROFILE%\AppData` - everywhere at once. Settings, page *Folders*: *Use the ignore list*
+(off) and *Ignore list*, one entry per line:
+
+- a name or a mask (`*.bak`) hides it in every folder;
+- a path (`%USERPROFILE%\AppData`) hides that folder on this computer; `\Path` without a drive
+  hides it on every drive;
+- a `\` at the end applies to folders only.
+
+**View > Ignore list** switches it on and off. While it is on, the entries never show in the file
+lists, the flat views, the search and the folder sizes, and copies and moves leave them where
+they are, as in Total Commander. Deleting a folder deletes what it holds, the ignored entries
+too.
 
 ## Branch view
 
@@ -541,6 +834,9 @@ the rows or on `..` opens the folder's menu (*New*, *Paste*). In archives, on ot
 where Windows has no menu for a path, rCommander shows its own: *Open*, *View*, *Edit*, *Copy
 to...*, *Move to...*, *Rename*, *Delete*, *Properties*, *New folder*, *Refresh*.
 
+When a file has an [internal association](#internal-associations), its commands head either menu,
+each marked *(internal)*, such as *open (internal)* or *view (internal)*.
+
 Both menus have **Copy name** and **Copy full path** for the clicked entry or the selection, one
 line each. The full path is the one the panel shows: inside an archive the archive's path followed
 by the path inside, on a server `sftp://<connection name>/<path>` or `ftp://<connection
@@ -571,6 +867,9 @@ name>/<path>`. Ctrl+Shift+C copies the full paths too.
 - **Folder sizes** are counted in the background; Esc stops. Hard links count once.
 - **Comments** are kept in the folder's `descript.ion`, the file Total Commander uses, so both see
   the same comments. An empty comment removes it.
+- **Photos:** for a JPEG, PNG or WebP file with EXIF data, *Properties*
+  also shows *Camera*, *Lens*, *Taken*, *Exposure*, *Dimensions* and *Position*. Only the EXIF
+  block is read, never the whole picture.
 
 All keys are listed in [Keyboard shortcuts](keyboard-shortcuts).
 
@@ -613,4 +912,3 @@ works as on a local drive:
 ## Planned
 
 - FTP's ASCII mode.
-- Thumbnails and a tree view are not planned before 1.0.

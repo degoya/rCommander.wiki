@@ -1,17 +1,17 @@
 # Archives
 
-> **Pre-alpha.** Browsing, testing, unpacking and packing archives are in the current build.
-> Changing an archive in place and rar come later.
+> **Pre-alpha.** Browsing, testing, unpacking, packing and adding to or deleting from zip, 7z and
+> tar archives are in the current build. rar is not read.
 
 ## Formats
 
 | Format | Read | Pack | Notes |
 | --- | --- | --- | --- |
-| zip | yes | yes | Including zip64. Names without the UTF-8 flag are read as code page 437 (the DOS default) unless another code page is set. |
-| 7z | yes | yes | Solid or not. Solid archives are read as a stream: a large entry is never unpacked into memory, and unpacking many entries reads each block once, in the archive's order. |
-| tar | yes | yes | Plain, or compressed with gzip (`.tar.gz`, `.tgz`), xz, bzip2 or zstd. |
+| zip | yes | yes, add, delete | Including zip64. Names without the UTF-8 flag are read as code page 437 (the DOS default) unless another code page is set. |
+| 7z | yes | yes, add, delete | Solid or not. Solid archives are read as a stream: a large entry is never unpacked into memory, and unpacking many entries reads each block once, in the archive's order. |
+| tar | yes | yes; add, delete plain tar only | Plain, or compressed with gzip (`.tar.gz`, `.tgz`), xz, bzip2 or zstd. A compressed tar is not changed, as in Total Commander: unpack it and pack it anew. |
 | `.gz`, `.xz`, `.bz2`, `.zst` | yes | no | A single compressed file shows as an archive with one entry. |
-| rar | not yet | no | Planned for later. |
+| rar | no | no | Not read: the only RAR readers available are under a licence that GPL-3.0 does not allow. rar is never written. |
 
 ## Archives in the panel
 
@@ -22,16 +22,50 @@
 - The path bar runs on through the archive (`C:\data\backup.zip` › `docs`), the size column shows
   the packed size, and `..` at the archive's root returns to the folder, with the cursor on the
   archive file. A typed path through an archive file (`C:\data\backup.zip\docs`) opens it there.
-- **Archives are read-only in the panel.** F5 copies entries out into the other panel through the
-  background queue, folders with everything below them; a file that is there already is asked
-  about in the usual conflict dialog, where *Skip all* keeps every existing file. Changing,
-  moving or deleting inside an archive is refused with *Archives are read-only here; unpack the
-  archive to change its contents.*
+- **F5 out of an archive** copies entries into the other panel through the background queue,
+  folders with everything below them; a file that is there already is asked about in the usual
+  conflict dialog, where *Skip all* keeps every existing file.
+- **An archive changes only by adding and deleting** - see [Changing an archive](#changing-an-archive).
+  Renaming, a new folder or editing inside an archive is refused with *Archives are changed only
+  by adding to them (F5) and deleting from them (F8); unpack an archive to change it otherwise.*
 - **F3** shows an entry in the viewer; **F4** and **Enter on a file** inside hand your editor or
   your system a read-only copy of it (in a temporary folder, removed when rCommander ends).
 - A tab inside an archive comes back after a restart. If the archive file is gone by then, the
   tab opens the folder that held it and the status line says so.
 - Encrypted entries are marked *[encrypted]*, names that would leave the archive *[unsafe path]*.
+
+## Changing an archive
+
+As in Total Commander, files go into a zip, 7z or plain tar archive with F5 and come out of it
+with F8:
+
+- **Adding:** open the archive in one panel (at its root or in a folder inside it) and press
+  **F5** on files or folders in the other. The *Add to archive* dialog opens: the archive's
+  format is fixed, the target is the folder the archive panel shows, and level, solid, *Include
+  subfolders* and *Keep folder paths* are as for packing. **F6** opens it with *Delete the packed
+  files (move to archive)* ticked. A name the archive has already asks *Overwrite*, *Skip* or
+  *Cancel*.
+- **Deleting:** **F8** or **Delete** (Shift too) inside an archive asks *Delete N entries from
+  <archive> for good?* - there is no recycle bin inside an archive.
+
+**The old archive is never changed in place.** The job runs in the background queue: it writes
+the new archive beside the old one, reads it back, and only then puts it in the old one's place.
+A cancel, an error or a crash leaves the old archive exactly as it was; at most an unfinished
+`.rcpart` file stays beside it. Entries that stay are copied as they are - a zip entry without
+unpacking it, a 7z block without decoding it unless an entry is deleted from it - so their
+checksums and dates stay. *Check a changed archive* (Settings, page *Folders*, on) is the read
+back; off, a large archive is not read a second time.
+
+It is refused, and the archive left alone, when:
+
+- the archive is a compressed tar, a single compressed file (`.gz`, `.xz`, ...) or a
+  self-extracting archive;
+- it holds encrypted entries (rCommander never asks for a password to write);
+- it lies inside another archive or on a server - only an archive on a local drive (including
+  WSL and network shares) is changed;
+- the archive file is read-only, or the drive has no room for the new archive beside the old;
+- something else changed the archive meanwhile, or another program holds it open so it cannot be
+  replaced.
 
 ## Testing an archive
 
@@ -90,6 +124,7 @@ the packed files (move to archive)* already ticked.
   16 to 4096) is refused before it is unpacked - even a tiny file could otherwise ask for
   gigabytes.
 - A damaged archive answers with an error.
-- An AI assistant can list, test, unpack and pack archives over MCP; overwriting and deleting the
-  packed files need your confirmation, an encrypted archive is refused (it has no way to give a
+- An AI assistant can list, test, unpack and pack archives over MCP, and add to and delete from
+  them (`archives_add`, `archives_delete`); deleting from an archive, overwriting and deleting
+  the packed files need your confirmation, an encrypted archive is refused (it has no way to give a
   password), and key or credential files are never packed. See [MCP server](mcp).

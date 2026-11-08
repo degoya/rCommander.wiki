@@ -1,11 +1,12 @@
 # MCP server
 
 > **Pre-alpha.** The running app serves MCP over HTTP and `rcommander mcp` serves stdio. The tools
-> below exist today: panels, tabs, folder history and hotlist, drives, files (search, compare,
-> checksums, reading, properties, multi-rename), archives, WSL, terminals (also on SSH servers),
-> the operations queue, connections with SSH sessions, SFTP, FTP, commands run on a server and
-> login scripts, SSH agents, host keys, FTPS certificates, the vault status, settings, the
-> database backup and diagnostics. More follow with every feature.
+> below exist today: panels, tabs, folder history and hotlist, file filters, drives, files
+> (search, duplicates, disk usage, compare, checksums, reading, properties, multi-rename),
+> archives, WSL, terminals (also on SSH servers), the operations queue, connections with SSH
+> sessions, port forwards, SFTP, FTP, commands run on a server and login scripts, SSH agents,
+> host keys, FTPS certificates, the vault status, column sets, own commands, the Start menu and
+> button bars, settings, the database backup and diagnostics. More follow with every feature.
 
 rCommander includes a server for the [Model Context Protocol](https://modelcontextprotocol.io),
 so AI assistants such as Claude Code can use it: list folders, move the panels, copy, pack or
@@ -94,15 +95,25 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
 | `panel_select` | read | Changes the whole selection: all, none, invert, by the extension under the cursor, or restore the selection of the last file operation. |
 | `panel_select_by_mask` / `panel_deselect_by_mask` | read | Selects / deselects the files a Total Commander mask matches (`*.txt;*.md|draft*`; a trailing `\` for folders), as Num `+` and Num `-` do. |
 | `panel_select_differences` | read | Compares the files of the two panels' folders as Shift+F2 does and selects in each panel the files the other side lacks, has older or has in another size; `by_content` compares the bytes too. |
-| `panel_sort` | read | Sorts by name, extension, size or date; the same key again turns the order around. |
-| `panel_set_view` | read | Full view (columns) or brief view (names only). |
+| `panel_sort` | read | Sorts by name, extension, size, date, created, accessed or comment (the `descript.ion` comment, by name until the panel shows comments); the same key again turns the order around. |
+| `panel_set_view` | read | Full view (columns), brief view (names only), thumbnails, a column set of your own (`custom` with `set` from `column_sets_list`) or the comments view (name, extension, comment). |
+| `panel_show_tree` | read | Shows the folder tree of a panel's drive in its place (Ctrl+F8), or its files again; the other panel follows the tree's cursor. |
+| `panel_git_status` | read | The git marks and branch a panel knows of its folder, as the file list shows them; nothing when *Git status in the file lists* is off, the folder is in no repository or git has not answered yet. Starts no program. |
 | `panel_show_hidden` | read | Shows or hides hidden and system files in both panels; the choice is kept. |
 | `switch_active_panel` | read | Makes the other (or a named) panel the active one. |
-| `file_open` | exec | Opens an entry as Enter does: a folder in the panel, a program started, any other file in its associated program. Local files only. |
+| `file_open` | exec | Opens an entry as Enter does: a folder in the panel, a program started, any other file by its internal association or in its associated program. A file on a server opens as a read-only copy that nobody watches. When the file's internal association starts as administrator, asks for its parameters or runs a stricter command, it is the person's (`gui_only`). |
 | `show_files` | read | Shows a panel's files instead of its terminal; the shell keeps running. |
+| `panel_file_filter` | read | Sets a panel's file filter as Ctrl+F10 (all files, also lifts the quick filter), Ctrl+F11 (programs) or Ctrl+F12 (a mask) do: only the files it takes show, folders always. Unlike `panel_filter` it stays when the panel goes to another folder. |
+| `filters_list` / `filters_save` / `filters_rename` / `filters_delete` | read | The saved file filters of Ctrl+F12: list them, save a mask under a name, rename or delete one. |
+| `panel_toggle_ignore_list` | read | Switches the ignore list on or off: the names, masks and paths it lists never show in the panels, the flat views and the search, and copies and moves leave them. |
+| `panel_save_selection` | read | Keeps a panel's selection in memory; `panel_select` with `restore` (Num /) brings it back. |
+| `panel_selection_from_file` / `panel_selection_from_text` | read | Selects the entries a text file on this machine (UTF-8, UTF-16 or ANSI) or a text names, one per line; the selection grows and the names the panel does not list are counted. |
+| `panel_selection_to_file` | write | Writes the names of a panel's selection to a new text file, one per line (UTF-8); never over an existing file. |
+| `panel_load_list` | read | Shows the paths of a list file in a panel as a flat view, as Total Commander's LOADLIST; paths that are not there are skipped and counted. |
 | `panel_filter` | read | Filters a panel as Ctrl+S does (`*.txt`, `t?do*`; a text without wildcards matches any part of a name); without a pattern every entry shows again. Selected entries the filter hides are deselected. |
 | `panel_branch_view` | read | Total Commander's branch view (Ctrl+B): every file below the panel's folder, or below its selected folders, in one flat list; again leaves it. |
-| `panel_feed_paths` | read | Shows given files and folders, such as search hits, flat in a panel, as the find-files dialog's *Feed to listbox* does (100,000 at most). |
+| `panel_feed_paths` | read | Shows given files and folders, such as search hits, flat in a panel, as the find-files dialog's *Feed to listbox* does (100,000 at most); with `groups` a duplicate search's result. |
+| `panel_select_duplicates` | read | Total Commander's *Select duplicate files* (Num+ over a duplicate result): selects by mask, by date or size within each group, or by folder, and can leave one file per group. |
 | `panel_swap` | read | Swaps the two panels' folders (Ctrl+U), or with `with_tabs` their whole tab rows (Ctrl+Shift+U). |
 | `panel_transfer` | read | Shows the folder under one panel's cursor, or its own folder, in the left or right panel (Ctrl+Left, Ctrl+Right). |
 
@@ -118,9 +129,12 @@ Each panel tool takes an optional `panel` (`left` or `right`; the active panel w
 | `tab_select` | read | Shows a tab by its id: the panel returns to its folder, sort, view and cursor; a folder that is gone shows the nearest one above it. |
 | `tab_lock` | read | Locks or unlocks a tab; a locked tab opens every new folder in a new tab. |
 | `tab_copy_to_other` | read | Copies a tab to the end of the other panel's tabs. |
+| `tab_rename` | read | Gives a tab its own name, kept in every folder it shows; a blank name shows the folder's again. |
+| `tab_close_all` | read | Closes every tab of a panel but the shown one; locked tabs stay unless `include_locked`. |
 | `history_back` / `history_forward` | read | Goes back or forward in the shown tab's folder history (Alt+Left, Alt+Right). |
-| `history_list` | read | The shown tab's folder history, oldest first (at most 50), and the folder shown (Alt+Down). |
+| `history_list` | read | The shown tab's folder history, oldest first (at most 50), the folder shown (Alt+Down) and the most visited folders with their counts. |
 | `history_jump` | read | Shows a folder of that history by its index. |
+| `history_open_frequent` | read | Shows one of the most visited folders (`history_list` names them under `frequent`) by its index. |
 | `hotlist_list` | read | The directory hotlist (Ctrl+D) in menu order: entries with folder and optional target for the other panel, and hotlist folders. |
 | `hotlist_open` | read | Shows a hotlist entry's folder in a panel, and its target in the other one. |
 | `hotlist_add` / `hotlist_add_folder` | write | Adds a folder (by default the panel's own) / a hotlist folder to group entries. |
@@ -140,10 +154,13 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `files_search` | read | Finds files and folders below one or more folders, as Alt+F7 does: name masks or a regular expression, text or a regular expression inside files (with encoding), size, date, attributes, kind and depth. Answers a page of hits (100 by default, 1000 at most) and a cursor for the next page; cancelling the call stops the search. |
+| `files_search` | read | Finds files and folders below one or more folders, as Alt+F7 does: name masks or a regular expression, text or a regular expression inside files (with encoding), size, date, attributes, kind and depth. With `archives` it enters zip, 7z and tar files on local drives like folders, a hit inside one named by the path through the archive. Answers a page of hits (100 by default, 1000 at most) and a cursor for the next page; cancelling the call stops the search. |
+| `files_find_duplicates` | read | Finds duplicate files below start folders as Find files' *Find duplicate files* does: same size, same contents and optionally the same name, group by group. Takes `files_search`'s filters; protected files are never read. |
+| `files_disk_usage` | read | What a folder holds by size, as the disk-usage window shows it: its subfolders largest first (to a depth of 1 to 3) and its largest files. |
 | `files_read_text` | read | A window of a file as text in its detected encoding (256 KiB by default, 4 MiB at most), and whether the file goes on. |
 | `files_read_hex` | read | A window of a file as hex rows, as `xxd` prints them (64 KiB at most). |
-| `files_compare` | read | Compares two files: identical or not, the first differing byte, and for text files up to 16 MiB (and a million lines) the changed lines (optionally ignoring white space, case and line endings) and a unified diff of limited size. |
+| `files_compare` | read | Compares two files: identical or not, the first differing byte, and for text files up to 16 MiB (and a million lines) the changed lines (optionally ignoring white space, case and line endings) and a unified diff of limited size. With `mode = "structure"` an installed compare plugin that claims both files adds its list of changes. |
+| `files_compare_apply` | write | Copies blocks of differing lines of a `files_compare` answer to the other side and saves it; refused when a file's size or time is no longer the one the answer gave. |
 | `dirs_compare` | read | Compares two folder trees as *Synchronize dirs* does and proposes per row what to copy or delete; changes nothing. |
 | `dirs_sync_apply` | write | Runs a synchronization as copy and delete jobs of the queue. It compares again, starts from the proposal (or from nothing) and sets actions by row path (`sync_row_not_found`). Without `allow_deletes` nothing is deleted, without `overwrite` existing targets are skipped; either makes the call **destructive** (confirmation code). |
 | `files_checksum` | read | CRC32, MD5, SHA-1, SHA-256, SHA-512 or BLAKE3 of one or more files. |
@@ -152,12 +169,12 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 | `files_split` | write | Splits a file into parts `name.001`, `name.002`, ... with Total Commander's `.crc` file. Never overwrites; a cancelled run removes its parts. |
 | `files_combine` | write | Puts the parts back together and checks size and CRC; with a part missing nothing is written. |
 | `files_stat` | read | One entry by its path: kind, size, modified time, hidden, read-only, link target; also on an FTP connection as `ftp://<connection name>/<path>` and on an SSH connection as `sftp://<connection name>/<path>`. |
-| `files_properties` | read | Properties of one or more entries as Alt+Enter shows them: kind and link target, size and size on disk, times, attributes, owner and mode, the `descript.ion` comment, with `count` each folder's contents, a total for several, and what can be changed there. Reads only metadata. |
+| `files_properties` | read | Properties of one or more entries as Alt+Enter shows them: kind and link target, size and size on disk, times, attributes, owner and mode, the `descript.ion` comment, with `count` each folder's contents, a total for several, and what can be changed there; for a photo the camera, lens, capture time, exposure, size and position from its EXIF. Reads only metadata. |
 | `files_dir_size` | read | Occupied space of files and folders: bytes, files, folders, hard links counted once. |
 | `files_set_attributes` | write | Changes read-only, hidden, system, archive, the Unix mode (at most 775: no set-uid, set-gid, sticky or everyone-writable bit) and the times of entries, optionally down their folders. A mode the group may write (g+w) asks first. |
 | `files_create_link` | write | Creates a `.lnk` shortcut (Windows), a symbolic link, a hard link or a junction; never replaces an entry. |
 | `files_set_comment` | write | Sets or removes an entry's comment in its folder's `descript.ion`, compatible with Total Commander. |
-| `multi_rename_preview` | read | Total Commander's multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, ...), case, search and replace, counter; per entry the new name, the kind of change and any conflict. |
+| `multi_rename_preview` | read | Total Commander's multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, `[T2]`, `[B0]`, ...), case, search and replace, counter, a list of new names (`new_names`) and the clipboard's text for `[X]`; per entry the new name, the kind of change and any conflict. |
 | `multi_rename_apply` | write | Renames by the same rule as a background job, logged for undo. The plan is made again from the folder as it is; with any conflict nothing is renamed (`rename_plan_conflicts`). Swaps and rings go through temporary names; nothing is ever overwritten. |
 | `multi_rename_undo` | write | Reverses the latest multi-rename as far as it got, also one cancelled or broken off by a crash; refused as a whole when an entry changed since (`rename_undo_mismatch`). |
 | `multi_rename_preset_list` | read | The saved multi-rename presets by name, each with its rule, and the rule last used. |
@@ -177,6 +194,8 @@ the same rules and presets as these tools.
 | `archives_test` | read | Tests archives in the background: reads every entry and checks its checksums; damaged and encrypted entries are listed. Follow the job with `ops_list`. |
 | `archives_extract` | write | Unpacks archives into a folder as a queued job: each into its own folder, by mask, with or without paths. Entries that would land outside the target and stored links are never written; encrypted entries fail with `password_required` - no tool takes a password. Overwriting needs a confirmation code. |
 | `archives_pack` | write | Packs files and folders into a new zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst archive at level 0 to 9, as a queued job; the archive appears only when complete. Overwriting and deleting the packed files need a confirmation code; sources that are or hold protected files are refused. |
+| `archives_add` | write | Adds files and folders to an existing zip, 7z or plain tar archive (into a folder inside it) as a queued job, as F5 into an opened archive does; the archive is written anew beside itself and replaces it when complete. Deleting the sources or overwriting needs a confirmation code. |
+| `archives_delete` | destructive | Removes entries from a zip, 7z or plain tar archive for good, as F8 inside an opened archive does, the same way. Always needs a confirmation code. |
 
 ### WSL
 
@@ -206,8 +225,8 @@ login needs a secret answers `vault_locked` and opens no dialog.
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `ops_copy` | write | Copies files and folders into a folder as a background job. Existing targets follow `on_conflict`; overwriting needs a confirmation code. |
-| `ops_move` | write | Moves files and folders the same way: renamed in place on the same drive, otherwise copied and then removed. |
+| `ops_copy` | write | Copies files and folders into a folder as a background job. Existing targets follow `on_conflict`; overwriting needs a confirmation code. `rename_mask` renames every entry by Total Commander's copy mask (`*.bak`, `?`, `*`); two entries on one name are refused before anything runs. |
+| `ops_move` | write | Moves files and folders the same way: renamed in place on the same drive, otherwise copied and then removed; `rename_mask` as for `ops_copy`. |
 | `ops_delete` | destructive | Deletes into the recycle bin, or permanently with `permanent=true`. Always needs a confirmation code. |
 | `ops_mkdir` | write | Creates a folder and its missing parents. |
 | `ops_list` | read | The jobs with their state and progress (files, bytes, speed, time left), skipped files and failures. |
@@ -235,7 +254,7 @@ protected file (`sensitive_path`), before a job is queued.
 | --- | --- | --- |
 | `connections_list` | read | The connection tree: folders, connections and shared credentials in display order, and the SSH sessions that are up or being set up. |
 | `connections_get` | read | One connection: kind, host, port, user, authentication method, key path, view, start folder, notes, and for FTP the data mode and name encoding. |
-| `connections_create` / `connections_update` | write | Adds or changes an SSH, FTP or FTPS connection (kinds `ssh`, `ftp`, `ftps` - explicit TLS - and `ftps_implicit`, port 990). FTP logs in with a password or anonymously (`auth_unsupported` otherwise), a password login needs a user, and FTP has no terminal view. A line break or other control character in the name, user or start folder is refused (`control_character`). |
+| `connections_create` / `connections_update` | write | Adds or changes an SSH, FTP or FTPS connection (kinds `ssh`, `ftp`, `ftps` - explicit TLS - and `ftps_implicit`, port 990). FTP logs in with a password or anonymously (`auth_unsupported` otherwise), a password login needs a user, and FTP has no terminal view. A line break or other control character in the name, user or start folder is refused (`control_character`). An SSH connection's `jump_id` names the saved SSH connection it goes through (0 connects directly again); a cycle or a chain of more than four hops is refused (`jump_cycle`, `jump_chain_too_long`). |
 | `connections_move` | write | Moves a connection into another folder or to another place. |
 | `connections_delete` | destructive | Deletes a connection. |
 | `connections_folder_create` / `_rename` / `_move` | write | Adds, renames or moves a folder; never into itself or one of its subfolders. |
@@ -251,7 +270,8 @@ No connection tool takes or returns a password, key or passphrase: a call that n
 refused with `secret_not_accepted`. The host, port, kind and user of a connection that has a
 stored password, key or passphrase change only in rCommander's window, because the secret would
 go to the new endpoint: `connections_update` refuses with `endpoint_change_needs_gui`, and an
-`ssh_config` import reports such a host as refused with that code. A connection shows only whether it has a stored password, key
+`ssh_config` import reports such a host as refused with that code. A new jump host counts as
+such a change. A connection shows only whether it has a stored password, key
 or passphrase, and for a stored key its type, fingerprint and comment. You enter secrets in
 rCommander's window.
 
@@ -289,6 +309,25 @@ transfers come later.
 reach: they appear in `drives_list` with a negative id, but every tool that names one answers
 `connection_not_found`, so an assistant can neither use nor log in over the person's ad-hoc
 session.
+
+### Port forwards
+
+| Tool | Class | What it does |
+| --- | --- | --- |
+| `forwards_list` | read | A connection's local port forwards, or every running one: the address and port here, the target as the server reaches it, whether it starts with the session, whether it runs and how many connections go through it. |
+| `forwards_stop` / `forwards_stop_all` | write | Stops a running forward, or every one (of one connection); the connections through it close. |
+| `forwards_delete` | write | Deletes a saved forward, stopping it first. |
+
+Adding, changing and starting a forward are the person's, in the connection manager (`gui_only`);
+a session an assistant opens with `connections_connect` starts none of the connection's forwards.
+
+### Server files being edited
+
+| Tool | Class | What it does |
+| --- | --- | --- |
+| `remote_edits_list` | read | The SFTP, FTP and FTPS files the person edits through local copies: name, server, path, state (unchanged, changed, uploading, uploaded, conflict, failed) and the question waiting, never their content. |
+
+Uploading a copy, leaving it for later and closing it are the person's, in the window.
 
 ### Login scripts
 
@@ -343,13 +382,38 @@ unlock it in rCommander's window.
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `credential_sources_list` | read | The password-manager plugins (and, on Windows, the Credential Manager) a connection's secret can come from, each with its state; with `connection_id`, that connection's mappings (source, entry id, label). Never a value. |
+| `credential_sources_list` | read | The password-manager plugins (and, on Windows, the Credential Manager) a connection's secret can come from, each with its state and whether it lends a secret for a session (a PAM system); with `connection_id`, that connection's mappings (source, entry id, label). Never a value. |
 | `credential_sources_search` | read | At most 50 entries of one source matching a text: id, title, user, address. Never a password, key or code. |
 
 There is no tool that maps a connection's secret to a source or removes the mapping: the person
 decides that in the window. A failing source answers `secret_source_locked`,
 `secret_source_unreachable`, `secret_source_unlicensed`, `secret_source_failed` or
-`secret_source_missing`.
+`secret_source_missing`. A PAM system that wants a reason for its checkout answers
+`secret_source_reason_needed`; only the person gives the reason, in the connection manager.
+
+### Column sets
+
+| Tool | Class | What it does |
+| --- | --- | --- |
+| `column_sets_list` / `column_sets_get` | read | The column sets in their order (which decides whose folder mask wins), or one: name, columns (field, title, width, alignment) and folder masks. |
+| `column_sets_create` / `column_sets_update` | write | Saves a new set or changes one: 1 to 16 columns, 0 to 32 folder masks, at most 64 sets. |
+| `column_sets_rename` / `column_sets_move` | write | Gives a set another name or place. |
+| `column_sets_delete` | destructive | Deletes a set; a panel showing it shows the full view. |
+
+### Own commands, Start menu and button bars
+
+| Tool | Class | What it does |
+| --- | --- | --- |
+| `user_commands_list` | read | The own commands (`em_...`) with their programs, parameters, internal rows and tooltips. |
+| `user_commands_run` | exec | Runs an own command for a panel: its program with the placeholders filled in (never through a shell), its internal rows or another own command. |
+| `start_menu_list` | read | The Start menu in menu order: entries with their commands, submenus, separators. |
+| `start_menu_run` | exec | Runs an entry of the Start menu for a panel, the same way. |
+| `button_bars_list` / `button_bars_get` | read | Every button bar, or one, with its buttons: commands, sub-bars, symbols, tooltips, separators. |
+| `button_bars_run` | exec | Runs a button of a bar for a panel, the same way; a separator or a sub-bar's button runs nothing. |
+
+A run that starts a program as administrator, asks for its parameters or gets files or
+parameters from the caller is the person's (`gui_only`). Creating, changing and deleting own
+commands, Start menu entries and buttons happens in the window.
 
 ### Settings and database
 
@@ -357,6 +421,7 @@ decides that in the window. A failing source answers `secret_source_locked`,
 | --- | --- | --- |
 | `settings_get` | read | Every setting (or one) with its value, default, type and bounds; never the access token. |
 | `settings_set` | write | Changes one setting, such as the theme or a start folder. The MCP and vault settings are refused (`setting_protected`). |
+| `app_about` | read | Which build answers, as the About page shows it: version, commit, build time, platform, licence, the data folder and whether this copy is portable. |
 | `db_backup` | write | Backs the database up into the backup folder beside it (`backups`), under a generated name. It takes no path; the backups themselves are protected files. |
 
 ### Diagnostics
@@ -377,7 +442,9 @@ the vault and changing its master password; backing up to a place you choose and
 backup; answering an MCP question in the window; typing an archive's password; storing a login
 script's secret and its secret-sending steps; answering the question about an FTPS certificate
 and forgetting a trusted one; a quick connection (Ctrl+N); taking the passwords of a Total
-Commander import into the vault. They form their own class, **GUI only**: the MCP server refuses them with
+Commander import into the vault; adding and starting a port forward; giving a PAM system the
+reason for a checkout; uploading or discarding a server file being edited; editing the internal
+associations; making a copy portable. They form their own class, **GUI only**: the MCP server refuses them with
 `gui_only` whatever the policy says, and they have no tool.
 
 ## Security

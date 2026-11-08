@@ -73,6 +73,9 @@ While the active panel shows its files; a terminal keeps every key but the ones 
 | Ctrl+Alt+V | Paste the clipboard's image into the terminal as a file path (also in a terminal) | `terminal.paste_image` |
 | Ctrl+S | Quick filter | `panel.filter` |
 | Ctrl+Shift+S | Quick filter: the last filter again | `panel.filter` |
+| Ctrl+F10 | Show all files | `panel.file_filter` |
+| Ctrl+F11 | Show programs only | `panel.file_filter` |
+| Ctrl+F12 | User-defined file filter | `panel.file_filter` |
 | Ctrl+Enter | Name under the cursor into the command line | window |
 | Ctrl+Shift+Enter | Full path under the cursor into the command line | window |
 | Ctrl+P | The panel's folder into the command line | window |
@@ -81,6 +84,7 @@ While the active panel shows its files; a terminal keeps every key but the ones 
 | Alt+Enter | Properties and attributes | `file.properties` |
 | Shift+Alt+Enter | Count the size of every folder | `panel.count_dir_content` |
 | Ctrl+L | Occupied space of the selection | `file.dir_size` |
+| Ctrl+Shift+L | Disk usage | `files.disk_usage_dialog` |
 | Ctrl+Shift+F5 | Create a link or shortcut | `file.create_link` |
 | Ctrl+Z | Edit the file comment | `file.set_comment` |
 | Ctrl+Shift+C | Copy the full paths to the clipboard | `clipboard.copy_names` |
@@ -108,6 +112,8 @@ While the active panel shows its files; a terminal keeps every key but the ones 
 | Alt+F1 | Drive menu of the left panel | `panel.drive_menu` |
 | Alt+F2 | Drive menu of the right panel | `panel.drive_menu` |
 | F3 | View the file | `file.open_external` |
+| Alt+F3 | View with the alternative viewer | `file.open_external` |
+| Shift+F3 | View only the file under the cursor | `file.open_external` |
 | F4 | Edit the file | `file.open_external` |
 | Shift+F4 | New text file | `ops.dialog` |
 | F5 | Copy to the other panel | `ops.dialog` |
@@ -132,11 +138,19 @@ While the active panel shows its files; a terminal keeps every key but the ones 
 | Ctrl+Shift+F10 | Verify checksums | `checksum.dialog` |
 | Ctrl+Shift+F11 | Split a file | `checksum.dialog` |
 | Ctrl+Shift+F12 | Combine split files | `checksum.dialog` |
-| Ctrl+Shift+F3 | Compare two files by content | `compare.open_diff` |
+| Ctrl+Shift+F3 | Compare two files by content (external compare tool when one is set) | `compare.by_content` |
 | Shift+Alt+F2 | Synchronize folders | `sync.open_dialog` |
 | Shift+F2 | Select the files that differ from the other panel | `compare.select_differences` |
 | Ctrl+Shift+Q | Queue of the file operations | `queue.window` |
 | Ctrl+Shift+W | Workspaces | `workspaces.manager` |
+| Ctrl+F8 | Folder tree in the panel | `panel.show_tree` |
+| Ctrl+Shift+F8 | Separate tree: off, one, two | `panel.cycle_separate_tree` |
+| Alt+F10 | Folder tree dialog | window |
+| Shift+Tab | Between the file list and its separate tree | window |
+| Ctrl+Shift+F2 | Comments view | `panel.toggle_comments` |
+| Ctrl+Shift+F1 | Thumbnails view | `panel.set_view` |
+| Shift+Alt+F11 | Keyboard into the button bar | `button_bar.focus` |
+| Shift+Alt+F12 | Keyboard into the vertical button bar | `button_bar.focus` |
 
 ## Commands without a key
 
@@ -147,6 +161,8 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | --- | --- | --- |
 | `agent.list_identities` | No key: a read-out for MCP: the connection form offers the agent as a way to log in and needs no list of its keys | The keys the running SSH agents hold (ssh-agent, OpenSSH service, Pageant): type, comment, fingerprint; never key bytes |
 | `archive.list` | Shown: a panel lists an archive's entries (Enter or Ctrl+PageDown on the archive) | The entries of a directory inside an archive, with packed size, encrypted and unsafe-name marks |
+| `archive.add` | F5 or F6 with the inside of an archive in the target panel opens the pack dialog adding to it (`ops.dialog`) | Add files and folders to an existing zip, 7z or tar archive (into a folder inside it) as a queued job; the archive is rewritten beside itself and replaced when complete |
+| `archive.delete` | The question of F8, Delete, Shift+F8 or Shift+Delete inside an archive (`ops.dialog`) | Remove entries from a zip, 7z or tar archive for good (no recycle bin) as a queued job; the archive is rewritten beside itself and replaced when complete |
 | `archive.password` | Asked: the password question of an encrypted archive while unpacking | Answer an extraction's password question; the password lives for that job only |
 | `db.backup` | Command palette: *Back up the database* | Back up the database into the backup folder beside it, under a generated name |
 | `db.backup_to` | The database dialog: back up to a chosen file | Back up the database to a file or folder a person chose |
@@ -159,8 +175,10 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `checksum.queue` | Start in the checksum, split or combine dialog (Ctrl+Shift+F9 to F12) (`checksum.dialog`) | Run what a checksum dialog asks (create, verify, split, combine) as a queue job |
 | `checksum.verify` | Start in the verify dialog (Ctrl+Shift+F10) verifies as a queued job (checksum.queue) (`checksum.dialog`) | Check the files a checksum file lists: ok, mismatch, missing per line |
 | `cmdline.run` | Type a command line and press Enter (Shift+Enter keeps the console open) | Run a command line in a panel's folder: cd and a drive move the panel, any other line starts in the system's shell in a console window |
+| `compare.apply_blocks` | The diff window's edit mode (F6): Copy -> and Copy <- (Alt+Right, Alt+Left) copy a block, Ctrl+S saves (`compare.open_diff`) | Copy blocks of differing lines of two compared text files to the other side and save it |
 | `compare.dirs` | Compare in the synchronize-dirs dialog (Alt+Shift+F2) compares the two trees (`sync.open_dialog`) | Compare two directory trees and propose a synchronization, row by row |
 | `compare.files` | The diff window (Ctrl+Shift+F3) compares the two files by content (`compare.open_diff`) | Compare two files by content: first differing byte, line diff for text |
+| `compare.open_diff` | Command palette: *Compare two files by content* | Open the diff window for two files, picked as compare.files picks them |
 | `sync.apply` | Synchronize in the synchronize-dirs dialog (Alt+Shift+F2), which queues the same plan (`sync.open_dialog`) | Run a synchronization of two trees as copy and delete jobs of the queue |
 | `connections.create` | Insert: a new connection, Enter saves the form (`connections.manager`) | Add a connection to a folder of the connection tree (no secrets) |
 | `connections.delete` | F8 or Delete on a connection, after a question (`connections.manager`) | Delete a connection from the connection tree |
@@ -184,7 +202,9 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `drives.list` | Shown: the drive bar and the drive menus (Alt+F1, Alt+F2), which list every drive, also those behind the bar's » | The drive bar: drives with kind, volume and free space, portable devices, WSL distributions, servers |
 | `drives.map_network` | Map network drive... under the drives of the drive menu (Alt+F1, Alt+F2), a drive's context menu (Shift+F10 on it in the drive menu, or a right click), or the command palette (`panel.drive_menu`) | Map a network share to a free drive letter; Windows asks the person for the credentials |
 | `drives.unmap_network` | Disconnect network drive... in the drive menu (Alt+F1, Alt+F2), a network drive's context menu (Shift+F10 on it in the drive menu, or a right click), or the command palette (`panel.drive_menu`) | Disconnect a network drive; with open files only when forced, which may lose unsaved data |
+| `file.associations` | Command palette: *Internal associations* | Open the internal associations' window |
 | `file.combine` | Start in the combine dialog (Ctrl+Shift+F12) combines as a queued job (checksum.queue) (`checksum.dialog`) | Put split parts (.001 or .crc) back together into a new file, CRC checked |
+| `file.run_association` | The commands of a file's internal association at the top of its context menu, each marked (internal) (`panel.context_menu`) | Run a command of a file's internal association, as its context menu entry does |
 | `file.split` | Start in the split dialog (Ctrl+Shift+F11) splits as a queued job (checksum.queue) (`checksum.dialog`) | Split a file into parts of a given size with a Total Commander .crc file |
 | `ops.copy_to` | The copy dialog (F5, Shift+F5) (`ops.dialog`) | Copy to a typed target: into a directory, or one entry under a new name (the F5 dialog) |
 | `ops.move_to` | The move and rename dialog (F6, Shift+F6) (`ops.dialog`) | Move to a typed target: into a directory, or one entry renamed (the F6 dialog) |
@@ -214,6 +234,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `login_scripts.set_secret` | The login-script editor: a step's secret (`connections.manager`) | Store a secret encrypted with a login script, under a label |
 | `login_scripts.update` | The login-script editor (`connections.manager`) | Change a login script's name, steps or timeouts (no secrets) |
 | `multi_rename.apply` | Start in the multi-rename dialog (Ctrl+M) (`multi_rename.open_dialog`) | Rename entries of a folder by masks, case and search and replace, as a queued job logged for undo; refused while the preview has conflicts |
+| `multi_rename.next_step` | Next step (F5, or the More... button) in the multi-rename dialog (Ctrl+M) after a run (`multi_rename.open_dialog`) | The names of a multi-rename's entries after the latest run, as the sources of a next step |
 | `multi_rename.preset_delete` | The preset menu of the multi-rename dialog (Ctrl+M) (`multi_rename.open_dialog`) | Delete a saved multi-rename preset |
 | `multi_rename.preset_list` | The preset list of the multi-rename dialog (Ctrl+M) (`multi_rename.open_dialog`) | List the saved multi-rename presets by name, each with its rule, and the rule last used |
 | `multi_rename.preset_rename` | The preset menu of the multi-rename dialog (Ctrl+M) (`multi_rename.open_dialog`) | Give a saved multi-rename preset another name |
@@ -236,14 +257,19 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `panel.cancel_io` | Escape stops a folder that keeps the panel waiting (`panel.open_entry`) | Stop the calls that wait on a drive or share that does not answer; they end with cancelled |
 | `panel.change_drive` | A drive of the drive menu (Alt+F1, Alt+F2) (`panel.drive_menu`) | Show a drive in a panel, in the directory the panel last showed on it |
 | `panel.get_state` | Shown: the panel, its path bar and its status line | A panel's path, cursor, selection and entry count; which panel is active |
+| `panel.git_status` | Shown: the git letters and dots beside the names and the branch in the panel's status line, with panels.git_status on | The git marks and branch a panel knows of its folder; starts no process |
 | `panel.list_dir` | Shown: a panel lists a folder | The entries of a directory (a panel's by default), without moving a panel |
 | `panel.open_terminal_here` | Command palette: *Terminal in the panel's folder* | Start a shell of the default profile in a panel's folder, shown by that panel or the other one |
 | `panel.set_cursor` | The arrow keys and the quick search (Ctrl+Alt+letters) put the cursor (`panel.move_cursor`) | Put a panel's cursor on an entry, by index or name |
 | `panel.show_files` | Ctrl+Ö in the terminal shows the files again (`panel.toggle_terminal`) | Show a panel's files instead of its terminal; the shell keeps running |
+| `panel.thumbnail_zoom` | Ctrl and the mouse wheel over the thumbnails view (Ctrl+Shift+F1) zoom its tiles; Total Commander has no key for it either (`panel.set_view`) | Make the thumbnails' tiles a step larger or smaller (64 to 512 pixels); writes thumbnails.size |
+| `panel.toggle_auto_columns` | Command palette: *Switch the automatic column sets on or off* | Switch the automatic column sets by folder mask on or off; the choice is stored |
 | `panel.toggle_hidden` | Command palette: *Show or hide hidden files* | Show or hide hidden and system entries in both panels; the choice is kept |
 | `panel.toggle_selection` | Insert and Space select by the cursor; MCP names the entries (`panel.toggle_cursor_selection`) | Select or deselect entries of a panel by name |
+| `panel.toggle_watch` | Command palette: *Switch the file watcher on or off* | Switch the file watcher on or off: shown folders are read again when they change; the choice is stored |
 | `files.stat` | Shown: the full view's columns and the properties (Alt+Enter) | One entry by its path, local, ftp:// or sftp://<connection>/<path>: kind, size, time |
 | `file.set_attributes` | The properties dialog: change attributes (`file.properties`) | Change attributes, Unix mode and times of entries, optionally down their folders |
+| `files.disk_usage` | The disk-usage window (Ctrl+Shift+L) walks the folder and lists it by size (`files.disk_usage_dialog`) | What a folder holds by size: its subfolders to a depth, largest first, and its largest files |
 | `panel.cancel_dir_sizes` | Escape stops the count (`panel.count_dir_content`) | Stop counting folder sizes for a panel's size column |
 | `plugins.disable` | Disable at a plugin on the settings' Plugins page | Switch an installed plugin off; it is listed but never runs |
 | `plugins.enable` | Enable at a plugin on the settings' Plugins page | Switch an installed plugin on again |
@@ -253,8 +279,11 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `plugins.remove` | Remove at a version of a plugin on the settings' Plugins page | Remove one installed version of a plugin; refused while an open viewer uses it |
 | `plugins.resume` | Resume at a suspended plugin on the settings' Plugins page | Let a plugin suspended after repeated failures run again |
 | `plugins.rollback` | Roll back at a plugin on the settings' Plugins page | Run the previous installed version of a plugin instead of the current one |
+| `files.find_duplicates` | The find-files dialog: Find duplicate files on its Advanced tab groups the files found (`files.find_dialog`) | Find duplicate files below start folders by size, name and contents, group by group |
 | `files.search` | The find-files dialog runs the search (`files.find_dialog`) | Find files and folders by name masks or regex, content, size, date and attributes, page by page |
 | `panel.feed_paths` | The find-files dialog: feed the hits to the panel (`files.find_dialog`) | Show given files and folders, such as search hits, flat in a panel |
+| `panel.select_duplicates` | Feed to listbox of a duplicate result, then Num+ in the panel opens Select duplicate files (`files.find_dialog`) | Select files of a duplicate search result in a panel by mask, date, size or folder, leaving one per group if asked |
+| `secrets.checkout_reason` | The connection's form: Secret source, Checkout reason, Set (`connections.manager`) | The reason a PAM system is given when the connection's next login checks out its secret |
 | `secrets.import_key` | The connection's form: a key file (`connections.manager`) | Take a private key file (OpenSSH, PEM, PKCS#8, PuTTY ppk) and its passphrase into the vault |
 | `secrets.source_map` | The connection's form: Secret source, an entry the search found (`connections.manager`) | Take a connection's password, key or passphrase from an entry of a secret source instead of the vault |
 | `secrets.source_search` | The connection's form: Secret source, Search (`connections.manager`) | Search a secret source: entry ids, titles, users and addresses, never a value |
@@ -287,12 +316,15 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.open` | F3 opens the Lister when no external viewer is set (`file.open_external`) | Open a file in the window's viewer (Lister): text, binary, hex or image |
 | `wsl.list_distros` | Shown: the drive bar lists the WSL distributions | The installed WSL distributions: name, default, version, root share |
 | `wsl.refresh` | Command palette: *Reread the WSL distributions* | Read the installed WSL distributions again |
+| `tabs.close_all` | Command palette: *Close all tabs* | Close every tab of a panel but the active one; locked tabs stay unless included |
 | `tabs.copy_to_other` | Command palette: *Copy the tab to the other panel* | Copy a tab of a panel to the end of the other panel's tabs |
 | `tabs.list` | Shown: the tab row above the panel | A panel's tabs: id, title, folder, whether locked and which one is shown |
 | `tabs.lock` | Command palette: *Lock or unlock the tab* | Lock or unlock a tab; a locked tab opens every new folder in a new tab |
 | `tabs.move` | Drag a tab within its tab bar; in the list of tabs (Ctrl+Shift+A) Ctrl+Up and Ctrl+Down move the tab under the cursor | Move a tab of a panel to another place in its row, as dragging it in the tab bar does |
+| `tabs.rename` | A tab's menu (a right click on the tab, or Shift+F10 in the list of tabs, Ctrl+Shift+A): Rename tab... asks in the panel | Give a tab its own name, kept in every folder it shows; a blank name shows the folder's again |
 | `tabs.select` | A tab of the list of tabs (Ctrl+Shift+A); Ctrl+Tab and Ctrl+Shift+Tab walk the tabs | Show a tab of a panel by its id |
 | `history.jump` | A folder of the history list (Alt+Down) (`history.list`) | Show a folder of the tab's history by its index in history.list |
+| `history.open_frequent` | A folder of the most visited ones at the lower end of the history list (Alt+Down) (`history.list`) | Show one of the most visited folders by its index in history.list's frequent |
 | `hotlist.add` | The hotlist's Add current folder (Ctrl+D) (`hotlist.list`) | Add a folder to the hotlist, by default the panel's own, optionally with a folder for the other panel |
 | `hotlist.add_folder` | The hotlist dialog (Ctrl+D, Configure) (`hotlist.list`) | Add a folder (a submenu) to the hotlist |
 | `hotlist.delete` | The hotlist dialog (Ctrl+D, Configure) (`hotlist.list`) | Remove a hotlist entry, or a hotlist folder with everything in it |
@@ -320,6 +352,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `queue.save` | Save list in the queue window (Ctrl+Shift+Q) (`queue.window`) | Save a list's copies and moves as a transfer list to load later (paths and connection ids, no secrets) |
 | `queue.start` | Start list in the queue window (Ctrl+Shift+Q) (`queue.window`) | Start a list of the queue: its jobs run as their lanes free up |
 | `app.about` | Shown: the settings' About page (About rCommander in the command palette) | Which build runs: version, commit, build time, platform, licence, authors and addresses |
+| `app.make_portable` | The database dialog's Backup tab: Make this copy portable..., asked first (RC-100-95) | Make this copy portable: a checked copy of the database and the installed plugins into data beside the program, then the marker rcommander.portable; takes effect at the next start |
 | `update.check` | Command palette: *Check for updates* | Check for a newer rCommander now against the signed manifest; changes no file |
 | `update.download` | The Updates page of the settings: Download | Download the offered version, kept only when its size and SHA-256 match the manifest |
 | `update.install` | The Updates page of the settings: Install and restart | Install the offered version and restart, downloading it first when needed; the old one comes back if the new fails |
@@ -337,8 +370,57 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `workspaces.move` | Ctrl+Up and Ctrl+Down, or the arrow buttons, move the workspace at the cursor (`workspaces.manager`) | Give a workspace another place in the list |
 | `workspaces.rename` | F2 or Rename on the workspace at the cursor, the new name typed in the list (`workspaces.manager`) | Give a workspace another name |
 | `workspaces.update` | Save, or Apply with changes, stores the form: name, themes, active panel, split, tabs and terminals (`workspaces.manager`) | Change a workspace's name, panels or themes |
+| `forwards.delete` | Delete on a port forward under the form of an SSH connection (`connections.manager`) | Delete a saved port forward of a connection, stopping it first when it runs |
+| `forwards.list` | Shown: the port forwards under the form of an SSH connection, and the status bar's count of the running ones | A connection's local port forwards with whether each runs, or every running one |
+| `forwards.save` | Add forward or Edit under the form of an SSH connection, then Save forward (`connections.manager`) | Add or change a local port forward of an SSH connection: its port here and its target |
+| `forwards.start` | Start on a port forward under the form of an SSH connection; one marked to start with the session starts when it connects (`connections.manager`) | Start a local port forward: listen on its port and carry each connection over the SSH session |
+| `forwards.stop` | Stop on a running port forward under the form; Ctrl+Shift+F on the connection stops all of its forwards (`connections.manager`) | Stop a running port forward: its listener and every connection through it close |
+| `forwards.stop_all` | Command palette: *Stop all port forwards* | Stop every running port forward, or those of one connection |
+| `column_sets.create` | The settings' Columns tab (Appearance): New, or Copy of the marked set | Save a new column set: a name, its columns (field, title, width, alignment) and folder masks |
+| `column_sets.delete` | The settings' Columns tab (Appearance): Delete on the marked set | Delete a column set; a panel or tab showing it shows the full view |
+| `column_sets.get` | Shown: the settings' Columns tab shows the marked set in its editor | One column set: its name, columns and folder masks |
+| `column_sets.list` | Shown: the settings' Columns tab, the column header's menu (a right click) and the palette's rows Column set: <name> | The column sets in their order, which also decides whose folder mask wins |
+| `column_sets.move` | The settings' Columns tab (Appearance): Up and Down move the marked set | Give a column set another place in the list |
+| `column_sets.rename` | The settings' Columns tab (Appearance): the name field, then Save | Give a column set another name |
+| `column_sets.update` | The settings' Columns tab (Appearance): Save stores the columns and masks; dragging a set's column in the header stores its width | Change a column set's columns and folder masks |
+| `start_menu.delete` | Delete or F8 on the row at the cursor, after a question; a submenu with its rows (`start_menu.manager`) | Delete a row of the Start menu; a submenu with everything in it |
+| `start_menu.list` | Shown: the Start menu's tab of the own commands' window, the menu bar's Start menu and the palette's Start rows | The Start menu in menu order: entries with their commands, submenus, separators |
+| `start_menu.manager` | Command palette: *Change Start menu* | Open the own commands' window at its Start menu tab (Change Start menu...) |
+| `start_menu.move` | Ctrl+Up and Ctrl+Down among its neighbours, Ctrl+Right into the submenu above, Ctrl+Left out of its own, or the arrow buttons (`start_menu.manager`) | Give a row of the Start menu another place or submenu |
+| `start_menu.run` | Command palette: a row per Start menu entry, such as Start: Notepad - also the menu bar's Start menu and a key of its own, start:<id>, from the Shortcuts tab | Run an entry of the Start menu for a panel: its program, internal rows or own command |
+| `start_menu.save` | Add or Insert, then Save or Enter: an entry with its command, a submenu or a separator (`start_menu.manager`) | Save a row of the Start menu: an entry with its command, a submenu or a separator |
+| `usercmd.delete` | Delete or F8 on the own command at the cursor, after a question (`usercmd.manager`) | Delete an own command |
+| `usercmd.list` | Shown: the own commands' window's list, the palette's Command rows and the Shortcuts tab's own command keys | The own commands (em_) with their programs, parameters, rows and tooltips |
+| `usercmd.manager` | Command palette: *Own commands* | Open the own commands' window |
+| `usercmd.run` | Command palette: a row per own command, such as Command: Notepad - also a key of its own, em_<name>, from the Shortcuts tab's Add key for an own command, and a Start menu entry that runs it | Run an own command (em_) for a panel: its program with the placeholders filled in, its internal rows or another own command |
+| `usercmd.save` | New or Insert, then Save or Enter: the form's name, command, parameters, folder, window, elevation and tooltip (`usercmd.manager`) | Save an own command: a program with parameters, internal rows or another own command |
+| `remote_edit.close` | Done on a file in the list of server files being edited; Discard in the question about a change kept at the last quit (`remote_edit.window`) | Stop editing a server file: its local copy goes (Done, Discard) |
+| `remote_edit.list` | Shown: the list of server files being edited, and the status bar's N server files open | The server files being edited through local copies: name, server, path, state and the question waiting, never their content |
+| `remote_edit.skip` | Asked: Not now, Cancel or Later in the questions about a saved server file | Leave a server file's change in its copy for now (Not now, Cancel, Later) |
+| `remote_edit.upload` | Asked: Upload, Overwrite, Upload as copy or Overwrite in place in the questions about a saved server file; Upload now in the list of server files being edited | Upload a server file's copy: checked first, over the server's file, as a copy beside it or in place |
+| `remote_edit.window` | Command palette: *Server files being edited* | Open the list of server files being edited |
+| `filters.delete` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | Delete a saved file filter by its name |
+| `filters.list` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | The saved file filters (Ctrl+F12), each a name and a mask |
+| `filters.rename` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | Give a saved file filter another name |
+| `filters.save` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | Save a file filter's mask under a name, replacing one of the same name |
+| `panel.load_list` | Commands > Load list file...: the system's open dialog asks for the file | Show the paths of a list file in a panel as a flat view, missing ones skipped and counted |
+| `panel.save_selection` | Command palette: *Save the selection* | Keep the panel's selection in memory; panel.restore_selection (Num /) brings it back |
+| `panel.selection_from_file` | Mark > Load selection from file...: the system's open dialog asks for the file | Select the entries a text file names, one per line (UTF-8, UTF-16 or ANSI); missing names are counted |
+| `panel.selection_from_text` | Mark > Load selection from clipboard: the window reads the clipboard's text | Select the entries a text names, one per line, as the window reads it from the clipboard |
+| `panel.selection_to_file` | Mark > Save selection to file...: the system's save dialog asks for the file | Write the names of the panel's selection to a new text file, one per line (UTF-8) |
+| `panel.toggle_ignore_list` | Command palette: *Switch the ignore list on or off* | Switch the ignore list on or off: the names and paths it lists never show in the panels, the search and copies |
+| `button_bar.delete` | Delete in the button bars' window, after a question (`button_bar.manager`) | Delete a button bar; not one another bar opens as its sub-bar |
+| `button_bar.get` | Shown: the button bars' window: the bar chosen, its items and the form of the one at the cursor | One button bar with its buttons: commands, sub-bars, symbols, tooltips, separators |
+| `button_bar.import` | Import .bar... in the button bars' window: Import after the preview (`button_bar.manager`) | Import a Total Commander .bar file and its sub-bars as button bars |
+| `button_bar.import_preview` | Import .bar... in the button bars' window, then Read (`button_bar.manager`) | Read a Total Commander .bar file and its sub-bars into what an import would make |
+| `button_bar.list` | Shown: the button bar, the vertical button bar, their menus and the button bars' window | Every button bar with its buttons |
+| `button_bar.manager` | Command palette: *Button bars* | Open the button bars' window (Configuration > Button bar...) |
+| `button_bar.rename` | A new name in the button bars' window, then Save (`button_bar.manager`) | Rename a button bar |
+| `button_bar.run` | A click on a button, or Enter on it after Alt+Shift+F11 or Alt+Shift+F12; files dropped on a program's button (`button_bar.focus`) | Run a button of a bar for a panel: its program, internal rows or own command; files dropped on a program's button follow its parameters |
+| `button_bar.save` | Save in the button bars' window; a button's menu (right click or Shift+F10 on it) deletes it; Shift and a drop of a file on a bar adds one (`button_bar.manager`) | Save a button bar: its name and buttons, each a command or a sub-bar, or a separator |
+| `view.toggle_bar` | Command palette: a row per bar of the window, such as Show/hide the button bar - also the View menu | Show or hide a bar of the window: the button bar, the vertical one, the drive bar, the command line, the status bar or the function-key bar |
 
-250 commands: 58 with a key, 11 in the command palette, 131 in a dialog, 9 asked by the window, 30 shown by it, 11 without a way in, each for the reason it gives.
+324 commands: 64 with a key, 26 in the command palette, 169 in a dialog, 11 asked by the window, 39 shown by it, 15 without a way in, each for the reason it gives.
 
 ## Total Commander
 
@@ -357,6 +439,7 @@ The table is `crates/rc-engine/keymap/tc.json`; a test holds it against the keym
 | Ctrl+Ä / Ctrl+' | The active terminal over the whole window width and back, on the key beside the toggle's: Ctrl+Ä on a German keyboard (owner 2026-10-18), Ctrl+' on a US one |
 | Ctrl+Shift+C | Copies the full paths of the selection; TC has the command (cm_CopyFullNamesToClip) without a default key |
 | Ctrl+Shift+P | The command palette, as VS Code: every command by name, also the ones without a key |
+| Ctrl+Shift+L | The disk-usage window (RC-100-98): folders by size with their share, as ncdu and TreeSize show them; Total Commander has no such window |
 
 ### Keys that do more or something else than in TC
 
@@ -366,7 +449,7 @@ The table is `crates/rc-engine/keymap/tc.json`; a test holds it against the keym
 | Ctrl+Shift+F | Disconnect from the FTP server | Closes whatever connection the active panel shows, SSH or FTP |
 | Ctrl+Shift+F5 | Create a shortcut (.lnk) | The dialog also makes symbolic links, hard links and junctions; .lnk stays the default |
 | Ctrl+Shift+A | List of the open tabs | While the panel shows its terminal it lists the terminal's sessions instead, and it works from inside a terminal too (RC-080-16) |
-| Ctrl+Shift+W | Close all tabs | The workspaces window (RC-100-68, owner 2026-11-01): both panels' tabs, views and terminals called up at once; closing all tabs is not planned |
+| Ctrl+Shift+W | Close all tabs | The workspaces window (RC-100-68, owner 2026-11-01): both panels' tabs, views and terminals called up at once; closing all tabs is in the tab menu, the menu Commands and the command palette, without a key of its own (owner 2026-11-07, RC-100-92) |
 | Ctrl+Shift+Q | Quick View window | The queue window (RC-010-14): Ctrl+Q shows the Quick View in the other panel, and a separate Quick View window is not planned |
 | F10 | The menu bar | RCommander opens its menu bar with Alt, so F10 closes the open dialog as Escape does and quits without one (owner 2026-10-18, RC-080-17); the setting keys.f10 narrows or switches it off |
 
@@ -374,21 +457,11 @@ The table is `crates/rc-engine/keymap/tc.json`; a test holds it against the keym
 
 | Key | TC | Why |
 | --- | --- | --- |
-| Ctrl+Shift+F1 | Thumbnail view | Not planned yet (later) |
-| Ctrl+Shift+F2 | Comments view | Not planned yet (later); comments themselves are Ctrl+Z |
 | Ctrl+F7 | Unsorted | Not planned yet (later) |
-| Ctrl+F8 | Directory tree | Not planned yet (later) |
-| Alt+F10 | Directory tree dialog | Not planned yet (later) |
 | Ctrl+F9 | Print the file list | Out of scope (never) |
-| Ctrl+F10 | Show all files | File filters are not planned yet (later) |
-| Ctrl+F11 | Show programs only | File filters are not planned yet (later) |
-| Ctrl+F12 | User-defined file filter | File filters are not planned yet (later) |
-| Alt+F3 | Alternative viewer | F3 opens the external viewer when one is set; a second one is not planned yet |
-| Shift+F3 | View only the file under the cursor | Not planned yet (later) |
 | Shift+Alt+F7 | Find files in a separate process | The find dialog searches in the background already |
 | Alt+F11 | Breadcrumb bar of the left panel | Keyboard access to the path bar is not planned yet (later) |
 | Alt+F12 | Breadcrumb bar of the right panel | Keyboard access to the path bar is not planned yet (later) |
-| Shift+Alt+F11 | Focus the button bar | RCommander has no button bar |
 | Ctrl+Shift+M | FTP transfer mode | Not planned yet (later) |
 | F9 | The menu above the active panel | RCommander's menu bar has no menu per panel; Alt opens the menu bar, the command palette (Ctrl+Shift+P) and the context menu (Shift+F10) reach the rest |
 | F1 | Help | The help is the wiki; no in-app help yet |
@@ -516,6 +589,8 @@ progress window sends the running job to the background, where the queue window 
 | Ctrl+Up / Ctrl+Down, Alt+O | Move a file in the list / sort by the old name |
 | Tab / Shift+Tab | Through the fields |
 | Enter / Alt+U / Esc | Start / undo the last multi-rename / close |
+| F5 | Next step: the new names become the old ones, the rule goes back to <Default> |
+| Alt+M, Shift+F10 | More...: names from a file or the clipboard, edit names, next step (*rC*: F10 closes the dialog) |
 
 ### Compare by content (Ctrl+Shift+F3) and synchronize (Alt+Shift+F2)
 

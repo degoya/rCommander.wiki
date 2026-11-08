@@ -11,6 +11,8 @@
 - [Themes](themes)
 - [Connections](connections)
 - [Workspaces](workspaces)
+- [Button bar](button-bar)
+- [Own commands and Start menu](commands)
 - [Terminal](terminal)
 - [Archives](archives)
 - [Tools](tools)

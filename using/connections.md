@@ -199,6 +199,8 @@ passwords and keys together. Taking a key in reads its file once (OpenSSH, PEM, 
 `.ppk` version 2 or 3, at most 64 KiB), opens it with its passphrase to prove both are right, and
 stores it encrypted. The key's type, fingerprint and comment stay readable for display; the file
 itself is left where it was. A connection can also keep pointing to a key file by its path.
+A certificate file beside the key (`<key>-cert.pub`) is taken along; see
+[OpenSSH certificates](#openssh-certificates).
 
 AI assistants never see a secret: no MCP tool takes, returns or unlocks one, and every answer is
 masked. See [MCP server](mcp#security).
@@ -227,6 +229,18 @@ answering*, *no licence*, *failed*).
 - **AI assistants** can list the sources and search one (titles, users, addresses), never map a
   secret or read one; a connection with a mapping changes its server, port, kind or user only in
   the window.
+
+**PAM systems that lend a secret.** Systems for privileged access lend a password for one
+session instead of handing it out, and often change it afterwards. A secret source that lends
+borrows the secret when the connection opens, keeps it in memory only for that session, and
+gives it back when the session ends - closed, idle or lost -, when you disconnect, after a test
+or a failed SSH login, and when rCommander ends; a lease that ran out is borrowed anew. A system
+that wants a reason stops the connect and opens the connection manager on that connection:
+type it into *Checkout reason* under *Secret source*, press *Set* and connect again. *Keep the
+checkout reason for later connects* (Settings, page *Vault*, on) keeps it for that connection
+until rCommander ends; off, every checkout asks again. Only you can give a reason - an
+assistant's connect that needs one fails. No PAM plugin is available yet; the plugins for
+particular systems will be paid plugins.
 
 ### A password from the Windows Credential Manager
 
@@ -276,6 +290,8 @@ If your keys are already in an agent, rCommander uses them and stores nothing.
 - Listing the keys shows each key's type, comment, SHA256 fingerprint and which agent holds it -
   never the key itself - within a second; without a running agent the answer says so at once.
   An assistant reaches the list over MCP (`ssh_agent_identities`).
+- **Certificates** an agent holds for its keys are offered too, before the keys (see
+  [OpenSSH certificates](#openssh-certificates)).
 - **At a login** the connection's own key is offered first, then the agents' keys, at most
   Settings, page *Terminal*, *Most agent keys offered per login* (5, 1 to 20) - a server counts
   every key it is offered against its limit of tries.
@@ -293,8 +309,15 @@ connection manager, or an assistant over MCP (`connections_import_ssh_config`).
   give one connection each. A host with an identity file uses key authentication, others the
   agent.
 - **What is skipped, with its reason:** hosts with patterns (`*`, `?`, `!`), `Match` blocks and
-  defaults before the first `Host`. `ProxyJump` and further identity files are noted in the
-  connection's notes as not used. Other options are listed by name only.
+  defaults before the first `Host`. Further identity files are noted in the connection's notes
+  as not used. Other options are listed by name only.
+- **`ProxyJump <alias>`** makes the connection of that alias its [jump host](#jump-hosts), when
+  the alias is imported in the same run or came from your ssh config before; a list of jump
+  hosts or a `user@host:port` stays a note. **`LocalForward`** becomes a
+  [port forward](#port-forwards) that does not start with the session; one on an address other
+  computers reach listens on `127.0.0.1` instead, with a warning. Port forwards come in from the
+  window only, never over MCP. `RemoteForward`, `DynamicForward` and `ProxyCommand` are not
+  used.
 - **Preview first:** *Read* shows every host as *New*, *Update*, *Already imported* or *Not
   imported* (for example when the folder already has a connection of that name) before anything
   is written; you tick the hosts to import. Changing the path afterwards drops the preview, so
@@ -358,6 +381,9 @@ with passwords.
   64 rules fit. The file list font (*Configuration → Display → Fonts*, the setting for all
   resolutions) becomes the file lists' font; Total Commander's 10 points are rCommander's size 13.
   An inverted cursor or selection has no counterpart and is listed as not imported.
+- **Own commands and the Start menu:** `usercmd.ini` and the Start menu of `wincmd.ini` come in
+  as [own commands and Start menu entries](commands#importing-from-total-commander) - from the
+  window only, never over MCP.
 - **Importing again** adds nothing twice.
 
 Keys, button bars and other settings of Total Commander are not imported.
@@ -446,6 +472,83 @@ where the check guesses wrong - for connections made after the change.
 | *The SFTP server did not answer in time.* | A listing or a file request took too long |
 | *The folder on the server holds more entries than a listing may show.* | More than 500,000 entries |
 
+### OpenSSH certificates
+
+Where a company signs its users' keys with its own SSH certificate authority (CA), the server
+trusts the CA instead of each key. rCommander logs in with such a certificate:
+
+- **Taking a key into the vault** also takes the certificate beside its file (`id_ed25519` and
+  `id_ed25519-cert.pub`). It must be an OpenSSH user certificate for that very key; otherwise the
+  key is not taken and the message says why (*...is not an OpenSSH user certificate*, *...belongs
+  to another key*). The certificate is public and stored readable beside the encrypted key; a new
+  key without one removes the old certificate.
+- **A key file** a connection points to brings the certificate beside it to the login, and so do
+  the certificates an [agent](#ssh-agent-and-pageant) holds.
+- **At the login** a key's certificate is offered before the key itself. One whose validity has
+  ended, or not begun, is not sent (*The key's certificate has expired and was not sent. Ask your
+  CA for a new one.*); a refused certificate leaves the key to try alone. When the server refuses
+  a certificate that is not issued for the connection's user, the message says so.
+- **The connection form** shows under the stored key *Certificate <key id> for <principals>* and
+  its validity; an expired one, or one not yet valid, shows in red before you connect. Once a
+  CA renews it, take the key in again.
+- *Use OpenSSH certificates at the SSH login* (Settings, page *Terminal*, on) switches it off:
+  keys then log in alone and the agents' certificates are passed over.
+
+An assistant sees a stored key's certificate - key id, serial, principals, validity, the CA's
+fingerprint - over MCP, never the certificate's text. An export of your connections does not
+carry the certificate yet: after importing it, take the key in again from its file.
+
+## Jump hosts
+
+A server that is reachable only through another one - a bastion - gets that one as its **Jump
+host**: a field of the SSH connection's form that lists your other SSH connections, or *(none:
+direct)*. The jump host may have a jump host of its own; the form shows the whole way (*via
+bastion → inner*). A chain is at most 4 hops long, may not come back to itself, and only SSH
+connections use or are jump hosts. A connection that others go through is not deleted - give
+them another jump host first.
+
+- **Connecting** goes from the outermost jump host inwards, each hop through the one before it.
+  Every hop checks its own host key under its own name - the question says which hop it is, such
+  as *bastion.example.net (hop 1 of 3: bastion)* - and a changed key stops the whole chain before any
+  secret goes to that hop or a later one.
+- **Every hop logs in with its own** method, key, password or one-time code, and keeps its own
+  keepalive. A login script runs on the target only.
+- **The hops belong to the target's session**: they end with it, and disconnecting the jump host
+  in the window cuts no target off. Two targets behind the same bastion each log in there once.
+- A message from a hop names the hop's connection, such as a refused login on the bastion.
+- An assistant can connect through a jump host, but over MCP choosing a new jump host for a
+  connection that has stored secrets is done in the window only, because the way decides which
+  server answers under that name. An export carries a connection's jump host.
+
+## Port forwards
+
+An SSH connection can forward ports of this computer to hosts the server reaches, as `ssh -L`
+does - a database on the server's network on `127.0.0.1:15432`, say. *Port forwards* in the SSH
+connection's form lists them, up to 32 per connection:
+
+- *Add forward* (or *Edit*) asks for the *Local* address and *Port*, the *Target* - its *Host as
+  the server sees it* and *Port* -, a *Name (optional)* and *Start with the session*; *Save
+  forward* keeps it.
+- *Start* and *Stop* on each row; a running one shows how many connections it carries. A
+  forward with *Start with the session* starts when its connection opens - from the window, never
+  when an assistant connects.
+- **Ctrl+Shift+F** (closing the connection) and quitting rCommander stop all forwards of the
+  connection without a question; the command palette's *Stop all port forwards* stops every one.
+- **Who reaches it:** every program and every user of this computer can reach a forwarded port,
+  also on `127.0.0.1`, and through it the target. Only `127.0.0.1` and `::1` are offered;
+  `0.0.0.0`, `::` or another address that other computers reach needs *Allow port forwards from
+  other computers* (Settings, page *Terminal*, off) - and the firewall will ask. A port another
+  program holds, or one under 1024 without the rights, does not start, and the message says why.
+- *Reconnect port forwards after a lost session* (on): the next connection through a forward
+  connects its session again; off, a lost session stops its forwards.
+- *Show running port forwards in the status bar* (on): *Forwards: n* while some run, each one in
+  its tooltip.
+
+Forwards to the server's side (`ssh -R`), SOCKS (`ssh -D`) and X11 forwarding are not offered.
+An assistant lists, stops and deletes forwards over MCP (`forwards_list`, `forwards_stop`,
+`forwards_stop_all`, `forwards_delete`); saving and starting one is done in the window only,
+because a port that listens is a decision of trust. An export carries a connection's forwards.
+
 ## Host keys
 
 rCommander keeps the SSH host keys you trusted with their SHA256 fingerprint, the way
@@ -507,6 +610,12 @@ as they are. A host that left the inventory is counted, never deleted. *Inventor
 (minutes)* (Settings, 60) syncs every inventory synced before again; 0 syncs only when you ask.
 An inventory that lists more than 10,000 hosts is refused, and a host with a broken name,
 address or folder is left out and counted.
+
+An inventory on an `https://` address is checked like an FTPS server: a certificate the system
+does not trust - a Proxmox node signs its own - becomes the certificate question in the window
+(see [FTPS certificates](#ftps-certificates)), never an unchecked connection.
+
+A machine without an address is not created; the preview lists it as left out.
 
 The inventory plugins for particular systems are installed like any plugin (*Settings, Plugins*);
 `rcommander plugin new --type inventory` starts one of your own
@@ -654,3 +763,33 @@ never switches the check off; it asks you once, as for an SSH host key.
   says how many interrupted transfers wait there. Cancel removes the part. A copy that finds a
   part an earlier copy left asks with **Resume** beside *Overwrite*. Settings page *Transfers*:
   *Retries after a lost connection* and *First wait before a retry*.
+
+## Editing files on a server
+
+**F4**, **Shift+F4**, **Enter** and **F3** with an external viewer work on files of SFTP, FTP and
+FTPS servers too, as in Total Commander: the file is fetched through the queue into a local copy
+in a folder only you can read, and your editor or program opens the copy. rCommander watches it:
+
+- **When you save**, it asks *Upload the change?* - *Upload* or *Not now*, with *Upload changes
+  without asking* to stop asking. *After a server file opened for editing is saved* (Settings,
+  page *Programs*) chooses *Ask* or *Upload without asking*.
+- **Before an upload** the file on the server is looked at (*Check the server's file before an
+  upload*, on): if its size or time changed since you opened it, you choose *Overwrite*, *Upload
+  as copy* (beside it) or *Not now*; if it is gone, *Upload anyway*. The upload goes to a
+  temporary name and takes the file's name only when complete, with the file's rights given back.
+  A file with several hard links or another owner is written in place, after a question, so links
+  and owner stay. A link is followed to its file.
+- **The status bar** shows *Server files open: n*; a click (or *Server files being edited* in the
+  palette) lists them with their state - *Unchanged*, *Changed*, *Uploading*, *Uploaded*,
+  *Changed on the server*, *Failed* - and *Upload now* and *Done* for each. Up to 32 copies are
+  open at once.
+- **Quitting** with changes not uploaded names them and keeps the copies; the next start offers
+  *Upload*, *Discard* or *Later* for each.
+- **Programs:** Enter refuses a server file that would run as a program (an extension of
+  `PATHEXT` on Windows, an execute bit elsewhere) - copy it first with F5, or turn on *Enter
+  opens programs on a server* (Settings, page *Programs*). On Windows every fetched copy is
+  marked as coming from the internet, so Windows warns before running it.
+
+An assistant can list the files open for editing over [MCP](mcp)
+(`remote_edits_list`); its `file_open` on a server file gives a read-only copy that nobody
+watches. Uploading, skipping and closing copies is done in the window only.

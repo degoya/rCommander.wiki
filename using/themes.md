@@ -43,6 +43,25 @@ Built-in themes, each in a light and a dark version:
 Every built-in theme keeps text and its background at a contrast of at least 4.5:1. A built-in
 theme cannot be changed: **Duplicate** makes an own copy that you can edit.
 
+### Using a theme from the list
+
+Each row of the theme list shows small tags for where the theme is used: *Light mode*,
+*Dark mode* and, on Windows, *WSL: <distribution>*. More than three show as *+n*; the pointer on
+the tags shows them all. The tags follow your choices at once, before you press **OK**.
+
+Right-click a theme - or move to the list with Tab and press **Shift+F10** or the menu key - for
+its menu:
+
+- **Use for the light mode** or **Use for the dark mode** (a theme fits only its own mode) and, on
+  Windows, **Use for <distribution> (WSL)** for each WSL distribution of the drive bar. A check
+  mark shows where the theme is used already. Choosing an entry does what the matching choice
+  above or in the *WSL distributions* section does; **OK** or **Apply** keeps it.
+- **Edit...**, **Duplicate**, **Rename** and **Delete**, as the buttons under the list (greyed out
+  where the button would be).
+
+In the menu the arrow keys, Home and End move, a letter jumps to the entry that starts with it,
+Enter or Space choose, and Escape closes the menu without closing the settings.
+
 ## Own themes
 
 The list under the two choices shows every theme, built in and own. For an own theme:

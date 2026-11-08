@@ -11,10 +11,11 @@
   your saved servers; a click on an SSH server shows its files.
 - **The path bar** above each list: click a part of the path to go there.
 - **The menu bar** at the top: *File*, *Mark*, *Commands*, *Net*, *View*,
-  *Configuration* and *Help*, each entry with its key beside it. **Alt** highlights the bar and
+  *Configuration*, *Start* and *Help*, each entry with its key beside it. **Alt** highlights the bar and
   Alt with the underlined letter opens a menu (Alt+F opens *File*); the arrows, Enter and Escape
   work in it as in any Windows program. *Configuration* has the settings and **Database...** for
-  [backup and restore](backup), *Net* the connections. Alt with a letter belongs to the
+  [backup and restore](backup), *Net* the connections, *Start* your own
+  [Start menu](commands). Alt with a letter belongs to the
   quick search when you set it to Alt+letters, and to the shell while a panel shows a terminal.
   rCommander draws the bar and its menus itself, in the theme's colours, on Windows and on Linux
   alike. On Windows, Settings > Appearance > *Menu bar style* > *Windows menu* brings back the
@@ -22,6 +23,9 @@
   while with the drawn bar Alt alone does nothing. The Explorer's context menu stays a Windows
   menu, dark with the dark theme (Windows 10 1903 or later). Settings > Appearance > *Menu bar*
   hides the bar.
+- **The button bar** under the menu bar: buttons that start programs, rCommander's commands or
+  your own, as in Total Commander. See [Button bar](button-bar); the *View* menu shows or
+  hides it and the other bars - the drive buttons, the command line, the status bar.
 - **The status bar** at the bottom: news such as a finished backup, and the MCP server's address.
 - **Tabs** above each panel: Ctrl+T opens the folder in a new tab, Ctrl+W closes it, Ctrl+Tab
   steps through them. See [Panels](panels#tabs).
@@ -122,7 +126,7 @@ entry in Alt+Tab and the taskbar, and the main window waits while it is open. Se
 | Vault | After how many minutes without your use the vault locks (0: never); the longest time it stays unlocked at all (default 8 hours, 0: no limit); and whether it locks when Windows locks (Win+L) or goes to sleep (on by default). |
 | Retention | How many rows and days the error log keeps; see [Database](database). |
 | MCP server | The server on or off, its port, the access token (copy, new token) and the rights of the tools per kind. See [MCP server](mcp). |
-| About | Two tabs. *About*: the logo, version, commit, build time and platform, the addresses - a click opens one in your browser, the button beside it copies it, the author and the licence; **Copy version info** puts the version line on the clipboard for a bug report. *Licences*: every crate rCommander is built from with its licence, with a filter. The command palette opens it as *About rCommander*. |
+| About | Two tabs. *About*: the logo, version, commit, build time and platform, the *Data folder* (marked *(portable)* in [portable mode](installation#portable-mode)), the addresses - a click opens one in your browser, the button beside it copies it, the author and the licence; **Copy version info** puts the version line on the clipboard for a bug report. *Licences*: every crate rCommander is built from with its licence, with a filter. The command palette opens it as *About rCommander*. |
 
 A page with tabs (Appearance, Keyboard, Plugins, About) switches them with **Ctrl+Tab** and **Ctrl+Shift+Tab**, or with the arrows once the row of tabs has the focus; the tab you chose stays chosen until rCommander closes.
 

@@ -1,7 +1,7 @@
 # Plugins
 
 > **Pre-alpha.** Viewer plugins - the first kind - are in the current build, and rCommander ships
-> twenty-two - viewers for JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
+> twenty-five - viewers for Word, Excel, PowerPoint and PDF documents, audio and video files, JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
 > PowerShell, Python, diffs, logs, web code, SVG, Dockerfiles, SQL, Makefiles, server
 > configuration, C, C++, C#, Java, Kotlin, Go and Rust, Terraform/HCL, Protocol Buffers and
 > GraphQL, Ruby, Perl, Lua and VBScript, reStructuredText, LaTeX and BibTeX. Secret sources and
@@ -97,7 +97,12 @@ folder. A plugin that turns the file down passes it to the next; if all turn
 it down, the built-in viewer shows it. The plugin runs in the background;
 Quick View moving on to the next file stops it. If a plugin fails or is suspended, the built-in
 viewer shows the file with a notice. Private keys, credential files and rCommander's own files
-are never handed to a plugin.
+are never handed to a plugin. Credential files in a format a bundled viewer reads - `.env`,
+`.npmrc`, `winscp.ini`, `rclone.conf`, `.cargo/credentials.toml`, `logins.json`,
+`.docker/config.json`, `gh/hosts.yml`, FileZilla's site files and the like - are still coloured:
+rCommander runs the viewer's colouring itself, inside the program, so no plugin sees the file and
+nothing is written anywhere. This works for files up to 1 MiB in UTF-8; with *Show a viewer
+plugin's text in colour* off they show plain.
 
 A plugin's document can offer several **views** - coloured text, a tree, a picture: **7**
 switches between them, as does the list in the Lister's title row; the first is shown first, the
@@ -144,13 +149,13 @@ documentation says: stop it (or `bw lock`) when you do not need it.
 
 ## The bundled viewers
 
-rCommander ships twenty-two viewer plugins. Each is installed at the first start and switched on;
+rCommander ships twenty-five viewer plugins. Each is installed at the first start and switched on;
 disable one on the Plugins page to get the built-in viewer back for its files. A bundled viewer
 that an older development build of rCommander installed, and that no longer passes the signature
 check, is replaced by the bundled one at the next start; its switch, its version choice and its
 settings stay as they were. JSON, XML, YAML,
 CSV, configuration files and diffs offer two views, coloured text first and a tree on **7**; the
-others colour the text only. All of them read a file once and keep only a small index, so files
+document and media viewers show text and a tree; the others colour the text only. All of them read a file once and keep only a small index, so files
 of hundreds of megabytes open without being held in memory. A file that is not valid UTF-8 shows
 `�` where its bytes are broken, and the colours stay on the right characters. A change to a
 viewer's own settings applies to the next file opened.
@@ -258,8 +263,8 @@ variables; `^` continuations and `( ... )` blocks carry over lines.
 
 The **config viewer** colours the small key-and-value formats: INI (`.ini`, `.inf`, `.cfg`,
 `.conf`, `.gitmodules`, `.npmrc`, and the systemd units `.service`, `.timer`, `.socket`,
-`.mount`, `.path` and `.target`), registry exports (`.reg`, UTF-16 read automatically), `.env`
-and `.env.local`, `.env.production` and the like, `.properties`, `.editorconfig`, `.gitconfig`,
+`.mount`, `.path` and `.target`), registry exports (`.reg`, UTF-16 read automatically),
+`.properties`, `.editorconfig`, `.gitconfig`,
 `.gitignore`, `.dockerignore`, `.gitattributes`, TOML (`.toml`, `Cargo.lock`) and Visual Studio
 solutions (`.sln`: its projects and sections, GUIDs and versions; the tree shows a node per
 project and section).
@@ -267,13 +272,14 @@ project and section).
 - **Coloured text** - sections, TOML tables and registry keys, keys, values, numbers,
   `true`/`false`/`on`/`off`/`yes`/`no` and TOML dates, registry types such as `dword:`, comments.
 - **Tree** (press **7**) - keys before the first section, then the sections with their keys; TOML
-  tables nest by their dots, arrays of tables as `[0]`, `[1]`; `.env` and properties are flat.
+  tables nest by their dots, arrays of tables as `[0]`, `[1]`; properties are flat.
 - **Encoding**: *auto*, *UTF-8*, *UTF-16 LE* or *Windows-1252*. *Auto* follows a byte-order mark,
   else reads UTF-8 when the file is, else Windows-1252.
-- `.env` values are shown as they are, not hidden - the built-in viewer shows them too.
+- `.env`, `.env.local`, `.env.production` and the like, `.npmrc`, `winscp.ini` and
+  `rclone.conf` hold credentials, so they are never handed to this plugin; rCommander colours
+  them in the same colours itself (see above). Their values are shown as they are, not hidden.
 - A `.conf` that reads like nginx or Apache configuration - its first line that is no comment
   opens a block, ends with `;` or is a tag - is left to the server config viewer.
-- `.env.json` and the like keep their own viewer: a name pattern comes after every extension.
 
 ### The PowerShell viewer
 
@@ -477,9 +483,62 @@ Lua's long comments.
 
 ### The markup viewer
 
-The **markup viewer** colours reStructuredText (`.rst`), LaTeX (`.tex`, `.sty`) and BibTeX
-(`.bib`): section titles with their underlines, directives, roles, targets and literal blocks;
-LaTeX commands, environments, math and `%` comments; BibTeX entry types, citation keys, fields and
-values.
+The **markup viewer** colours reStructuredText (`.rst`), LaTeX (`.tex`, `.sty`), BibTeX
+(`.bib`) and to-do lists (`.todo`, `.taskpaper`): section titles with their underlines,
+directives, roles, targets and literal blocks; LaTeX commands, environments, math and `%`
+comments; BibTeX entry types, citation keys, fields and values.
+
+To-do lists follow TaskPaper and PlainTasks:
+
+- **Projects** - a line ending in `:`, such as `Website:`.
+- **Tasks** - a line starting with a mark and a space: open `-`, `*`, `☐`, `□`, `❍`, `❑` or
+  `[ ]`; done `✔`, `✓`, `☑`, `+` or `[x]`; cancelled `✘` or `✗`.
+- **Tags** - `@high`, `@project(Website)`. The date tags `@done`, `@started`, `@due`,
+  `@created`, `@cancelled`, `@lasted`, `@wasted`, `@estimated` and `@today` have a colour of
+  their own, and a date or time inside the parentheses - `@done(26-05-10 14:15)` - another.
+- A task that is **done or cancelled**, by its mark or by `@done` or `@cancelled`, is dimmed; its
+  tags keep their colours. PlainTasks' archive rule (`--- ✄ ---`) is dimmed too.
+- `todo.txt` and a file named `TODO` are other formats and stay plain.
 
 - **Encoding**: as the SQL viewer.
+
+### The Office viewer
+
+The **Office viewer** shows the text of Word, Excel and PowerPoint documents in their current
+format - `.docx`, `.xlsx`, `.pptx` and the macro variants `.docm`, `.xlsm`, `.pptm`.
+
+- **Text** (shown first): a document's paragraphs and tables; a workbook's sheets in their order,
+  with the values of formulas as Excel last saved them; a presentation's slides in their order.
+- **Tree** (press **7**): the document's properties - title, author, dates and the like - and its
+  sheets or slides.
+- **Rows shown per sheet**: 1,000, 10,000 (default) or 100,000.
+- It reads only the parts of the document a view needs, never a picture, an embedded object or
+  macros, and follows no link to a file or address outside the document. A document with more
+  than 10,000 parts, or a part that unpacks to more than 64 MiB or to more than 500 times its
+  packed size, is refused with a notice; so is an encrypted document. The old binary formats
+  (`.doc`, `.xls`, `.ppt`) are not read.
+
+### The PDF viewer
+
+The **PDF viewer** shows the text of a `.pdf` page by page, each page under its number, and as
+a tree (press **7**) its title, author, dates, page count, version, page size and whether it is
+encrypted. A PDF protected by a password to open it is not shown; one encrypted with an empty
+password opens. Files above 64 MiB are not read. It shows the text only, not how the page looks.
+
+### The media viewer
+
+The **media viewer** shows what is inside audio and video files, and the EXIF of photos the
+built-in image view does not read.
+
+- **Audio**: `.mp3`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.wav`, `.aiff`, `.ape`, `.wv`, `.aac` -
+  duration, codec, bit rate, sample rate, channels and the tags.
+- **Video**: `.mp4`, `.m4v`, `.mov`, `.3gp`, `.mkv`, `.webm` - duration, the tracks with their
+  codecs, picture size and language, and the tags.
+- **Photos**: the EXIF of `.tif`, `.tiff`, camera raw files (`.dng`, `.cr2`, `.nef`, `.arw`) and
+  `.heic`/`.heif`. JPEG, PNG and WebP stay with the built-in image view, which shows their EXIF
+  itself ([Lister](tools#lister-f3)).
+- **Views**: the facts as a tree first, the same as text on **7**, and an embedded PNG or JPEG
+  cover as the picture - *Show the embedded cover* (on) turns that off.
+- It reads only the headers and tags it needs, so a film of many gigabytes opens at once; a file
+  whose parts claim sizes larger than the file itself is refused as damaged. It never plays a
+  file.

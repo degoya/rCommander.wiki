@@ -20,6 +20,8 @@ since 0.9.0.
 | Use a terminal in a panel | [Terminal](terminal) |
 | Open, pack or unpack archives | [Archives](archives) |
 | Find files, view them, rename many at once | [Tools](tools) |
+| Start programs and commands from buttons | [Button bar](button-bar) |
+| Make commands of your own, a Start menu, start as administrator | [Own commands and the Start menu](commands) |
 | Back up or restore your data | [Backup and restore](backup) |
 | Add a file format with a plugin, or write one | [Plugins](plugins), [Plugin development](plugin-development) |
 | Look up a key | [Keyboard shortcuts](keyboard-shortcuts) |
@@ -28,16 +30,26 @@ since 0.9.0.
 
 ## What it does
 
-- **Two panels, keyboard first.** Tabs with folder history and a directory hotlist, column and
-  brief views, sorting, selection with Ins and Space, quick search, quick filter and a command
-  line, Explorer's icons and context menu, F-key operations (F3 view … F8 delete) through a
-  background queue with progress, conflict handling and a queue window, drag and drop with the
-  Explorer, and a command palette (Ctrl+Shift+P). *In the current build.*
-- **Tools.** File search (Alt+F7) and the branch view (Ctrl+B), the Lister (F3) and Quick View
-  (Ctrl+Q), multi-rename (Ctrl+M), compare by content and synchronize directories, checksums,
-  split and combine, properties and attributes, links, occupied space. *In the current build.*
-- **Archives as folders.** zip, 7z and tar archives opened in the panel, tested, extracted and
-  packed. *In the current build.*
+- **Two panels, keyboard first.** Tabs with folder history, the most visited folders and a
+  directory hotlist, column and brief views, column sets of your own, thumbnails, a folder tree,
+  git status beside the names, sorting, selection with Ins and Space, quick search, quick filter,
+  file filters and an ignore list, and a command line; Explorer's icons and context menu, F-key
+  operations (F3 view … F8 delete) through a background queue with progress, conflict handling
+  and a queue window, copy and move with rename masks such as `*.bak`, drag and drop with the
+  Explorer, and a command palette (Ctrl+Shift+P). Panels can read their folder again by
+  themselves when it changes. *In the current build.*
+- **Tools.** File search (Alt+F7) - also inside archives and, on Windows, through Everything -,
+  duplicate files and a disk-usage window, the branch view (Ctrl+B), the Lister (F3) and Quick
+  View (Ctrl+Q) with viewers for Office documents, the text of PDFs and the details of pictures,
+  audio and video, multi-rename (Ctrl+M), compare by content with an edit mode or your own
+  compare tool, synchronize directories, checksums, split and combine, properties and
+  attributes, links, occupied space. *In the current build.*
+- **Archives as folders.** zip, 7z and tar archives opened in the panel, tested, extracted,
+  packed, added to (F5) and deleted from (F8), and searched by Find files. *In the current
+  build.*
+- **Your own commands.** Button bars as in Total Commander (also imported from `.bar` files),
+  own commands and a Start menu, internal associations that open files by type with the
+  programs you choose, and programs started as administrator. *In the current build.*
 - **A terminal in any panel.** Switch a panel from the file list to PowerShell, cmd, a WSL shell
   or a shell on an SSH server and back with one key; a local shell and the panel follow each
   other's folder. *In the current build.*
@@ -48,12 +60,15 @@ since 0.9.0.
   keys in an encrypted vault, ssh-agent and Pageant, import from `~/.ssh/config` and, under Settings → Import,
   from Total Commander (hotlist, tabs, connections), login scripts such as `sudo -i` that run when an SSH
   terminal opens, a command run on a server, host-key and FTPS certificate questions in the
-  window, connection tests, quick connections on Ctrl+N. *In the current build.*
-- **Copy anywhere.** Local ↔ SFTP/FTP (F5, F6), and a broken transfer resumes where it stopped,
-  also after a restart. *In the current build; server ↔ server as a stream planned for 0.6.*
-- **One file to back up.** Settings, connections and the encrypted passwords and keys live in
-  one database that you can back up at any time, also while rCommander runs. *In the current
+  window, connection tests, quick connections on Ctrl+N; jump hosts, local port forwards and
+  login with OpenSSH user certificates; secrets from a password manager. *In the current
   build.*
+- **Copy anywhere.** Local ↔ SFTP/FTP and server ↔ server (F5, F6), and a broken transfer
+  resumes where it stopped, also after a restart. A file on a server opens for editing through a
+  local copy whose saves go back up. *In the current build.*
+- **One file to back up.** Settings, connections and the encrypted passwords and keys live in
+  one database that you can back up at any time, also while rCommander runs; in portable mode
+  everything stays in a folder beside the program. *In the current build.*
 - **Every function for agents.** A built-in MCP server lets Claude Code and other assistants use
   the same commands as the keyboard; anything destructive or that runs a program asks you first,
   in the window. *In the current build, growing with every feature.*

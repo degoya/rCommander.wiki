@@ -43,6 +43,21 @@ rcommander backup D:\Backups\rcommander.db --overwrite
 
 Scheduled backups are not built in; the command line is meant for your own task or script.
 
+## Portable mode
+
+In [portable mode](installation#portable-mode) the database is
+`data\rcommander.db` beside the program, and the `backups` folder next to it - where a restore
+leaves its safety copy and an assistant's backups go - is `data\backups`. Backing up and
+restoring work exactly as described here; only the suggested target for a backup stays in your
+*Documents* folder, so on a USB stick type or browse to a folder on the stick if the backup is to
+travel with it.
+
+**Make this copy portable...** in the same dialog (**Configuration > Database...**) moves your
+current setup into portable mode: it writes a checked copy of the database - the same kind of
+copy as a backup - and the installed plugins into `data`, never over a database already there,
+and offers the restart. The copy carries the same plain-text and encrypted parts as a backup
+(see below), and the drive it lands on holds them from then on.
+
 ## What is inside, and why the master password matters
 
 A backup holds the connections and host keys **in plain text** - names, hosts, users, ports,

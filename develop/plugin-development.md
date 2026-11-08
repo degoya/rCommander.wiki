@@ -1,11 +1,11 @@
 # Plugin development
 
-> **Pre-alpha.** Two kinds can be written, packaged and checked with the current build: viewer
-> plugins and secret sources (a password manager as the source of a connection's secret).
-> rCommander does not ask a secret source yet - connections take their secrets from one in a
-> later release. The contract (`rcommander:plugin@0.3.0`) may still change before its 1.0; a
-> plugin is rebuilt against a new one, and the host still runs plugins built against 0.1.0 and
-> 0.2.0.
+> **Pre-alpha.** Four kinds can be written, packaged and checked with the current build: viewer
+> plugins, secret sources (a password manager or a system for privileged access as the source of
+> a connection's secret), inventories (the servers another system keeps, as connections) and
+> compare plugins (two files compared by what they hold). The contract
+> (`rcommander:plugin@0.6.0`) may still change before its 1.0; a plugin is rebuilt against a new
+> one, and the host still runs plugins built against 0.1.0 to 0.5.0.
 
 An rCommander plugin is a **signed WebAssembly component**. It runs in a sandbox with no file
 system, no processes, no network and no WASI: it reaches exactly the interfaces its kind is made
@@ -79,6 +79,56 @@ requests does not count against the call's own time limit - each request at most
 limit, and 60 seconds per call in all; a call whose requests take longer together ends with
 `plugin_http_time_budget`. The scaffold speaks to an example bridge with three plain-text
 requests; replace them with your manager's local API.
+
+### Lending a secret for a session
+
+Systems for privileged access (PAM) lend a password for one session instead of handing it out,
+and often change it afterwards. A source that works this way says so in its manifest and needs
+contract 0.5.0 or later:
+
+```toml
+[secrets]
+checkout = true
+```
+
+rCommander then asks `checkout(id, field, reason)` instead of `get` when a connection logs in.
+The answer is a **lease**: its id, the secret and, if the system says, when it runs out (Unix
+seconds). rCommander keeps it in memory for the session alone and calls `checkin(lease-id)` when
+the SSH session ends - closed, idle or lost -, when the person disconnects, after a test or a
+failed login, and when rCommander ends; a lease that ran out is checked out anew. `reason` is
+what the person typed in the connection manager, or none. A system that wants one and got none
+fails with the code `checkout.reason_required`, and rCommander asks the person for a reason
+before it connects again. A source without
+`checkout = true` is never asked, and sources built against 0.3.0 and 0.4.0 run unchanged.
+
+## A compare plugin
+
+```bash
+rcommander plugin new --type compare --out my_compare
+```
+
+A compare plugin compares two files by what they hold rather than line by line - a JSON file by
+its keys, a table by its rows. When a person compares two files by content and both have an
+extension or name the manifest's `[match]` claims, rCommander hands them to the first enabled
+compare plugin and shows its answer as the **Structure** view of the compare window, beside the
+line diff. The scaffold compares two `key=value` files by key, whatever their order.
+
+- **Two calls.** `status` answers `ready` or `unlicensed` (a paid plugin without a valid licence;
+  the compare window then shows the line diff alone). `compare(a, b)` reads both files through
+  `source` and answers a list of changes, a summary and notices.
+- **A change** has its kind (added, removed, changed, moved), a path (such as `$.server.port` or
+  a row and column), optionally a column, the old and the new value, and the lines a click
+  jumps to - `a` is the old side, `b` the new one, lines count from 1.
+- **The two files are all it reaches**: no network, no other file, nothing written. Key and
+  credential files are never handed to a plugin, and neither is a file over the person's limit
+  (*Largest file a compare plugin is handed*, 16 MiB).
+- **The answer is checked.** At most 10,000 changes - list the first ones and set `truncated`
+  when there are more; a longer list is refused as a whole. Every value is cut at 1,024
+  characters, the summary's counts may not be below the changes listed, and a notice code comes
+  only from the plugin's own namespace.
+
+A compare plugin needs contract 0.6.0 and `min_app_version = "0.21.0"`; its manifest has no
+`magic`, because the files' heads are not read.
 
 ## What the host promises a viewer
 
@@ -197,6 +247,8 @@ translation can be swapped after the release.
 | `world` | The component exports the world its kind requires |
 | `viewer_empty_source` | `probe`, `open` and the first output the document names, on an empty file named like one `[match]` claims, end in an answer or a refusal - never a crash, an exhausted budget or an answer against the rules |
 | `secrets_no_service` | A secret source's `status` and a `search` with its granted port refused, as when the manager is not running, end in an answer or a refusal - never a crash |
+| `inventory_no_service` | An inventory's `list` while its system does not answer ends in an answer or a refusal - never a crash |
+| `compare_identical` | A compare plugin finds no change between two identical empty files of a type it claims: `status` and `compare` end in an answer without changes or a refusal - never a crash |
 
 It does not check that your viewer shows a real file correctly: the report says what was
 verified, not that the plugin is good.
@@ -229,7 +281,7 @@ a plugin built from them may carry any licence.
 <!-- BEGIN wit-reference -->
 <!-- Generated by scripts/wit-reference.sh from crates/rc-plugin-api/wit/rcommander.wit. Edit the WIT, not this part. -->
 
-### Contract reference: `rcommander:plugin@0.4.0`
+### Contract reference: `rcommander:plugin@0.6.0`
 
 Every world a plugin can be built against, and every interface in the contract, as the WIT
 states them. A world's name is also the scaffold's: `rcommander plugin new --type <name>`
@@ -242,6 +294,7 @@ for the world `<name>-plugin`.
 | `viewer-plugin` | `host`, `source`, `sink`, `settings` | `viewer` | `--type viewer` |
 | `secrets-plugin` | `host`, `settings`, `http` | `secrets` | `--type secrets` |
 | `inventory-plugin` | `host`, `settings`, `http` | `inventory` | `--type inventory` |
+| `compare-plugin` | `host`, `source`, `settings` | `compare` | `--type compare` |
 
 #### Interface `types`
 
@@ -407,6 +460,8 @@ Uses `failure` from `types`.
 - `status: func() -> source-state`
 - `search: func(query: string, limit: u32) -> result<list<secret-entry>, failure>` - never a value
 - `get: func(id: string, field: secret-field) -> result<string, failure>` - the one secret answer
+- `checkout: func(id: string, field: secret-field, reason: option<string>) -> result<lease, failure>`
+- `checkin: func(lease-id: string) -> result<_, failure>` - a lease checkout handed out
 
 **enum `source-state`**
 
@@ -424,6 +479,16 @@ Uses `failure` from `types`.
 | `title` | `string` |
 | `user` | `option<string>` |
 | `url` | `option<string>` |
+
+**record `lease`**
+
+expires: Unix seconds
+
+| Field | Type |
+| --- | --- |
+| `id` | `string` |
+| `value` | `string` |
+| `expires` | `option<u64>` |
 
 #### Interface `inventory`
 
@@ -450,4 +515,60 @@ folder `a/b`, empty: the top
 | `folder` | `string` |
 | `tags` | `list<string>` |
 | `note` | `option<string>` |
+
+#### Interface `compare`
+
+Uses `failure`, `source` from `types`.
+
+- `status: func() -> compare-state`
+- `compare: func(a: source, b: source) -> result<comparison, failure>` - at most 10 000 changes
+
+**enum `compare-state`**
+
+`ready`, `unlicensed`
+
+**enum `change-kind`**
+
+`added`, `removed`, `changed`, `moved`
+
+**record `change`**
+
+a is old, b new; lines from 1
+
+| Field | Type |
+| --- | --- |
+| `kind` | `change-kind` |
+| `path` | `string` |
+| `column` | `option<string>` |
+| `old-value` | `option<string>` |
+| `new-value` | `option<string>` |
+| `old-line` | `option<u32>` |
+| `new-line` | `option<u32>` |
+
+**record `notice`**
+
+a code of its locales
+
+| Field | Type |
+| --- | --- |
+| `code` | `string` |
+| `params` | `list<tuple<string, string>>` |
+
+**record `compare-summary`**
+
+| Field | Type |
+| --- | --- |
+| `added` | `u32` |
+| `removed` | `u32` |
+| `changed` | `u32` |
+| `moved` | `u32` |
+| `truncated` | `bool` |
+
+**record `comparison`**
+
+| Field | Type |
+| --- | --- |
+| `summary` | `compare-summary` |
+| `changes` | `list<change>` |
+| `notices` | `list<notice>` |
 <!-- END wit-reference -->

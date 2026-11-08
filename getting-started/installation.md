@@ -97,6 +97,41 @@ All settings, the connection tree and the encrypted vault are kept in one databa
 deleting the program folder and, if you want, that file. A master password exists only if you
 store passwords or keys; see [Connections](connections).
 
+Settings, page *About*, names the *Data folder* in use.
+
+### Portable mode
+
+A copy of rCommander unpacked from the zip (Windows) or the tar.gz (Linux) can keep its data
+beside the program instead of in your profile - on a USB stick, say. An empty file named
+`rcommander.portable` beside `rcommander.exe` (or `rcommander`) makes the folder `data` beside
+the program the data folder: the database, installed plugins, backups, the update's files and
+the shell integration all live there. *About* then shows the folder with *(portable)*.
+
+**Moving an existing setup:** **Configuration > Database...**, *Make this copy portable...*
+copies the database and the installed plugins into `data` and writes the marker last, then
+offers *Restart now*; until the restart changes still go to the old folder. A database that is
+in `data` already is never overwritten. Without that step, a new marker with an empty `data`
+starts with the defaults.
+
+**Back to your profile:** delete `rcommander.portable` beside the program; the profile's data is
+used again from the next start (the `data` folder stays where it is).
+
+The marker is passed over, with a notice in the status line, and the data stays in your profile
+when:
+
+- a package manager (winget, Scoop, Homebrew, a `.deb` or `.rpm`) installed this copy - its next
+  upgrade would take the data folder with it;
+- the program's folder cannot be written, such as `C:\Program Files`;
+- the program's folder is on a network drive, where the database cannot be kept reliably;
+- `data` is a link or a junction;
+- on macOS, where a marker inside the signed app would break it.
+
+**What lies readable on the drive:** connection names, hosts, user names, host keys and the
+history are in the database without a password; passwords and private keys stay encrypted with
+your master password. On a file system without Unix permissions (a FAT or exFAT stick on Linux)
+the files cannot be made private to you; rCommander starts anyway and notes it in its error log.
+Updates keep `data` and the marker as they are.
+
 ## Building from source
 
 The source is on GitHub, [degoya/rCommander](https://github.com/degoya/rCommander). rCommander is
