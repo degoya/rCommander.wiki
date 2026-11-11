@@ -787,9 +787,13 @@ in a folder only you can read, and your editor or program opens the copy. rComma
   *Upload*, *Discard* or *Later* for each.
 - **Programs:** Enter refuses a server file that would run as a program (an extension of
   `PATHEXT` on Windows, an execute bit elsewhere) - copy it first with F5, or turn on *Enter
-  opens programs on a server* (Settings, page *Programs*). On Windows every fetched copy is
-  marked as coming from the internet, so Windows warns before running it.
+  opens programs on a server* (Settings, page *Programs*).
+- **Download mark (Windows):** every copy fetched for editing gets the mark a browser gives a
+  download - a `Zone.Identifier` stream with `ZoneId=3`, the Internet zone - so SmartScreen warns
+  before it runs and Office opens it in Protected View. The mark is set before rCommander notes
+  the copy's starting state, so it never counts as a save. On a drive without streams (FAT, exFAT)
+  the copy stays unmarked and the log says so; Linux and macOS have no such mark.
 
 An assistant can list the files open for editing over [MCP](mcp)
 (`remote_edits_list`); its `file_open` on a server file gives a read-only copy that nobody
-watches. Uploading, skipping and closing copies is done in the window only.
+watches and that carries no download mark. Uploading, skipping and closing copies is done in the window only.

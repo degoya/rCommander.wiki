@@ -13,20 +13,40 @@ Unpack, Find files, Quick View, Multi-rename, Synchronize folders and the termin
 - **A click** runs the button for the active panel. A button with `▾` opens its sub-bar as a menu
   under it; a click on a row of the menu runs that button, a click beside the menu closes it.
 - **Icons and tooltips**: as in Total Commander, each button shows an icon at the size Settings >
-  *Appearance* gives - its own symbol (a file, or one of rCommander's
+  *Appearance* gives (see [Size and look](#size-and-look)) - its own symbol (a file, or one of rCommander's
   [own symbols](#choosing-a-symbol)), else an own command's symbol, else for rCommander's
   commands the matching icon (Reread, Brief, Full, Pack, Unpack, Find files, Quick View and
   others), else on Windows the program's own icon. Only a button with no icon at all shows its
   name as text. The tooltip always names the button; what does not fit the bar's width waits
   behind **»**.
-- **A right click** on a button opens its menu: *Change...*, *Delete*, *Insert button...* and
-  *Edit bar...*.
+- **A right click** on a button, or on the bar beside the buttons, opens the
+  [bar's menu](#the-bars-menu).
 - **The keyboard**: **Alt+Shift+F11** puts the keyboard into the button bar, **Alt+Shift+F12**
   into the vertical one. The arrows along the bar move between the buttons, **Home** and **End**
   go to the first and the last, **Enter** runs the button, the arrow across the bar (Down, or
-  Right in the vertical bar) or **Space** opens its sub-bar, **Shift+F10** its menu, **Escape**
-  goes back to the panel. In a menu Up and Down choose, Enter or Right run or open, Left and
+  Right in the vertical bar) or **Space** opens its sub-bar, **Shift+F10** or the context-menu
+  key the bar's menu for the button, **Escape** goes back to the panel. In a menu Up and Down choose, Enter or Right run or open, Left and
   Escape go back.
+
+## The bar's menu
+
+A right click on a button, Shift+F10 or the context-menu key while the bar has the keyboard opens
+the bar's menu - the same kind of menu as the file list's:
+
+| Entry | What it does |
+| --- | --- |
+| *Change...* | Opens the button in the button bars window (only on a button). |
+| *Delete* | Takes the button out of the bar (only on a button). |
+| *Insert button...* | Adds a new button after this one in the button bars window (only on a button). |
+| *Edit bar...* | Opens the bar in the button bars window. |
+| *Symbol size* | 16, 24, 32 or 48 pixels, the size in force checked; *Other...* opens Settings > *Appearance* > *Window*, where any size from 16 to 48 can be typed. |
+| *Flat buttons* | Switches the flat look on and off for both bars (checked while on). |
+| *Hide button bar*, *Hide vertical button bar* | Hides the bar; the *View* menu brings it back. |
+
+A right click beside the buttons, or on a separator, offers the entries from *Edit bar...* on.
+In the menu Up and Down choose (round the ends), Home and End go to the first and the last, a
+letter goes to the entry it starts, Enter or Space take it; Right opens *Symbol size*, Left and
+Escape go back from it, Escape closes the menu.
 
 ## Dropping files on a button
 
@@ -102,20 +122,39 @@ import.
 
 The *View* menu shows or hides each bar of the window, as Total Commander's layout settings do:
 the button bar, the vertical button bar, the drive buttons, the command line, the status bar and
-the function-key bar. The same switches are in Settings > *Appearance* > *Window*, with which bar
-each place shows and the size of the symbols (16, 24 or 32 pixels):
+the function-key bar. The bar's own menu hides it too. The command palette (Ctrl+Shift+P) has
+*Show/hide the button bar* and *Show/hide the vertical button bar*; like Total Commander they
+have no key of their own. Total Commander's `cm_VisButtonBar` and `cm_VisButtonBar2` do the same
+in a button or an [own command](commands#own-commands), which can be given a key on the
+Shortcuts tab. The same switches are in Settings > *Appearance* > *Window*, with which bar each
+place shows and the size and look of the buttons:
 
 | Setting | Default |
 | --- | --- |
 | Show the button bar (`appearance.button_bar`) | on |
 | Show the vertical button bar (`appearance.vertical_button_bar`) | off |
 | Bar above the panels, bar between the panels (`buttonbar.horizontal`, `buttonbar.vertical`) | 0, the first bar |
-| Size of the button symbols (`buttonbar.icon_size`) | 24 pixels |
+| Size of the button symbols (`buttonbar.icon_size`) | 24 pixels, 16 to 48 |
+| Room around the button symbols (`buttonbar.button_padding`) | 5 pixels, 0 to 12 |
+| Flat buttons (`buttonbar.flat`) | off |
 | Show the drive buttons, the command line, the status bar (`appearance.drive_bar`, `appearance.command_line`, `appearance.status_bar`) | on |
+
+### Size and look
+
+The symbol size, the room around the symbols and the flat look apply to both bars at once and
+change them at once, without a restart. As in Total Commander's *Change button bar* dialog, the
+symbol and the button have separate sizes: the button is the symbol plus the room on each side.
+Flat buttons have no frame and no fill; the button under the pointer and the one the keyboard is
+on still show theirs. Total Commander has no space between buttons, and neither has rCommander -
+a separator in the bar is the gap. On Windows a program's or a library's icon is read at the
+chosen size, so 40 or 48 pixels stay as sharp as 16 or 32; an icon of the collection is drawn at
+any size.
 
 ## For AI assistants
 
 `button_bars_list` and `button_bars_get` read the bars, `button_bars_run` runs a button with what
 you stored, asked for like a program's start; a button that starts as administrator or asks for
 its parameters is yours to run. Saving, deleting and importing bars is for people only. A symbol
-of rCommander's own collection reads as `rc-symbol:<name>`. See the [MCP server](mcp).
+of rCommander's own collection reads as `rc-symbol:<name>`. Showing, hiding and the look of the
+bars are settings: `settings_set` with `appearance.button_bar`, `buttonbar.icon_size`,
+`buttonbar.button_padding` or `buttonbar.flat`. See the [MCP server](mcp).

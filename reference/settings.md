@@ -27,7 +27,9 @@ name an exported settings file carries.
 | Show the vertical button bar | `appearance.vertical_button_bar` | On or off | Off | A second bar of buttons between the two panels, as Total Commander's Button Bar 2. |
 | Bar above the panels | `buttonbar.horizontal` | A whole number from 0 to 2147483647 | 0 | The id of the bar the button bar shows; 0 shows the first. Use as button bar in the button bars' window sets it. |
 | Bar between the panels | `buttonbar.vertical` | A whole number from 0 to 2147483647 | 0 | The id of the bar the vertical button bar shows; 0 shows the first. |
-| Size of the button symbols | `buttonbar.icon_size` | One of 16 pixels (`16`), 24 pixels (`24`), 32 pixels (`32`) | 24 pixels | The side of a button's symbol, in pixels. |
+| Size of the button symbols | `buttonbar.icon_size` | A whole number from 16 to 48 | 24 | The side of a button's symbol, in pixels: 16 to 48, as in Total Commander's Change button bar dialog. |
+| Room around the button symbols | `buttonbar.button_padding` | A whole number from 0 to 12 | 5 | The space between a button's symbol and its frame, in pixels on each side: 0 to 12. The button grows with it; Total Commander sets the button's size apart from the symbol's. |
+| Flat buttons | `buttonbar.flat` | On or off | Off | The buttons of both bars without frame and fill; the pointer and the keyboard still show the button they are on (Total Commander's Flat icons). |
 | Show the drive buttons | `appearance.drive_bar` | On or off | On | The bar of drive buttons above the panels; the drive line under it stays. |
 | Show the command line | `appearance.command_line` | On or off | On | The command line under the panels. |
 | Show the status bar | `appearance.status_bar` | On or off | On | The line at the bottom of the window with the MCP server, the jobs and the news. |
@@ -322,4 +324,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a proven update only the newest copy stays, and after these days it goes too. 0 keeps it for good. **Protected.** |
 
-218 settings on 11 pages: 49 protected, 6 taking effect at the next start.
+220 settings on 11 pages: 49 protected, 6 taking effect at the next start.

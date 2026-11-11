@@ -235,7 +235,9 @@ selected row clears it only when you let go without dragging, so you can still d
 rows at once. A click with Ctrl or Shift never starts a drag.
 
 **The status line** under each panel sums the selection against the whole folder, for example
-*1.2 MiB of 40 MiB in 3 of 120 files, 0 of 8 folders*.
+*1.2 MiB of 40 MiB in 3 of 120 files, 0 of 8 folders*. A message too long for the room beside
+the git branch and the switches is cut at its end with *…*; hover over it to read it whole. The
+window's status bar at the bottom does the same.
 
 **Saving and loading a selection** (menu **Mark**), as in Total Commander:
 
@@ -315,8 +317,13 @@ key at first.
   gets a new date - off by default, since a download in progress would read the panel over and
   over.
 - *Also network drives and shares* (off) watches those too; some servers keep a connection open
-  for each watched folder or stop reporting without notice. *Drives never watched* takes drive
-  letters such as `DE`, and `\` for every network path.
+  for each watched folder or stop reporting without notice.
+- *Drives never watched* (`panels.watch_exclude`, empty) names drives whose folders are not
+  watched at all, not even looked at once a second - Total Commander's `WatchDirsExclude`: drive
+  letters such as `DE`, and `\` for every network path (`\\server\share`), which includes a WSL
+  distribution's `\\wsl.localhost\...`. Letters are taken in either case and kept once; spaces,
+  commas and semicolons between them are dropped, any other character is refused. A panel on such
+  a drive is read as with the watcher off.
 - *Read while another program is in front* (on); off, a change is only noted, and the panel is
   read once when you come back.
 - With the watcher on, coming back to the window skips a panel whose folder did not change.
@@ -401,8 +408,12 @@ context menu of the drive under the cursor, as a right click on the drive does.
   storages ("Internal storage", "SD card") are the top folders. On an Android phone choose *File
   transfer* in its USB notification first; a locked phone shows a hint instead of an empty
   list. Files copy both ways (F5, F6), folders are made (F7) and deleted (F8) where the device
-  allows it; what it does not allow is refused before anything starts. A copy to the device is
-  sent whole once it is complete, so its bar reaches 100 % a moment before the file is there.
+  allows it; what it does not allow is refused before anything starts. A copy to the device
+  shows its real progress while the file goes over, and cancelling it leaves nothing on the
+  device. On Windows a folder on a device is written `device://<device name>/<path>` (for example
+  `device://Pixel 8/Internal storage/Download`) in the path bar, the path prompt and the copy
+  dialog, so a copy keeps the device as its target; you can type it too. Two devices of the same
+  name are told apart by the device's id instead of its name.
   Devices appear and disappear within a few seconds of plugging them in; Settings > Folders >
   *Show portable devices in the drive bar* turns them off. Not on macOS.
 - **The drive line** under the bar stands out from the window; the active panel's is tinted in

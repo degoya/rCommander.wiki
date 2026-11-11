@@ -419,8 +419,10 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `button_bar.run` | A click on a button, or Enter on it after Alt+Shift+F11 or Alt+Shift+F12; files dropped on a program's button (`button_bar.focus`) | Run a button of a bar for a panel: its program, internal rows or own command; files dropped on a program's button follow its parameters |
 | `button_bar.save` | Save in the button bars' window; a button's menu (right click or Shift+F10 on it) deletes it; Shift and a drop of a file on a bar adds one (`button_bar.manager`) | Save a button bar: its name and buttons, each a command or a sub-bar, or a separator |
 | `view.toggle_bar` | Command palette: a row per bar of the window, such as Show/hide the button bar - also the View menu | Show or hide a bar of the window: the button bar, the vertical one, the drive bar, the command line, the status bar or the function-key bar |
+| `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels (Total Commander's cm_VisButtonBar) |
+| `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels (Total Commander's cm_VisButtonBar2) |
 
-324 commands: 64 with a key, 26 in the command palette, 169 in a dialog, 11 asked by the window, 39 shown by it, 15 without a way in, each for the reason it gives.
+326 commands: 64 with a key, 28 in the command palette, 169 in a dialog, 11 asked by the window, 39 shown by it, 15 without a way in, each for the reason it gives.
 
 ## Total Commander
 
