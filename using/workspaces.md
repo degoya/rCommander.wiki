@@ -74,4 +74,8 @@ tabs alone. Only one workspace can have it. The setting behind it is *Workspace 
 Every part has an MCP tool (`workspaces_list`, `workspaces_get`, `workspaces_create`,
 `workspaces_capture`, `workspaces_update`, `workspaces_rename`, `workspaces_move`,
 `workspaces_delete`, `workspaces_apply`); `workspaces_apply` may start shells and is asked for
-like opening a terminal. Opening the window is for people only. See the [MCP server](mcp).
+like opening a terminal - the question names the workspace, the tabs of both panels and the
+terminal, not only its number. An assistant cannot save a workspace with a tab or a terminal
+start folder on another machine's network share (`network_path`); the share of a network drive
+you mapped and WSL folders pass, and your own workspaces may be on any share. Opening the window
+is for people only. See the [MCP server](mcp).

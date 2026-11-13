@@ -414,6 +414,12 @@ context menu of the drive under the cursor, as a right click on the drive does.
   `device://Pixel 8/Internal storage/Download`) in the path bar, the path prompt and the copy
   dialog, so a copy keeps the device as its target; you can type it too. Two devices of the same
   name are told apart by the device's id instead of its name.
+  A device does one thing at a time. On Windows, while a copy or move onto it runs, a panel showing the
+  device says so in its status line with the file at work and the progress, and its list stays
+  as it was. Ctrl+R there says that the device is busy instead of waiting, and copying a file
+  that is being transferred right now says so instead of asking whether to overwrite it. When
+  the transfer has finished, both panels are read again and the new files appear. Settings >
+  Folders > *Say when a transfer to a portable device is running* turns this off.
   Devices appear and disappear within a few seconds of plugging them in; Settings > Folders >
   *Show portable devices in the drive bar* turns them off. Not on macOS.
 - **The drive line** under the bar stands out from the window; the active panel's is tinted in
@@ -877,7 +883,11 @@ name>/<path>`. Ctrl+Shift+C copies the full paths too.
   or administrator rights, and the dialog says so and suggests a junction.
 - **Folder sizes** are counted in the background; Esc stops. Hard links count once.
 - **Comments** are kept in the folder's `descript.ion`, the file Total Commander uses, so both see
-  the same comments. An empty comment removes it.
+  the same comments. An empty comment removes it. Changing a comment changes only its own line:
+  the file keeps its encoding (UTF-8, UTF-16 or an older code page such as OEM 850) and every
+  other comment stays exactly as it was. A comment with a character the file's encoding has no
+  place for - Cyrillic in a file from a Western code page, say - is refused with a message
+  instead of the file being converted; a file of plain ASCII becomes UTF-8 for it.
 - **Photos:** for a JPEG, PNG or WebP file with EXIF data, *Properties*
   also shows *Camera*, *Lens*, *Taken*, *Exposure*, *Dimensions* and *Position*. Only the EXIF
   block is read, never the whole picture.

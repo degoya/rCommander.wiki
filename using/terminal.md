@@ -42,7 +42,7 @@ layout, and the menus and the command palette show what your layout prints on it
 - **Copy and paste** as in Windows Terminal: select text with the mouse (a double click selects a
   word, a triple click a line), then Ctrl+C or a right click copies it and clears the selection.
   With nothing selected Ctrl+C interrupts the running program as always and a right click pastes
-  (Windows). Ctrl+V pastes the text on the clipboard; with no text on it - a screenshot, say -
+  (Windows; *Right click pastes* in Settings > Terminal switches that off). Ctrl+V pastes the text on the clipboard; with no text on it - a screenshot, say -
   Ctrl+V goes to the running program, so Claude Code can paste the image. When a program takes
   the mouse - Claude Code, `vim` with the mouse on - hold **Shift** while you select to select in
   the terminal instead; a program that copies by itself (Claude Code does, also over SSH) puts
@@ -62,6 +62,10 @@ layout, and the menus and the command palette show what your layout prints on it
   only for now; the key can be changed in Settings > Keyboard > Shortcuts, and the feature
   switched off in Settings > Terminal.
 - **Scroll back** with Shift+Page Up / Page Down or the mouse wheel.
+- **Programs that take the mouse** get all of it: in tmux with `mouse on` the wheel scrolls the
+  pane under the pointer, htop and Midnight Commander scroll their lists, and the middle and the
+  right button reach the program as the left one does. Hold **Shift** to keep the mouse for the
+  terminal - select text, scroll back through its history, copy or paste with a right click.
 - Colours follow the [theme](themes) of the light or dark mode: its text, background and sixteen
   colours; a change of theme recolours open terminals. A WSL terminal takes the theme of its
   distribution and an SSH terminal that of its connection, when they have one (see
@@ -292,6 +296,7 @@ Settings, page *Terminal*:
 | *Ctrl+C copies selected text* | on | Ctrl+C copies the selection and clears it; with nothing selected it interrupts. Off, Ctrl+C always interrupts |
 | *Right click copies selected text* | on | A right click copies the selection and clears it; with nothing selected it pastes (Windows). Off, a right click always pastes |
 | *Copy text as soon as it is selected* | off | Letting go of the mouse after selecting copies the text at once |
+| *Right click pastes* | on | A right click that copies nothing pastes the clipboard (Windows). Off, a right click never pastes; Ctrl+V and Ctrl+Shift+V still do. A program that takes the mouse gets the right click either way unless you hold Shift |
 | *Shift with the mouse selects text* | on | Shift while selecting selects in the terminal even when a program takes the mouse. Off, the mouse always goes to such a program |
 | *Programs may copy to the clipboard* | on | A program - also on a server - may put text on the clipboard (OSC 52), as Claude Code does; programs can never read it this way. Only the terminal a panel shows sets it, with at most 1 MiB of text. Off, such copies are dropped |
 | *Programs on a server may copy to the clipboard* | on | Off, only the programs of local and WSL terminals may copy; a copy from an SSH terminal is dropped. On, as in Windows Terminal |

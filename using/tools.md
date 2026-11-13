@@ -230,6 +230,12 @@ number of files and folders and the size of its files. **Tab** into the Quick Vi
 Lister's keys; **Ctrl++**, **Ctrl+-** and **Ctrl+0** size its text there, and the size stays
 as the cursor moves on.
 
+In a folder on this computer Quick View shows each entry at once. On a server, on a device or
+inside an archive it shows an entry once the cursor has rested on it for a moment, so holding an
+arrow key through a long folder reads only the entry you stop at; an entry you left before it
+was read is no longer waited for. *Quick View waits on servers (milliseconds)* in Settings >
+Appearance sets the wait (300 by default, 0 for none).
+
 ## Multi-rename
 
 **Ctrl+M** opens Total Commander's multi-rename tool on the selected files, or on the file under

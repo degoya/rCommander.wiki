@@ -173,7 +173,7 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 | `files_dir_size` | read | Occupied space of files and folders: bytes, files, folders, hard links counted once. |
 | `files_set_attributes` | write | Changes read-only, hidden, system, archive, the Unix mode (at most 775: no set-uid, set-gid, sticky or everyone-writable bit) and the times of entries, optionally down their folders. A mode the group may write (g+w) asks first. |
 | `files_create_link` | write | Creates a `.lnk` shortcut (Windows), a symbolic link, a hard link or a junction; never replaces an entry. |
-| `files_set_comment` | write | Sets or removes an entry's comment in its folder's `descript.ion`, compatible with Total Commander. |
+| `files_set_comment` | write | Sets or removes an entry's comment in its folder's `descript.ion`, compatible with Total Commander. Only that comment's line changes and the file keeps its encoding; a comment with a character the encoding lacks is refused with `comment_not_encodable`. |
 | `multi_rename_preview` | read | Total Commander's multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, `[T2]`, `[B0]`, ...), case, search and replace, counter, a list of new names (`new_names`) and the clipboard's text for `[X]`; per entry the new name, the kind of change and any conflict. |
 | `multi_rename_apply` | write | Renames by the same rule as a background job, logged for undo. The plan is made again from the folder as it is; with any conflict nothing is renamed (`rename_plan_conflicts`). Swaps and rings go through temporary names; nothing is ever overwritten. |
 | `multi_rename_undo` | write | Reverses the latest multi-rename as far as it got, also one cancelled or broken off by a crash; refused as a whole when an entry changed since (`rename_undo_mismatch`). |
@@ -465,7 +465,10 @@ associations; making a copy portable. They form their own class, **GUI only**: t
   file again right before it opens it, so a key that appears after the job was queued is still
   refused (`sensitive_path`).
 - **Protected places stay unwritten.** No write tool writes into rCommander's data or backup
-  folder (nor any file named like its database), a `.ssh` folder, an autostart folder, a shell's
+  folder (nor any file named like its database), the folder rCommander's program lies in (a file
+  beside the program could run or be loaded at the next start), a file or folder named
+  `rcommander.portable` anywhere (the marker of the portable mode, which would start rCommander
+  on an empty data folder), a `.ssh` folder, an autostart folder, a shell's
   start-up file (`.bashrc`, `.profile`, `.bash_logout`, `fish/config.fish`, `profile.ps1`, ...),
   Git's hooks and configuration (`.git/hooks/`, `.git/config`, `~/.gitconfig`,
   `~/.config/git/config`), systemd user units (`~/.config/systemd/user/`), fish's `conf.d` and
@@ -473,11 +476,21 @@ associations; making a copy portable. They form their own class, **GUI only**: t
   desktop launchers and the session's environment (`environment.d`, `.pam_environment`, the X
   session files) - writing there is running: such a call is refused with
   `protected_target`, never asked. A copy, unpack, combine, split, link, rename or sync is judged
-  for every place it would write. A restore file planted beside the database is never swapped in:
+  for every place it would write. Nothing is moved or renamed away from these places either: a
+  move (`ops_move`, a saved transfer list's moves) or a rename (`multi_rename_apply`,
+  `multi_rename_undo`) of rCommander's program, a file of its data folder, an autostart entry
+  or a shell's start-up file is refused the same way, and so is the folder above the program
+  or the data folder. A move is also refused for a folder with such a place anywhere below it
+  (a home folder with `.ssh` in it, a folder with a Git repository); renaming such a folder is
+  allowed, its content stays in it. Deleting always asks you, and the question names the entries; copying from these
+  places follows the rules for reading above. A restore file planted beside the database is never swapped in:
   only the one the window prepared, recognised by a digest kept inside the database.
 - **No network shares.** A path on another machine's share (`\\server\share` in any spelling) is
   refused with `network_path`, so no tool makes Windows sign in to a server of the agent's
-  choosing; WSL shares and the share of a network drive you mapped pass.
+  choosing; WSL shares and the share of a network drive you mapped pass. The same holds for
+  the tabs and the terminal's start folder inside a workspace an assistant saves
+  (`workspaces_create`, `workspaces_update`): such a workspace would open the share later, when
+  you call it up or rCommander starts with it. A workspace you save yourself may be on any share.
 - **The vault is not kept open.** A tool's use of a secret never defers the idle lock.
 - **An answer that cannot be checked is not sent.** A tool answer the masking layer cannot read
   in full fails with `answer_unmaskable` instead of passing unmasked.
@@ -560,6 +573,12 @@ below) or **Deny** (Esc). Without an answer the call is
 declined after two minutes (`timed_out`); a no is `denied_by_user`. A confirmation code counts for
 nothing while the window runs, and no tool can answer the question. The status bar counts the
 questions waiting.
+
+The question about `workspaces_apply` shows more than the workspace's number: its name, the
+tabs of the left and of the right panel, and the terminal a panel would show, so you see which
+folders open and which shell starts. If the workspace is changed while you read, the call fails
+with `workspace_changed` and nothing is done; a workspace with more tabs than a question can
+show (1000 characters a panel) is not applied for an assistant - call it up yourself.
 
 **Allow here for 30 min** spares you a question per command when an agent works in one place:
 it is offered for `terminal_send_input` (the terminal it types into) and `ssh_exec` (the
