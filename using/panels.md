@@ -440,6 +440,12 @@ context menu of the drive under the cursor, as a right click on the drive does.
   button and tooltip show the share it is mapped to. There is no key of its own. A drive Windows
   remembers from the last sign-in is in the bar too and connects when you open it, as in the
   Explorer; Windows asks for the password if it does not have it.
+- **Network drives on macOS:** *Map network drive...* takes `smb://server/share` (or
+  `\\server\share`) and has no letter: macOS asks for the user name and password in its own
+  dialog and can keep them in the keychain, rCommander never sees them. The share is mounted under
+  `/Volumes` and appears in the drive bar; *Disconnect network drive...* unmounts it, and
+  *Disconnect anyway* does so even while files on it are open. Mounted SMB, AFP, NFS and WebDAV
+  volumes show as network drives with their address. Linux has no network drive commands.
 - **Back where you were:** changing to a drive the other panel shows opens the other panel's
   folder, as in Total Commander: with the left panel in `D:\test`, `d:` in the command line or
   *D:* in the right panel's drive bar or drive menu opens `D:\test` on the right too. Otherwise

@@ -199,8 +199,9 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `diagnostics.error_log` | No key: a read-out for diagnosis over MCP; a log viewer in the window is a feature of its own | The stored warn and error lines, newest first, masked; by level or text |
 | `diagnostics.get_retention` | Shown: the settings dialog's limits of the growing tables | The row and age limits of each growing table, with defaults and bounds |
 | `diagnostics.set_retention` | The settings dialog: the limits of the growing tables | Change the row or age limit of a growing table, within its bounds |
+| `drives.connections` | Shown: the drive bar's buttons of the open connections and their mark in the drive menus (Alt+F1, Alt+F2); a right click or Shift+F10 on one disconnects it | The connections with a session open now (SSH, FTP, FTPS), each with the folder last shown there |
 | `drives.list` | Shown: the drive bar and the drive menus (Alt+F1, Alt+F2), which list every drive, also those behind the bar's » | The drive bar: drives with kind, volume and free space, portable devices, WSL distributions, servers |
-| `drives.map_network` | Map network drive... under the drives of the drive menu (Alt+F1, Alt+F2), a drive's context menu (Shift+F10 on it in the drive menu, or a right click), or the command palette (`panel.drive_menu`) | Map a network share to a free drive letter; Windows asks the person for the credentials |
+| `drives.map_network` | Map network drive... under the drives of the drive menu (Alt+F1, Alt+F2), a drive's context menu (Shift+F10 on it in the drive menu, or a right click), or the command palette (`panel.drive_menu`) | Map a network share to a free drive letter (on macOS: mount it under /Volumes); the system asks the person for the credentials |
 | `drives.unmap_network` | Disconnect network drive... in the drive menu (Alt+F1, Alt+F2), a network drive's context menu (Shift+F10 on it in the drive menu, or a right click), or the command palette (`panel.drive_menu`) | Disconnect a network drive; with open files only when forced, which may lose unsaved data |
 | `file.associations` | Command palette: *Internal associations* | Open the internal associations' window |
 | `file.combine` | Start in the combine dialog (Ctrl+Shift+F12) combines as a queued job (checksum.queue) (`checksum.dialog`) | Put split parts (.001 or .crc) back together into a new file, CRC checked |
@@ -422,7 +423,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels (Total Commander's cm_VisButtonBar) |
 | `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels (Total Commander's cm_VisButtonBar2) |
 
-326 commands: 64 with a key, 28 in the command palette, 169 in a dialog, 11 asked by the window, 39 shown by it, 15 without a way in, each for the reason it gives.
+327 commands: 64 with a key, 28 in the command palette, 169 in a dialog, 11 asked by the window, 40 shown by it, 15 without a way in, each for the reason it gives.
 
 ## Total Commander
 

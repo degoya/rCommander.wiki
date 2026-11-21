@@ -119,6 +119,12 @@ local drive (see [Panels](panels#server-panels)).
   its *Show in the drive bar* switch. Each starred folder with servers in it is a button that opens
   a list of only its servers, marked or not, right under the button, a subfolder's indented under
   its name. Alt+F1 and Alt+F2 list every server.
+- **Open connections:** every server with a session open now - SFTP, FTP or FTPS, saved or a
+  quick connection - has a button of its own in the drive bar, with a plug symbol, and is marked
+  *Connected* in the drive menu. A click takes the panel back to the folder last shown there,
+  without logging in again; a right click (or Shift+F10 on its row in the menu) offers
+  *Disconnect*, also when no panel shows the server. *Show open connections in the drive bar*
+  (Settings, page *Folders*, on) switches the buttons off.
 - **Typed:** the path bar's *Go to:* field takes `sftp://<connection name>/<path>` and
   `ftp://<connection name>/<path>` (also `ftps://`).
 - **Back where you were:** opening a server again returns to the folder the panel last showed
@@ -709,8 +715,9 @@ cross the network in clear.
 
 **Before a password goes over plain FTP** rCommander asks, before it sends the user name: *Send
 the password unencrypted?* - **Send this time** (the next connection only), **Send until
-rCommander closes** (that server, until you quit), or **Cancel**, which sends nothing. Connect
-again after a yes. An anonymous login sends no password and never asks. *Ask before a password
+rCommander closes** (that server, until you quit), or **Cancel**, which sends nothing. While
+the question waits, the status bar shows no error; after a yes the connection opens right away in
+the same panel, unless that panel went somewhere else meanwhile. An anonymous login sends no password and never asks. *Ask before a password
 goes over plain FTP* (Settings, page *Transfers*, on) off logs in at once and only warns
 afterwards. An assistant cannot answer this question: its FTP login is refused (*Allow it in
 rCommander first*) and the question waits in the window for you.
@@ -724,8 +731,8 @@ never switches the check off; it asks you once, as for an SSH host key.
   opens *Untrusted FTPS certificate*: *Server*, *Fingerprint (SHA-256)*, *Subject*, *Issuer*,
   *Valid from*, *Valid until* and the reason it was refused. Compare the fingerprint with the one
   the server's administrator gave you, then choose **Accept once** (the next connection to that
-  server only, within five minutes), **Trust and save**, or **Cancel**. Connect again afterwards.
-  No password is sent before the certificate is accepted.
+  server only, within five minutes), **Trust and save**, or **Cancel**. After a yes the connection
+  opens right away in the same panel. No password is sent before the certificate is accepted.
 - **A changed certificate** - another one than you trusted, even a validly signed one - stops the
   connection with a warning, *WARNING: the server's certificate has changed*, and both
   fingerprints. Only *Cancel* is offered. If you know why it changed, remove the trusted one
