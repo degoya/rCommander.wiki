@@ -9,7 +9,8 @@
 - **Two panels** side by side, each starting in its start folder (your home folder unless you
   set another in the [settings](first-steps#settings)). Exactly one is active
   and marked; Tab switches. The window title shows the name, version and author
-  ("rCommander 0.1.0 - © Alexander Herling"), as Total Commander's shows its own name.
+  ("rCommander 0.25.1 - made with ♥ by Alexander Herling / DEGOYA.digital"), as Total
+  Commander's shows its own name.
 - **The path bar** above each list shows the folder as segments: click one to go there. Click the
   free space after the last segment and the bar turns into a *Go to:* field for a typed path,
   also a server's as `sftp://<connection name>/<path>` or `ftp://<connection name>/<path>`; Enter goes, Esc cancels.
