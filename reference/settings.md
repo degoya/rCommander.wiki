@@ -292,6 +292,7 @@ name an exported settings file carries.
 | Setting | Key | Values | Default | Description |
 | --- | --- | --- | --- | --- |
 | Run plugins | `plugins.enabled` | On or off | On | Off: no plugin runs, and the built-in viewer shows every file. The plugins stay installed and keep their own switches. **Protected.** |
+| Load the viewer plugins after the start | `plugins.preload_viewers` | On or off | On | On: the viewer plugins are loaded in the background once the window is open, so the first file opened in Lister or Quick View does not wait for them. Off: they are loaded when the first file is opened. **Protected.** |
 | Failures before a plugin is suspended | `plugins.crash_limit` | A whole number from 1 to 10 | 3 | A plugin that crashes, hangs or runs out of memory this many times within five minutes is suspended until you resume it on this page (1-10). **Protected.** |
 | Largest text a viewer plugin may write (MiB) | `plugins.viewer_output_limit_mib` | A whole number from 1 to 4096 | 256 | A viewer plugin's text output stops at this size (1-4096 MiB); the viewer shows what came so far. **Protected.** |
 | Show a viewer plugin's text in colour | `plugins.viewer_token_colors` | On or off | On | A viewer plugin can show a file as coloured text, as an editor does - keys, strings, numbers and comments each in their own colour. The colours are the theme's, in light and in dark; the plugin only says what each part is. Off: the same text without colour. The hex and binary views never show colour. **Protected.** |
@@ -329,4 +330,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a proven update only the newest copy stays, and after these days it goes too. 0 keeps it for good. **Protected.** |
 
-225 settings on 11 pages: 49 protected, 6 taking effect at the next start.
+226 settings on 11 pages: 50 protected, 6 taking effect at the next start.

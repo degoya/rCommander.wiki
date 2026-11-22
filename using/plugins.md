@@ -70,6 +70,7 @@ The tab *Global settings* holds what applies to every plugin:
 | Setting | What it does |
 | --- | --- |
 | *Run plugins* | Off: no plugin runs, and the built-in viewer shows every file. |
+| *Load the viewer plugins after the start* | On by default: the viewer plugins load in the background once the window is open, so the first file in the Lister or Quick View opens without a pause. Off: they load with the first file. |
 | *Failures before a plugin is suspended* | 3 by default, 1-10. |
 | *Largest text a viewer plugin may write (MiB)* | 256 by default; the viewer shows what came up to it. |
 | *Show a viewer plugin's text in colour* | Off shows a plugin's coloured text plain. |
@@ -153,7 +154,11 @@ rCommander ships twenty-five viewer plugins. Each is installed at the first star
 disable one on the Plugins page to get the built-in viewer back for its files. A bundled viewer
 that an older development build of rCommander installed, and that no longer passes the signature
 check, is replaced by the bundled one at the next start; its switch, its version choice and its
-settings stay as they were. JSON, XML, YAML,
+settings stay as they were. Each plugin is prepared for your computer once and kept prepared in
+the folder `plugin-cache` beside rCommander's database (in portable mode, in the portable data
+folder), so later starts are quick; after a plugin or rCommander is updated, the first start
+prepares it again, and what nothing uses any more is cleared away. Deleting the folder is safe:
+the next start only takes a little longer. JSON, XML, YAML,
 CSV, configuration files and diffs offer two views, coloured text first and a tree on **7**; the
 document and media viewers show text and a tree; the others colour the text only. All of them read a file once and keep only a small index, so files
 of hundreds of megabytes open without being held in memory. A file that is not valid UTF-8 shows
