@@ -1,19 +1,19 @@
-# Own commands and the Start menu
+# User commands and the Start menu
 
 As in Total Commander, you can give rCommander commands of your own: a program with the panel's
 files as parameters, a row of rCommander's commands one after the other, or another of your own
-commands. Each own command has a name `em_...`, can get a key, shows in the command palette and
+commands. Each user command has a name `em_...`, can get a key, shows in the command palette and
 can stand in the **Start** menu, on the [button bar](button-bar) and in an
 [internal association](panels#internal-associations). A `*` in front of a command line starts it
 as administrator on Windows.
 
 ## The window
 
-**Configuration > Own commands...** and **Start > Change Start menu...** (or *Own commands* and
-*Change Start menu* in the command palette) open one window with two tabs: *Own commands* and
+**Configuration > User commands...** and **Start > Change Start menu...** (or *User commands* and
+*Change Start menu* in the command palette) open one window with two tabs: *User commands* and
 *Start menu*. **Ctrl+Tab** turns between them.
 
-### Own commands
+### User commands
 
 The left side lists your commands with a filter (*Filter by name, tooltip or command*); the
 right side is the form of the command under the cursor. **Insert** (*New*) makes a new one,
@@ -22,8 +22,8 @@ right side is the form of the command under the cursor. **Insert** (*New*) makes
 | Field | What it holds |
 | --- | --- |
 | *Name* | `em_` and up to 40 of `a-z`, `0-9` and `_`, such as `em_notepad`. A key binds to this name. |
-| *Kind* | *Program*, *Internal commands* or *Own command* |
-| *Command* | A program's path, or a name found on the search path - never in the panel's folder. For *Internal commands*: rows of the keymap or Total Commander's `cm_` names, separated by commas, run one after the other (at most 16). For *Own command*: the name of another `em_...` |
+| *Kind* | *Program*, *Internal commands* or *User command* |
+| *Command* | A program's path, or a name found on the search path - never in the panel's folder. For *Internal commands*: rows of the keymap or Total Commander's `cm_` names, separated by commas, run one after the other (at most 16). For *User command*: the name of another `em_...` |
 | *Parameters* | The program's parameters with the placeholders below; `?` in front asks for them before the start |
 | *Start folder* | Where the program starts; empty means the panel's folder |
 | *Window* | *Normal*, *Minimized* or *Maximized* |
@@ -32,8 +32,8 @@ right side is the form of the command under the cursor. **Insert** (*New*) makes
 | *Symbol* | A `.png` or `.ico`, on Windows also an `.exe` or `.dll` with the icon's index; *Browse...* chooses the file, *Choose symbol...* one of rCommander's own symbols ([Choosing a symbol](button-bar#choosing-a-symbol)), and the symbol shows beside it at the button bar's size. A button that runs the command shows it |
 | *Key* | The key that runs the command; *Add key...* records one |
 
-Own commands may call each other, at most 8 levels deep; a circle is refused. rCommander keeps
-up to 512 own commands.
+User commands may call each other, at most 8 levels deep; a circle is refused. rCommander keeps
+up to 512 user commands.
 
 ### The Start menu
 
@@ -41,7 +41,7 @@ The **Start** menu sits in the menu bar after *Configuration*, as in Total Comma
 is *Change Start menu...*, below it your entries, submenus and separators. The *Start menu* tab
 edits them as a tree:
 
-- A row is an *Entry* (a *Title* and a command, with the same fields as an own command), a
+- A row is an *Entry* (a *Title* and a command, with the same fields as a user command), a
   *Submenu* (a title) or a *Separator*. `&` before a letter of the title makes it the entry's
   access key.
 - **Insert** (*Add*) adds a row after the cursor, **Enter** saves the form, **Delete** or **F8**
@@ -101,12 +101,12 @@ does not start and the status line says why.
 
 ## Keys and the palette
 
-Every own command and every Start menu entry can get a key: in the form's *Key* field, or on the
-*Shortcuts* tab of Settings, page *Keyboard*, with *Add key for an own command...* and *Add key
+Every user command and every Start menu entry can get a key: in the form's *Key* field, or on the
+*Shortcuts* tab of Settings, page *Keyboard*, with *Add key for a user command...* and *Add key
 for a Start menu entry...* - choose the command or entry, press *Record key*, then the key. A
-key bound to an own command keeps its `em_...` name, as in Total Commander.
+key bound to a user command keeps its `em_...` name, as in Total Commander.
 
-The command palette lists each own command as *Command: <tooltip or name>* and each Start menu
+The command palette lists each user command as *Command: <tooltip or name>* and each Start menu
 entry as *Start: <title>*.
 
 ## Starting as administrator
@@ -119,7 +119,7 @@ skip it.
   (**Shift+Enter** keeps it open afterwards); `cmd` is always Windows' own from `System32`,
   never one from the panel's folder. A folder on a mapped network drive is handed over by its
   network path, since a program started as administrator does not see your drive letters.
-- **In an own command, a button or a Start menu entry**, tick *Run as administrator*.
+- **In a user command, a button or a Start menu entry**, tick *Run as administrator*.
 - **Cancelling** Windows' question is not an error: the status line says nothing was started.
 
 On **Linux and macOS** a `*` starts nothing and says *Starting as administrator works on Windows
@@ -128,7 +128,7 @@ only*; rCommander never falls back to starting the program without the rights yo
 ## Importing from Total Commander
 
 The import from Total Commander (**Settings → Import → Import from Total Commander...**, see
-[Connections](connections#import-from-total-commander)) also reads *Own commands (usercmd.ini)*
+[Connections](connections#import-from-total-commander)) also reads *User commands (usercmd.ini)*
 and the *Start menu ([user] in wincmd.ini)* into its preview. Total Commander's `cm_` names
 become rCommander's rows; one rCommander does not know stays as written and is named in the
 preview. The Start menu comes in under a submenu *Imported from Total Commander*. Keys of Start
@@ -136,9 +136,9 @@ menu entries are not taken over - set them on the *Shortcuts* tab.
 
 ## For AI assistants
 
-An assistant can list your own commands and the Start menu over [MCP](mcp) and run
-an own command or an entry; running one asks you first, as every call that starts a program
+An assistant can list your user commands and the Start menu over [MCP](mcp) and run
+a user command or an entry; running one asks you first, as every call that starts a program
 does. A command that starts as administrator, asks for its parameters with `?`, or would get
-its parameters from the assistant runs only from the window. Making, changing and deleting own
+its parameters from the assistant runs only from the window. Making, changing and deleting user
 commands and Start menu rows is done in the window only, and an import over MCP writes none of
 them - which program runs is your choice.

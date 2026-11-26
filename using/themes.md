@@ -15,7 +15,7 @@ background. Every theme is either light or dark.
 rCommander runs. A change takes effect at once, open terminals included; their text stays.
 
 Faster still: the command palette (Ctrl+Shift+P) has a row per theme and mode, such as
-*Theme (dark): Nord*, own themes included; the themes in use are marked, and choosing a row
+*Theme (dark): Nord*, your own themes included; the themes in use are marked, and choosing a row
 switches at once. **Settings > Keyboard > Shortcuts > Add key for a theme...** puts a theme on a
 key of its own: choose the theme (each named with its mode), *Record key*, then press the key. Such a key is changed, removed and
 reset like any other and works in the file list. When its theme is deleted, the row stays,
@@ -40,8 +40,15 @@ Built-in themes, each in a light and a dark version:
 | **Kanagawa** | Japanese ink: indigo, autumn red and gold; the light version is Lotus. |
 | **Ayu** | Clear, with orange and yellow accents; the dark version is almost black. |
 
-Every built-in theme keeps text and its background at a contrast of at least 4.5:1. A built-in
-theme cannot be changed: **Duplicate** makes an own copy that you can edit.
+Every built-in theme keeps text and its background at a contrast of at least 4.5:1. The colours
+of errors, warnings and success messages are fitted to every theme, your own ones too, so they
+read at 4.5:1 on its window, lists and headers; text fields, lists and checkboxes have a border
+you can see. A built-in theme cannot be changed: **Duplicate** makes an own copy that you can
+edit.
+
+**Windows' high contrast** (Windows): while a contrast theme is on in Windows, rCommander draws
+the whole window in that theme's colours instead of yours, and your themes come back when it is
+off; see [Accessibility](accessibility).
 
 ### Using a theme from the list
 
@@ -119,10 +126,10 @@ Under **File** give the full path of a `.rctheme` file:
 - **Export** writes the marked theme into it (`.rctheme` is added when the name has none).
 - **Import** reads a theme from it. A file over 64 KiB, an unknown format or a colour that is not
   `#rrggbb` is refused; colours this version does not know are left out, and the message names
-  them. When an own theme has the same name, you choose: *Replace it*, *Import under another
+  them. When one of your themes already has that name, you choose: *Replace it*, *Import under another
   name* or *Cancel*.
 
-Own themes also travel with **Configuration > Export settings and connections...** (see
+Your own themes also travel with **Configuration > Export settings and connections...** (see
 [Backup and restore](backup#export-and-import-settings-and-connections)).
 
 ## Assistants (MCP)

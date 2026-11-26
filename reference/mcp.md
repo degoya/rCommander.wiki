@@ -5,13 +5,22 @@
 > (search, duplicates, disk usage, compare, checksums, reading, properties, multi-rename),
 > archives, WSL, terminals (also on SSH servers), the operations queue, connections with SSH
 > sessions, port forwards, SFTP, FTP, commands run on a server and login scripts, SSH agents,
-> host keys, FTPS certificates, the vault status, column sets, own commands, the Start menu and
+> host keys, FTPS certificates, the vault status, column sets, user commands, the Start menu and
 > button bars, settings, the database backup and diagnostics. More follow with every feature.
 
 rCommander includes a server for the [Model Context Protocol](https://modelcontextprotocol.io),
 so AI assistants such as Claude Code can use it: list folders, move the panels, copy, pack or
 rename files, and run a command on a server. Every MCP tool calls the same command the keyboard
 and menus use - an MCP `navigate` moves the panel you are looking at.
+
+## Your data and the AI provider
+
+Whatever an agent reads through rCommander - file names, file contents, terminal screens - it
+passes to the provider of its AI client, which may process it in another country. You choose the
+agent and set what it may read (*Settings -> MCP server*, the rights of the tools); for that
+processing you or your organisation are responsible. rCommander itself contains no AI system: it
+is a tool interface, so the EU AI Act's transparency duties (Art. 50) fall on the provider of the
+AI system you connect.
 
 ## Two ways to connect
 
@@ -70,7 +79,8 @@ claude mcp add --transport http rcommander http://127.0.0.1:<port>/mcp --header 
 - If the running app goes away while `rcommander mcp` forwards to it, `rcommander mcp` ends with
   an error at the first failed request instead of sending on; the MCP client starts it again.
 - These settings, and the vault's, can only be changed in the window: `settings_set` refuses
-  every `mcp.*` and `vault.*` setting, so an assistant can never widen its own rights.
+  every `mcp.*` and `vault.*` setting, so an assistant can never widen its own rights. The same
+  holds for *Ask before a password goes over plain FTP* (`ftp.ask_plaintext`).
 - The HTTP server listens on `127.0.0.1` only and refuses a request without the token, from a web
   page (a foreign `Origin`) or addressed to a foreign host name (DNS rebinding).
 - `rcommander mcp` checks the running app without sending the token: it asks `/health` with a
@@ -83,17 +93,32 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
 **exec**. Errors come back with a stable code, such as `not_found`, `entry_not_found`,
 `policy_denied` or `confirmation_required`.
 
+- **Arguments are checked strictly**, before the policy and before anyone is asked: an argument
+  the tool does not take, a missing or mistyped one, a value off its list or a `limit` of 0 or
+  above its maximum (1000; `dirs_compare` 5000) is refused with `invalid_params`, naming the
+  argument but never its value. Nothing is dropped or cut short silently - a misspelt `source`
+  no longer leaves `ops_move` to the panel's selection - and nobody is asked about a call that
+  would not parse. Every tool takes `confirmation` (see [below](#confirmation-codes-and-the-policy)).
+- **Long lists come in pages.** `list_dir`, `archives_list` and `connections_list` answer at most
+  `limit` items (1000 when left out, 1000 at most) with `total`, `truncated` and a `next_cursor`;
+  pass it back as `cursor` for the next page. The listing is kept between its pages, so the pages
+  of one folder repeat or skip nothing; a cursor of another call or folder is `invalid_params`.
+- **The tool list follows your rights.** `tools/list` leaves out the tools whose class you set to
+  *Denied* (Settings, page *MCP server*); calling one all the same answers `policy_denied`. Each
+  listed tool carries the MCP hints of its class: `readOnlyHint`, `destructiveHint` and, for the
+  tools that run programs, `openWorldHint`.
+
 ### Panels
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `list_dir` | read | Lists a folder (name, kind, size, modified time, hidden, read-only, and the owner's user and group where the backend names them: SFTP, local folders on Linux and macOS) without moving a panel. A relative path or none starts from the panel's folder; `ftp://<connection name>/<path>` lists a folder on an FTP connection, `sftp://<connection name>/<path>` one on an SSH connection. |
-| `get_panel_state` | read | A panel's folder, whether it is active, the cursor, the selection and the number of entries. |
+| `list_dir` | read | Lists a folder in pages (name, kind, size, modified time, hidden, read-only, and the owner's user and group where the backend names them: SFTP, local folders on Linux and macOS) without moving a panel. A relative path or none starts from the panel's folder; `ftp://<connection name>/<path>` lists a folder on an FTP connection, `sftp://<connection name>/<path>` one on an SSH connection. |
+| `get_panel_state` | read | A panel's folder, whether it is active, the cursor, the selection (the first 1000 names, with `selected_count` and `selection_truncated`) and the number of entries. |
 | `navigate` | read | Shows another folder in a panel: absolute, relative, `sftp://<connection name>/<path>` on an SSH server, or `..` (the cursor then stands on the folder you came from). The panel on screen moves. A very large server folder answers with `loading` while the rest still arrives; `get_panel_state` tells when it is complete. |
 | `set_cursor` | read | Puts a panel's cursor on an entry, by position or name. |
-| `toggle_selection` | read | Selects or deselects entries by name. |
+| `toggle_selection` | read | Selects or unselects entries by name. |
 | `panel_select` | read | Changes the whole selection: all, none, invert, by the extension under the cursor, or restore the selection of the last file operation. |
-| `panel_select_by_mask` / `panel_deselect_by_mask` | read | Selects / deselects the files a Total Commander mask matches (`*.txt;*.md|draft*`; a trailing `\` for folders), as Num `+` and Num `-` do. |
+| `panel_select_by_mask` / `panel_deselect_by_mask` | read | Selects / unselects the files a Total Commander mask matches (`*.txt;*.md|draft*`; a trailing `\` for folders), as Num `+` and Num `-` do. |
 | `panel_select_differences` | read | Compares the files of the two panels' folders as Shift+F2 does and selects in each panel the files the other side lacks, has older or has in another size; `by_content` compares the bytes too. |
 | `panel_sort` | read | Sorts by name, extension, size, date, created, accessed or comment (the `descript.ion` comment, by name until the panel shows comments); the same key again turns the order around. |
 | `panel_set_view` | read | Full view (columns), brief view (names only), thumbnails, a column set of your own (`custom` with `set` from `column_sets_list`) or the comments view (name, extension, comment). |
@@ -104,13 +129,15 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
 | `file_open` | exec | Opens an entry as Enter does: a folder in the panel, a program started, any other file by its internal association or in its associated program. A file on a server opens as a read-only copy that nobody watches. When the file's internal association starts as administrator, asks for its parameters or runs a stricter command, it is the person's (`gui_only`). |
 | `show_files` | read | Shows a panel's files instead of its terminal; the shell keeps running. |
 | `panel_file_filter` | read | Sets a panel's file filter as Ctrl+F10 (all files, also lifts the quick filter), Ctrl+F11 (programs) or Ctrl+F12 (a mask) do: only the files it takes show, folders always. Unlike `panel_filter` it stays when the panel goes to another folder. |
-| `filters_list` / `filters_save` / `filters_rename` / `filters_delete` | read | The saved file filters of Ctrl+F12: list them, save a mask under a name, rename or delete one. |
+| `filters_list` | read | The saved file filters of Ctrl+F12. |
+| `filters_save` / `filters_rename` | write | Saves a mask under a name / renames a saved filter. |
+| `filters_delete` | destructive | Deletes a saved filter; asks first. |
 | `panel_toggle_ignore_list` | read | Switches the ignore list on or off: the names, masks and paths it lists never show in the panels, the flat views and the search, and copies and moves leave them. |
 | `panel_save_selection` | read | Keeps a panel's selection in memory; `panel_select` with `restore` (Num /) brings it back. |
 | `panel_selection_from_file` / `panel_selection_from_text` | read | Selects the entries a text file on this machine (UTF-8, UTF-16 or ANSI) or a text names, one per line; the selection grows and the names the panel does not list are counted. |
 | `panel_selection_to_file` | write | Writes the names of a panel's selection to a new text file, one per line (UTF-8); never over an existing file. |
 | `panel_load_list` | read | Shows the paths of a list file in a panel as a flat view, as Total Commander's LOADLIST; paths that are not there are skipped and counted. |
-| `panel_filter` | read | Filters a panel as Ctrl+S does (`*.txt`, `t?do*`; a text without wildcards matches any part of a name); without a pattern every entry shows again. Selected entries the filter hides are deselected. |
+| `panel_filter` | read | Filters a panel as Ctrl+S does (`*.txt`, `t?do*`; a text without wildcards matches any part of a name); without a pattern every entry shows again. Selected entries the filter hides are unselected. |
 | `panel_branch_view` | read | Total Commander's branch view (Ctrl+B): every file below the panel's folder, or below its selected folders, in one flat list; again leaves it. |
 | `panel_feed_paths` | read | Shows given files and folders, such as search hits, flat in a panel, as the find-files dialog's *Feed to listbox* does (100,000 at most); with `groups` a duplicate search's result. |
 | `panel_select_duplicates` | read | Total Commander's *Select duplicate files* (Num+ over a duplicate result): selects by mask, by date or size within each group, or by folder, and can leave one file per group. |
@@ -190,12 +217,12 @@ the same rules and presets as these tools.
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `archives_list` | read | A folder inside a zip, 7z or tar archive (plain, `.gz`, `.xz`, `.bz2`, `.zst`): name, kind, size, packed size, time, encrypted, and names that would climb out of the archive marked and shown cleaned. |
+| `archives_list` | read | A folder inside a zip, 7z or tar archive (plain, `.gz`, `.xz`, `.bz2`, `.zst`), in pages: name, kind, size, packed size, time, encrypted, and names that would climb out of the archive marked and shown cleaned. |
 | `archives_test` | read | Tests archives in the background: reads every entry and checks its checksums; damaged and encrypted entries are listed. Follow the job with `ops_list`. |
-| `archives_extract` | write | Unpacks archives into a folder as a queued job: each into its own folder, by mask, with or without paths. Entries that would land outside the target and stored links are never written; encrypted entries fail with `password_required` - no tool takes a password. Overwriting needs a confirmation code. |
+| `archives_extract` | write | Unpacks archives into a folder as a queued job: each into its own folder, by mask, with or without paths. Entries that would land outside the target and stored links are never written; encrypted entries fail with `password_required` - no tool takes a password. Each file keeps the archive's download mark (`zone_not_kept`, listed once, where the target cannot hold it). More than 64 GiB unpacked or a ratio past 500:1 is `archive_limit`; files that would not fit the target drive's free space are `not_enough_space`, before anything is written. Overwriting needs a confirmation code. |
 | `archives_pack` | write | Packs files and folders into a new zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst archive at level 0 to 9, as a queued job; the archive appears only when complete. Overwriting and deleting the packed files need a confirmation code; sources that are or hold protected files are refused. |
 | `archives_add` | write | Adds files and folders to an existing zip, 7z or plain tar archive (into a folder inside it) as a queued job, as F5 into an opened archive does; the archive is written anew beside itself and replaces it when complete. Deleting the sources or overwriting needs a confirmation code. |
-| `archives_delete` | destructive | Removes entries from a zip, 7z or plain tar archive for good, as F8 inside an opened archive does, the same way. Always needs a confirmation code. |
+| `archives_delete` | destructive | Removes entries from a zip, 7z or plain tar archive permanently, as F8 inside an opened archive does, the same way. Always needs a confirmation code. |
 
 ### WSL
 
@@ -242,11 +269,13 @@ login needs a secret answers `vault_locked` and opens no dialog.
 | `queue_start` / `queue_pause` | write | Starts or stops a list; a stopped list holds its waiting jobs and pauses its running ones. |
 | `queue_assign` | write | Puts a job into another list. |
 | `queue_save` / `queue_load` | write | Saves a list's copies and moves as a transfer list (paths and connection ids, no secrets) / loads one into a new, stopped list. A list saved again after the call was judged is not loaded (`queue_changed`). |
-| `queue_delete_saved` | destructive | Deletes a saved transfer list for good. |
+| `queue_delete_saved` | destructive | Deletes a saved transfer list permanently. |
 
 A job started over MCP never stops to ask: it carries its answers as presets (`on_conflict`,
 `on_error`). `ops_copy` and `ops_move` refuse a source that is, or holds anywhere below it, a
-protected file (`sensitive_path`), before a job is queued.
+protected file (`sensitive_path`), before a job is queued. A copy or move onto a server or a
+portable device asks you first, naming the server and the number of entries; see
+[Security](#security).
 
 ### Connections
 
@@ -254,6 +283,7 @@ protected file (`sensitive_path`), before a job is queued.
 | --- | --- | --- |
 | `connections_list` | read | The connection tree: folders, connections and shared credentials in display order, and the SSH sessions that are up or being set up. |
 | `connections_get` | read | One connection: kind, host, port, user, authentication method, key path, view, start folder, notes, and for FTP the data mode and name encoding. |
+| `connections_save` | write (exec with a login script) | Adds or changes a connection with its login script and its drive-bar button in one step, all of it or nothing. A host and port no saved connection has asks you first. |
 | `connections_create` / `connections_update` | write | Adds or changes an SSH, FTP or FTPS connection (kinds `ssh`, `ftp`, `ftps` - explicit TLS - and `ftps_implicit`, port 990). FTP logs in with a password or anonymously (`auth_unsupported` otherwise), a password login needs a user, and FTP has no terminal view. A line break or other control character in the name, user or start folder is refused (`control_character`). An SSH connection's `jump_id` names the saved SSH connection it goes through (0 connects directly again); a cycle or a chain of more than four hops is refused (`jump_cycle`, `jump_chain_too_long`). |
 | `connections_move` | write | Moves a connection into another folder or to another place. |
 | `connections_delete` | destructive | Deletes a connection. |
@@ -400,12 +430,12 @@ decides that in the window. A failing source answers `secret_source_locked`,
 | `column_sets_rename` / `column_sets_move` | write | Gives a set another name or place. |
 | `column_sets_delete` | destructive | Deletes a set; a panel showing it shows the full view. |
 
-### Own commands, Start menu and button bars
+### User commands, Start menu and button bars
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `user_commands_list` | read | The own commands (`em_...`) with their programs, parameters, internal rows and tooltips. |
-| `user_commands_run` | exec | Runs an own command for a panel: its program with the placeholders filled in (never through a shell), its internal rows or another own command. |
+| `user_commands_list` | read | The user commands (`em_...`) with their programs, parameters, internal rows and tooltips. |
+| `user_commands_run` | exec | Runs a user command for a panel: its program with the placeholders filled in (never through a shell), its internal rows or another user command. |
 | `start_menu_list` | read | The Start menu in menu order: entries with their commands, submenus, separators. |
 | `start_menu_run` | exec | Runs an entry of the Start menu for a panel, the same way. |
 | `button_bars_list` / `button_bars_get` | read | Every button bar, or one, with its buttons: commands, sub-bars, symbols, tooltips, separators. |
@@ -468,7 +498,10 @@ associations; making a copy portable. They form their own class, **GUI only**: t
   folder (nor any file named like its database), the folder rCommander's program lies in (a file
   beside the program could run or be loaded at the next start), a file or folder named
   `rcommander.portable` anywhere (the marker of the portable mode, which would start rCommander
-  on an empty data folder), a `.ssh` folder, an autostart folder, a shell's
+  on an empty data folder), a `.ssh` folder, an autostart folder, macOS's
+  `Library/LaunchAgents` and `Library/LaunchDaemons` (yours and the system's), the programs
+  Windows installs for you (`%LOCALAPPDATA%\Programs`, where a library beside a program is
+  loaded at its start), a shell's
   start-up file (`.bashrc`, `.profile`, `.bash_logout`, `fish/config.fish`, `profile.ps1`, ...),
   Git's hooks and configuration (`.git/hooks/`, `.git/config`, `~/.gitconfig`,
   `~/.config/git/config`), systemd user units (`~/.config/systemd/user/`), fish's `conf.d` and
@@ -491,11 +524,22 @@ associations; making a copy portable. They form their own class, **GUI only**: t
   the tabs and the terminal's start folder inside a workspace an assistant saves
   (`workspaces_create`, `workspaces_update`): such a workspace would open the share later, when
   you call it up or rCommander starts with it. A workspace you save yourself may be on any share.
+  An agent's `import_total_commander` skips every hotlist entry and tab on another machine's
+  share (reason `network_path`) without looking whether it exists, so not even its preview makes
+  Windows sign in there.
+- **Data leaves for a server only when you agree.** Even where your rights let writing run
+  unasked, two kinds of call ask first (without a window: a confirmation code): `connections_save`
+  for a host and port no saved connection has, and a copy, move, pack, unpack or synchronisation
+  into a folder on a server or a portable device (`sftp://`, `ftp://`, `ftps://`, `device://`, or
+  the other panel showing one). The question names the server and the number of entries, and
+  *Allow for this session* holds for that server only. Nothing connects to find this out. A copy
+  between local folders, or from a server to this machine, runs as before.
 - **The vault is not kept open.** A tool's use of a secret never defers the idle lock.
 - **An answer that cannot be checked is not sent.** A tool answer the masking layer cannot read
   in full fails with `answer_unmaskable` instead of passing unmasked.
 - **A question shows all of a call.** A value longer than the 1000 characters a question shows is
-  refused before you are asked; lowering a log retention and deleting a rename preset ask first.
+  refused before you are asked; lowering a log retention, deleting a rename preset and deleting
+  a saved file filter ask first.
 - **A changed connection asks again.** Changing a connection's server, port, user or key - in the
   window, through a tool or by an import - takes back every *Allow here for 30 min* given for it.
 - **The start workspace is yours.** `settings_set` refuses `workspaces.on_start` with
@@ -529,7 +573,9 @@ them by size and time only, never by content. They are:
   `.key`, `.ppk`, `.p12`, `.pfx`).
 - **Credential files:** for example `.env`, `.netrc`, `.git-credentials`, FileZilla's and
   WinSCP's stored passwords, cloud and container credentials, the tokens of npm, PyPI, Cargo, gh,
-  Vault, Terraform and rclone, shell and client histories, the browsers' stored passwords, and
+  Vault, Terraform and rclone, shell and client histories, the browsers' stored passwords and
+  signed-in sessions (Firefox's `cookies.sqlite` and `webappsstore.sqlite`, Chromium's `Cookies`
+  and `Local State`), and
   everything in the gcloud, Azure, keyring and `pass` folders.
 
 The rule looks at where a path really leads (links followed) and at the name it was given,
@@ -567,9 +613,13 @@ is refused, so nothing hides behind them, and so is a running or deleting call w
 that looks like a password, cookie, token or URL credentials - the question would have to mask
 it, and you cannot allow what you cannot read (`invalid_params`; secrets come from the vault). You answer
 **Allow**, **Allow for this session** (write tools: the same tool in that MCP session does not ask
-again; each later call is fixed to the panels as they are when it comes, and fails with
-`panel_changed` if one shows another folder before it runs), **Allow here for 30 min** (see
-below) or **Deny** (Esc). Without an answer the call is
+again - for a copy onto a server or a new host, only for that server; each later call is fixed to
+the panels as they are when it comes, and fails with `panel_changed` if one shows another folder
+before it runs), **Allow here for 30 min** (see below) or **Deny** (Esc). The keyboard reaches
+*Allow* about a second after the question appears: then Tab from *Deny* reaches the Allow
+buttons and Enter or Space presses them. Keys typed in that first second answer nothing - only
+Escape still denies - so a key you were typing as the question came up decides nothing; each
+new question waits its own second. Without an answer the call is
 declined after two minutes (`timed_out`); a no is `denied_by_user`. A confirmation code counts for
 nothing while the window runs, and no tool can answer the question. The status bar counts the
 questions waiting.

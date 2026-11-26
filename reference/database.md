@@ -6,7 +6,7 @@ rCommander keeps everything it must remember in one SQLite file, `rcommander.db`
 | --- | --- |
 | Windows | `%APPDATA%\degoya\rCommander\data\rcommander.db` |
 | Linux | `~/.local/share/rcommander/rcommander.db` |
-| Portable copy (Windows, Linux) | `data/rcommander.db` beside the program, when the file `rcommander.portable` lies there |
+| Portable copy (Windows, Linux) | `data/rcommander.db` next to the program, when the file `rcommander.portable` lies there |
 
 Settings, page *About*, names the data folder in use. Portable mode is described under
 [Installation](installation#portable-mode).
@@ -27,7 +27,7 @@ Only **durable state**: things you set up and expect to find again.
 | `vault_meta` | At most one row: how the vault key is derived from the master password, and a check value. Never the password or the key. |
 | `known_hosts` | The SSH host keys you trusted. |
 | `tls_certificates` | The FTPS server certificates you trusted, by host and port with their SHA-256 fingerprint. |
-| `user_commands`, `start_menu_items` | Your own commands (`em_...`) and the Start menu, at most 512 rows each. |
+| `user_commands`, `start_menu_items` | Your user commands (`em_...`) and the Start menu, at most 512 rows each. |
 | `button_bars` | The button bars, "Default" among them, at most 64. |
 | `column_sets` | Your column sets, at most 64. |
 | `error_log` | rCommander's warnings and errors. |

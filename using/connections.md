@@ -387,8 +387,8 @@ with passwords.
   64 rules fit. The file list font (*Configuration → Display → Fonts*, the setting for all
   resolutions) becomes the file lists' font; Total Commander's 10 points are rCommander's size 13.
   An inverted cursor or selection has no counterpart and is listed as not imported.
-- **Own commands and the Start menu:** `usercmd.ini` and the Start menu of `wincmd.ini` come in
-  as [own commands and Start menu entries](commands#importing-from-total-commander) - from the
+- **User commands and the Start menu:** `usercmd.ini` and the Start menu of `wincmd.ini` come in
+  as [user commands and Start menu entries](commands#importing-from-total-commander) - from the
   window only, never over MCP.
 - **Importing again** adds nothing twice.
 
@@ -729,7 +729,8 @@ never switches the check off; it asks you once, as for an SSH host key.
 
 - **An untrusted certificate** (self-signed, from an unknown authority, or for another name)
   opens *Untrusted FTPS certificate*: *Server*, *Fingerprint (SHA-256)*, *Subject*, *Issuer*,
-  *Valid from*, *Valid until* and the reason it was refused. Compare the fingerprint with the one
+  *Valid from*, *Valid until* (in local time, as your system writes dates) and the reason it was
+  refused. Compare the fingerprint with the one
   the server's administrator gave you, then choose **Accept once** (the next connection to that
   server only, within five minutes), **Trust and save**, or **Cancel**. After a yes the connection
   opens right away in the same panel. No password is sent before the certificate is accepted.
@@ -803,4 +804,4 @@ in a folder only you can read, and your editor or program opens the copy. rComma
 
 An assistant can list the files open for editing over [MCP](mcp)
 (`remote_edits_list`); its `file_open` on a server file gives a read-only copy that nobody
-watches and that carries no download mark. Uploading, skipping and closing copies is done in the window only.
+watches, with the same download mark. Uploading, skipping and closing copies is done in the window only.

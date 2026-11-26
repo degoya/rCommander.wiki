@@ -7,7 +7,9 @@
 ## The two panels
 
 - **Two panels** side by side, each starting in its start folder (your home folder unless you
-  set another in the [settings](first-steps#settings)). Exactly one is active
+  set another in the [settings](first-steps#settings)). A start folder on a
+  share that does not answer within 2 seconds is given up: the panel opens at your home folder
+  and the status bar says so, so the window never waits for a dead share. Exactly one is active
   and marked; Tab switches. The window title shows the name, version and author
   ("rCommander 0.25.1 - made with ♥ by Alexander Herling / DEGOYA.digital"), as Total
   Commander's shows its own name.
@@ -42,6 +44,9 @@ Each panel has its own view and sort order.
 - **Thumbnails** (Ctrl+Shift+F1, **View > Thumbnails**): a grid of tiles, each a picture's
   thumbnail - or the entry's icon - over its name. See [Thumbnails](#thumbnails).
 - Both views draw only the rows you see, so large folders scroll without waiting.
+- **A large folder shows its first rows at once** - on your own drives, on a share and in WSL as
+  on a server: while the rest is read the status line says *Reading the folder: … entries so
+  far*. Going to another folder stops the reading.
 - **The scroll bar** works as in Windows: drag its thumb and the list follows until you let go,
   even with the pointer off the bar; a click above or below the thumb scrolls a screen.
 - **Columns never overlap:** each cell stays inside its column. A name too long for it is
@@ -49,6 +54,11 @@ Each panel has its own view and sort order.
   full name shows. *Settings > Appearance* has *Shorten long file names* (at the end or in the
   middle, so start and end stay readable) and the tooltip's delay. Extension, size and date keep
   their width; the name takes the rest.
+- **Hidden characters in names are spelled out.** A control, zero-width, direction-changing or
+  other invisible character in a name shows as its code, such as `\u{202e}`, in the file list,
+  the status lines and the dialogs, so a file `photo\u{202e}gpj.exe` cannot pose as the picture
+  `photoexe.jpg`. A joiner inside an emoji or between the letters of a script that needs it
+  (Persian, say) stays as it is.
 - **Column widths:** drag the gap to the left of a column's title to make that column wider or
   narrower; the name column gives or takes the difference, and no column gets narrower than it
   can show. A double click on the gap sets the column back to its default width. The widths are
@@ -69,6 +79,9 @@ Each panel has its own view and sort order.
   *Up* and *Down* change the order, *Add rule* and *Remove* the list. A marked name keeps the
   marked colour.
 - **Sizes** read as B, KiB, MiB, GiB; **dates** follow the order of your system's language.
+  Numbers and sizes take the digit grouping and decimal mark of the interface's language:
+  `1,234` and `1.5 KiB` in English, `1.234` and `1,5 KiB` in German and Spanish, `1 234` and
+  `1,5 Kio` in French.
 - **An *Owner* column** shows user and group (`alice:staff`) where they are known: on an SFTP
   server, and local folders on Linux and macOS. It is off at first; turn it on under Settings,
   *Appearance*, *Owner column*. Its width is dragged like the others.
@@ -123,6 +136,10 @@ each over its name. Ctrl+F1 or Ctrl+F2 go back to a list.
 - Only the tiles on screen and one line below are made, in the background, two at a time, with
   the Lister's limits for pictures; a tile scrolled away before its turn is skipped, so a large
   folder scrolls without waiting.
+- **Large photos** fill quickly: a JPEG's tile is made from the small picture the camera stored
+  inside it when that is large enough and has the photo's proportions, else from the photo read
+  at a half, a quarter or an eighth of its size - a 24-megapixel photo needs about 1 MiB of
+  memory for its tile instead of 69 MiB.
 - **On disk:** with *Keep thumbnails on disk* (on) the thumbnails of local files are kept in your
   cache folder, so a folder shows them at once the next time. *Disk cache size (MiB)* (16 to
   4096) bounds it: at the start the thumbnails used longest ago go. *Clear cache* empties it.
@@ -186,6 +203,9 @@ around; the header marks the column and direction with ▲ or ▼. Folders alway
 Explorer and Total Commander, names starting with a symbol such as `_` come before those
 starting with a digit, and digits before letters; hyphens and apostrophes count only between
 names that are otherwise the same, so `--- incoming ---` sorts by its leading blank, first.
+Letters with accents sort at their base letter, as in Explorer and Total Commander: `Äpfel` next
+to `Apfel`, `Éclair` among the E's, `ß` as `ss`; an accent decides only between names otherwise
+the same, the one without it first.
 Settings, page *Folders*: *Sort names* can sort like Linux instead (the byte order of `ls`,
 capitals first) or by the panel's target - Windows' order on this computer's drives, Linux' on
 SSH and FTP servers and inside WSL; *Sort numbers by their value* off sorts `file10` before
@@ -196,15 +216,15 @@ stays on its entry when the order changes.
 
 | Key | Action |
 | --- | --- |
-| Ins | Select or deselect the entry under the cursor and move down |
+| Ins | Select or unselect the entry under the cursor and move down |
 | Space | The same; on a folder it also counts the folder's size into the size column. With *Space moves the cursor to the next entry* off (Settings, Folders), the cursor stays on the entry |
 | Shift+arrows, Shift+PgUp/PgDn, Shift+Home/End | Select while moving |
 | Num `+` | *Select group:* select the files matching a mask |
-| Num `-` | *Unselect group:* deselect the files matching a mask |
+| Num `-` | *Unselect group:* unselect the files matching a mask |
 | Num `*` | Invert the selection |
 | Ctrl+A, Ctrl+Num `+` | Select all |
-| Ctrl+Num `-` | Deselect all |
-| Alt+Num `+` / Alt+Num `-` | Select / deselect every file with the extension of the one under the cursor |
+| Ctrl+Num `-` | Unselect all |
+| Alt+Num `+` / Alt+Num `-` | Select / unselect every file with the extension of the one under the cursor |
 | Num `/` | Select again what the last file operation took |
 
 **Masks** follow Total Commander: `*` and `?` as wildcards, several masks separated by `;` or
@@ -218,14 +238,14 @@ Up and Down go through the last 20 masks, and the four newest stand beside the f
 Enter applies it, Esc cancels.
 
 **Shift with the arrows** gives the entries you pass the opposite of the cursor entry's state,
-as in Total Commander, so the same keys select and deselect a range.
+as in Total Commander, so the same keys select and unselect a range.
 
 **With the mouse** you select as in the Explorer, in the full and the brief view alike:
 
 | Mouse | Action |
 | --- | --- |
 | Click | Put the cursor on the row; the selection stays |
-| Ctrl+click | Select or deselect the row; the rest of the selection stays |
+| Ctrl+click | Select or unselect the row; the rest of the selection stays |
 | Shift+click | Select the rows from the last row you clicked (or the cursor) to this one, in place of the selection before |
 | Ctrl+Shift+click | Add those rows to the selection |
 
@@ -276,8 +296,8 @@ whose mask matches counts.
   a symbol, the command **open** - what Enter and a double-click run - and further named commands
   for the context menu, such as *view* or *print*.
 - **A command** is a program with parameters, rows of rCommander's or Total Commander's commands,
-  or one of your own commands - the same fields as *Own commands*. A program needs the file:
-  `%1` (or `"%1"`) is the file, `%2` every marked file, or `%N`, `%S`, `%L` as for own commands.
+  or one of your own commands - the same fields as *User commands*. A program needs the file:
+  `%1` (or `"%1"`) is the file, `%2` every marked file, or `%N`, `%S`, `%L` as for user commands.
   Nothing is added by itself, so a program without one of them cannot be saved.
 - **Ctrl+Up** and **Ctrl+Down** move the rule at the cursor; **Insert** makes a new one, **Delete**
   or **F8** removes it, **Enter** saves. **Close** drops what was not saved.
@@ -513,7 +533,9 @@ path its tooltip.
   opens a new tab instead.
 - Each tab keeps its own folder, sort order, view and cursor.
 - **Tabs come back after a restart**, locked ones included. A tab whose folder no longer exists
-  opens the nearest folder above it, and the status bar says so.
+  opens the nearest folder above it, and the status bar says so. The tabs' folders are looked
+  for all at once, so tabs on a share that does not answer hold the start up by 2 seconds at
+  most.
 
 ## Folder history
 
@@ -565,13 +587,13 @@ page *Appearance*, hides the bar (*Show the function-key bar*); the keys work ei
 | Shift+F6 | Rename in the list; changing only the case of a name works too |
 | F7 | New folder; several levels at once, such as `a\b\c`, and the cursor lands on the new one. The name under the cursor is offered, selected, so typing replaces it; switch that off with *F7 offers the name under the cursor* (Settings, page *Transfers*) |
 | F8, Del | Move to the recycle bin, after a question |
-| Shift+F8, Shift+Del | Delete for good, after a warning that this cannot be undone |
+| Shift+F8, Shift+Del | Delete permanently, after a warning that this cannot be undone |
 
 **Where there is no recycle bin** - an SFTP or FTP server, a network share or drive, a WSL folder -
-F8 and Del delete nothing and say that there is no recycle bin; Shift+F8 deletes for good. With
-*Delete for good where there is no recycle bin* switched on (Settings, page *Transfers*), F8 and
-Del there ask the Shift+F8 question instead - it says the files go for good - and delete
-permanently after OK. Off by default.
+F8 and Del delete nothing and say that there is no recycle bin; Shift+F8 deletes permanently. With
+*Delete permanently where there is no recycle bin* switched on (Settings, page *Transfers*), F8 and
+Del there ask the Shift+F8 question instead - it asks to delete them permanently - and deletes
+them after OK. Off by default.
 
 **The copy and move dialog** shows the target, which you can edit: a relative path counts from the
 source folder; a folder means *into it*, and for a single entry a new name copies or moves it under
@@ -609,6 +631,22 @@ first of your own jobs back into the progress window, and *Queue* opens the queu
 (the same drive or server) run one after the other, in the order of the queue. The jobs of one
 operation confirmed with OK run one after the other: a waiting one you cancel is gone at once, a
 paused one lets the next go first.
+
+**Large files go through the operating system's copy.** A file of 1 MiB or more copied or moved
+between two places on this computer's drives and shares goes through the system's own copy: on
+Windows, within one network share the server then copies the file itself and your network stays
+nearly idle; on Linux, Btrfs and XFS can share the data instead of writing it again. Progress,
+*Pause*, *Cancel*, the answers for existing files, time stamps, attributes and the download mark
+work as before. *Verify each file after copying*, a copy that continues an interrupted one and
+macOS keep rCommander's own copy, which also takes over when the system's copy fails.
+
+**The download mark stays** (Windows). A file you downloaded carries the mark a browser gives a
+download (the *Mark of the Web*), so SmartScreen asks before it runs and Office opens it in
+Protected View. A copy or move onto this computer's drives keeps that mark; a file copied from an
+SFTP or FTP server gets the Internet zone with the server named as its origin; files from a
+portable device get none, as in Explorer. A drive that cannot hold the mark (FAT, exFAT) gets
+the files without it; the job lists one note, *Copied, but without the mark that it came from
+the internet*, and still finishes. Unpacking does the same; see [Archives](archives#unpacking).
 
 **Links to folders** - a symbolic link or a junction to a folder - are copied and moved as in
 Total Commander. A move within one drive renames the link itself; its target stays where it is.
@@ -650,7 +688,7 @@ passes a mask over MCP (`rename_mask` of `ops_copy` and `ops_move`).
 *Rename*, *Rename all*, *Rename the existing one* and *Rename to* with an editable name. **When a
 file fails**, you choose *Retry*, *Skip*, *Skip all* or *Cancel*.
 
-Afterwards both panels are read again and the copied files are deselected; F6 deselects what it
+Afterwards both panels are read again and the copied files are unselected; F6 unselects what it
 moves as soon as it starts.
 
 ## Queue window
@@ -695,7 +733,7 @@ whole selection is then one job, as before.
 
 **Several jobs at once:** select jobs as in the Explorer or Total Commander - a click selects one,
 **Ctrl+click** adds or takes away one, **Shift+click** selects the range from the job clicked
-last; **Space** or **Insert** selects or deselects the job under the cursor and moves on,
+last; **Space** or **Insert** selects or unselects the job under the cursor and moves on,
 **Shift+Up** / **Shift+Down** extend the selection, **Ctrl+A** selects all. The selected jobs are
 shown in the selection colour, and the line under the list says how many there are. The keys and
 buttons below work on all of them: they move up, down, to the front or to the end together and
@@ -714,7 +752,7 @@ not; when some have not finished, one question says how many, and running ones a
 | --- | --- |
 | Up / Down | Move the cursor; the selection stays |
 | Shift+Up / Shift+Down | Extend the selection |
-| Space / Insert | Select or deselect the job and go to the next |
+| Space / Insert | Select or unselect the job and go to the next |
 | Ctrl+A | Select all jobs of the list |
 | Ctrl+Up / Ctrl+Down | Move the selected waiting jobs up or down |
 | Ctrl+Home / Ctrl+End | Move the selected waiting jobs to the front (they start next) or to the end |
@@ -773,7 +811,7 @@ type over a panel go into it**, as in Total Commander.
   afterwards. **Esc** clears the line.
 - **`*` in front of the line** starts it as administrator on Windows (`*cmd` opens an
   administrator console in the panel's folder) after Windows' own question; on Linux and macOS it
-  starts nothing. See [Own commands and the Start menu](commands#starting-as-administrator).
+  starts nothing. See [User commands and the Start menu](commands#starting-as-administrator).
 - **Ctrl+Enter** adds the name under the cursor, **Ctrl+Shift+Enter** its full path, **Ctrl+P** the
   panel's folder - each in quotes when it needs them.
 - **History:** the last 30 lines are kept across restarts. Up and Down walk them while the line has
@@ -794,7 +832,7 @@ type over a panel go into it**, as in Total Commander.
   below does: Enter keeps that, Escape shows everything again.
 - **Filter:** **Ctrl+S** filters the panel as you type: only matching entries show, the filter
   stays after Enter and shows in the path bar (*Filter: \*.txt*), and it goes when you leave the
-  folder or press Esc. Entries it hides are deselected. **Ctrl+Shift+S** applies the last filter
+  folder or press Esc. Entries it hides are unselected. **Ctrl+Shift+S** applies the last filter
   again.
 
 ### File filters
@@ -888,7 +926,8 @@ name>/<path>`. Ctrl+Shift+C copies the full paths too.
 - **Create link** makes a *Shortcut* (`.lnk`), a *Symbolic link*, a *Hard link* or a *Junction*.
   Kinds the file system cannot make are greyed out; a symbolic link needs Windows' Developer Mode
   or administrator rights, and the dialog says so and suggests a junction.
-- **Folder sizes** are counted in the background; Esc stops. Hard links count once.
+- **Folder sizes** are counted in the background; Esc stops. Hard links count once. With
+  Alt+Shift+Enter in a folder of thousands of subfolders the sizes appear in quick batches.
 - **Comments** are kept in the folder's `descript.ion`, the file Total Commander uses, so both see
   the same comments. An empty comment removes it. Changing a comment changes only its own line:
   the file keeps its encoding (UTF-8, UTF-16 or an older code page such as OEM 850) and every
@@ -913,8 +952,8 @@ works as on a local drive:
 - **A *Rights* column** shows each entry's Unix rights as `ls -l` prints them, for example
   `drwxr-xr-x` or `-rw-r--r--` (on FTP when the server lists them). The *Owner* column, once
   switched on (see [Views](#views)), shows user and group as the SFTP server names them.
-- **A very large folder shows its first entries at once:** while the rest arrives the status line
-  reads *Reading the folder: … entries so far*, and new entries take their place in the sort
+- **A very large folder shows its first entries at once**, as a local one does: while the rest
+  arrives the status line reads *Reading the folder: … entries so far*, and new entries take their place in the sort
   order; the cursor and your selection stay where they are. Going to another folder stops the
   reading. If the connection breaks meanwhile, the entries that arrived stay and the status line
   says why.

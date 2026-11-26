@@ -33,6 +33,13 @@
 - A tab inside an archive comes back after a restart. If the archive file is gone by then, the
   tab opens the folder that held it and the status line says so.
 - Encrypted entries are marked *[encrypted]*, names that would leave the archive *[unsafe path]*.
+- **Names Windows cannot store** are cleaned on Windows, as 7-Zip does: a name with one of the
+  characters `< > : " | ? *` or a control character, a device name such as `CON`, `NUL`, `COM1`
+  or `LPT1` (with or without an extension), or a dot or space at the end. Each such character
+  becomes `_` (`a:b.txt` becomes `a_b.txt`, `notes.` becomes `notes_`), and a device name gets a
+  `_` in front (`con.txt` becomes `_con.txt`). The panel shows the cleaned name, F5 and unpacking
+  write the file under it, and an assistant's `archives_list` lists it so; the archive itself is
+  not changed. On Linux and macOS the names stay as the archive stores them.
 
 ## Changing an archive
 
@@ -45,8 +52,8 @@ with F8:
   subfolders* and *Keep folder paths* are as for packing. **F6** opens it with *Delete the packed
   files (move to archive)* ticked. A name the archive has already asks *Overwrite*, *Skip* or
   *Cancel*.
-- **Deleting:** **F8** or **Delete** (Shift too) inside an archive asks *Delete N entries from
-  <archive> for good?* - there is no recycle bin inside an archive.
+- **Deleting:** **F8** or **Delete** (Shift too) inside an archive asks *Permanently delete N entries
+  from <archive>?* - there is no recycle bin inside an archive.
 
 **The old archive is never changed in place.** The job runs in the background queue: it writes
 the new archive beside the old one, reads it back, and only then puts it in the old one's place.
@@ -88,6 +95,16 @@ written under a temporary `.rcpart` name and takes its real name only when it is
 cancel or a damaged entry leaves no half file and never destroys a file it would have
 overwritten. The same holds when you copy out of an opened archive with F5.
 
+**The download mark stays** (Windows). An archive you downloaded carries the mark a browser
+gives a download (the *Mark of the Web*, Windows' `Zone.Identifier`). Every file unpacked from
+it - with Alt+F9, with F5 out of the opened archive, or by Enter on a file inside - gets the same
+mark, at least the Internet zone, so SmartScreen still asks before a program out of it runs and
+Office opens its documents in Protected View, as with the archive itself. An archive inside an
+archive passes on the outer one's mark; an archive on a server marks its files as coming from
+the Internet. A drive that cannot hold the mark (FAT, exFAT) gets the files without it; the job
+then lists one note, *Copied, but without the mark that it came from the internet*, and still
+finishes.
+
 **Encrypted archives** (zip with ZipCrypto or AES, 7z) ask for their password. The password is
 used for that archive and job only and is never stored; a wrong one asks again, and *Cancel*
 skips the encrypted files.
@@ -112,13 +129,20 @@ the packed files (move to archive)* already ticked.
 ## Safety
 
 - **Names that would leave the target** (`..`, absolute paths, drive letters such as `C:\`, UNC
-  paths, names Windows cannot hold) are marked in the panel and never unpacked; the job lists
-  them as skipped.
+  paths) are marked in the panel and never unpacked; the job lists them as skipped. On Windows a
+  name Windows cannot store is unpacked under a cleaned name instead (see
+  [Archives in the panel](#archives-in-the-panel)), so a `C:` or `:` inside a name can never
+  turn into a drive or an alternate data stream of another file; a name that is still not
+  usable - longer than 255 bytes, or with a character that turns the reading direction - is
+  skipped as well.
 - **Links** stored in an archive are shown but never followed or created, and a link already in
   the target folder is never written through. Set-user-id bits are dropped.
-- **Archive bombs** are stopped: an archive with more than a million entries, more than 1 TiB
+- **Archive bombs** are stopped: an archive with more than a million entries, more than 64 GiB
   unpacked, or an entry that unpacks to more than 500 times its packed size (above 256 MiB) is
   refused with an error instead of filling memory or the disk.
+- **Free space** is checked first: an unpacking whose files would not fit on the target drive
+  fails at once, before anything is written, and the error says how much it needs and how much
+  is free.
 - **Decoder memory** is limited too: an xz or 7z archive whose compression needs more working
   memory than Settings, page *Folders*, *Archive decoder memory (MiB)* allows (256 by default,
   16 to 4096) is refused before it is unpacked - even a tiny file could otherwise ask for

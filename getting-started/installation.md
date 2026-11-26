@@ -102,18 +102,18 @@ Settings, page *About*, names the *Data folder* in use.
 ### Portable mode
 
 A copy of rCommander unpacked from the zip (Windows) or the tar.gz (Linux) can keep its data
-beside the program instead of in your profile - on a USB stick, say. An empty file named
-`rcommander.portable` beside `rcommander.exe` (or `rcommander`) makes the folder `data` beside
+next to the program instead of in your profile - on a USB stick, say. An empty file named
+`rcommander.portable` next to `rcommander.exe` (or `rcommander`) makes the `data` folder next to
 the program the data folder: the database, installed plugins, backups, the update's files and
 the shell integration all live there. *About* then shows the folder with *(portable)*.
 
 **Moving an existing setup:** **Configuration > Database...**, *Make this copy portable...*
 copies the database and the installed plugins into `data` and writes the marker last, then
 offers *Restart now*; until the restart changes still go to the old folder. A database that is
-in `data` already is never overwritten. Without that step, a new marker with an empty `data`
+already in `data` is never overwritten. Without that step, a new marker with an empty `data`
 starts with the defaults.
 
-**Back to your profile:** delete `rcommander.portable` beside the program; the profile's data is
+**Back to your profile:** delete `rcommander.portable` next to the program; the profile's data is
 used again from the next start (the `data` folder stays where it is).
 
 The marker is passed over, with a notice in the status line, and the data stays in your profile

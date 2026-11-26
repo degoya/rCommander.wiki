@@ -48,12 +48,12 @@ While the active panel shows its files; a terminal keeps every key but the ones 
 | Insert | Select the entry under the cursor and move down | `panel.toggle_cursor_selection` |
 | Space | Select the entry under the cursor; count a folder's size | `panel.select_and_size` |
 | Ctrl+A, Ctrl+NumAdd | Select all | `panel.select_all` |
-| Ctrl+NumSubtract | Deselect all | `panel.deselect_all` |
+| Ctrl+NumSubtract | Unselect all | `panel.deselect_all` |
 | NumMultiply | Invert the selection | `panel.invert_selection` |
 | NumAdd | Select by mask | `panel.select_by_mask` |
-| NumSubtract | Deselect by mask | `panel.deselect_by_mask` |
+| NumSubtract | Unselect by mask | `panel.deselect_by_mask` |
 | Alt+NumAdd | Select all files with the same extension | `panel.select_extension` |
-| Alt+NumSubtract | Deselect all files with the same extension | `panel.select_extension` |
+| Alt+NumSubtract | Unselect all files with the same extension | `panel.select_extension` |
 | NumDivide | Restore the selection before the last operation | `panel.restore_selection` |
 | Shift+ArrowUp | Select while moving up | `panel.select_range` |
 | Shift+ArrowDown | Select while moving down | `panel.select_range` |
@@ -392,7 +392,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `start_menu.save` | Add or Insert, then Save or Enter: an entry with its command, a submenu or a separator (`start_menu.manager`) | Save a row of the Start menu: an entry with its command, a submenu or a separator |
 | `usercmd.delete` | Delete or F8 on the own command at the cursor, after a question (`usercmd.manager`) | Delete an own command |
 | `usercmd.list` | Shown: the own commands' window's list, the palette's Command rows and the Shortcuts tab's own command keys | The own commands (em_) with their programs, parameters, rows and tooltips |
-| `usercmd.manager` | Command palette: *Own commands* | Open the own commands' window |
+| `usercmd.manager` | Command palette: *User commands* | Open the own commands' window |
 | `usercmd.run` | Command palette: a row per own command, such as Command: Notepad - also a key of its own, em_<name>, from the Shortcuts tab's Add key for an own command, and a Start menu entry that runs it | Run an own command (em_) for a panel: its program with the placeholders filled in, its internal rows or another own command |
 | `usercmd.save` | New or Insert, then Save or Enter: the form's name, command, parameters, folder, window, elevation and tooltip (`usercmd.manager`) | Save an own command: a program with parameters, internal rows or another own command |
 | `remote_edit.close` | Done on a file in the list of server files being edited; Discard in the question about a change kept at the last quit (`remote_edit.window`) | Stop editing a server file: its local copy goes (Done, Discard) |

@@ -21,12 +21,14 @@ since 0.9.0.
 | Open, pack or unpack archives | [Archives](archives) |
 | Find files, view them, rename many at once | [Tools](tools) |
 | Start programs and commands from buttons | [Button bar](button-bar) |
-| Make commands of your own, a Start menu, start as administrator | [Own commands and the Start menu](commands) |
+| Make commands of your own, a Start menu, start as administrator | [User commands and the Start menu](commands) |
 | Back up or restore your data | [Backup and restore](backup) |
 | Add a file format with a plugin, or write one | [Plugins](plugins), [Plugin development](plugin-development) |
 | Look up a key | [Keyboard shortcuts](keyboard-shortcuts) |
 | Look up a setting | [Settings](settings) |
 | Let an AI assistant drive it | [MCP server](mcp) |
+| Work by keyboard, with high contrast or large text | [Accessibility](accessibility) |
+| Privacy, licence and trademarks | [Legal and privacy](legal) |
 
 ## What it does
 
@@ -48,7 +50,7 @@ since 0.9.0.
   packed, added to (F5) and deleted from (F8), and searched by Find files. *In the current
   build.*
 - **Your own commands.** Button bars as in Total Commander (also imported from `.bar` files),
-  own commands and a Start menu, internal associations that open files by type with the
+  user commands and a Start menu, internal associations that open files by type with the
   programs you choose, and programs started as administrator. *In the current build.*
 - **A terminal in any panel.** Switch a panel from the file list to PowerShell, cmd, a WSL shell
   or a shell on an SSH server and back with one key; a local shell and the panel follow each
@@ -68,7 +70,7 @@ since 0.9.0.
   local copy whose saves go back up. *In the current build.*
 - **One file to back up.** Settings, connections and the encrypted passwords and keys live in
   one database that you can back up at any time, also while rCommander runs; in portable mode
-  everything stays in a folder beside the program. *In the current build.*
+  everything stays in a folder next to the program. *In the current build.*
 - **Every function for agents.** A built-in MCP server lets Claude Code and other assistants use
   the same commands as the keyboard; anything destructive or that runs a program asks you first,
   in the window. *In the current build, growing with every feature.*

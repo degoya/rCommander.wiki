@@ -312,9 +312,13 @@ for the world `<name>-plugin`.
 
 **enum `entry-kind`**
 
+Reserved for the file-system and packer worlds (`list`, `stat`), which are not in the contract yet: no world uses `entry-kind` or `entry` today.
+
 `file`, `folder`, `link`
 
 **record `entry`**
+
+Reserved like `entry-kind`. `modified` as in `source-info`; `attributes` the Windows `FILE_ATTRIBUTE_*` bits read-only (0x1), hidden (0x2), system (0x4) and archive (0x20), every other bit cleared by the host; a folder or a link is its `kind`, never a bit.
 
 | Field | Type |
 | --- | --- |
@@ -325,6 +329,8 @@ for the world `<name>-plugin`.
 | `attributes` | `u32` |
 
 **record `source-info`**
+
+`modified`: RFC 3339 in UTC with a numeric offset (`2025-11-19T10:00:00+00:00`), a fraction of a second only when the time has one; none when the backend does not know the time.
 
 | Field | Type |
 | --- | --- |

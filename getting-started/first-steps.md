@@ -21,7 +21,9 @@
   alike. On Windows, Settings > Appearance > *Menu bar style* > *Windows menu* brings back the
   Windows menu instead, which knows only light and one dark grey; Alt alone highlights that one,
   while with the drawn bar Alt alone does nothing. The Explorer's context menu stays a Windows
-  menu, dark with the dark theme (Windows 10 1903 or later). Settings > Appearance > *Menu bar*
+  menu, dark with the dark theme (Windows 10 1903 or later). While a screen reader runs and you
+  never chose a style, the Windows menu is used, since it is the part of the window a screen
+  reader can read; see [Accessibility](accessibility). Settings > Appearance > *Menu bar*
   hides the bar.
 - **The button bar** under the menu bar: buttons that start programs, rCommander's commands or
   your own, as in Total Commander. See [Button bar](button-bar); the *View* menu shows or
@@ -77,12 +79,12 @@ finds any action by name.
 
 ## Selecting and copying
 
-Ins or Space selects the file under the cursor, Num `+` and Num `-` select or deselect by a mask
+Ins or Space selects the file under the cursor, Num `+` and Num `-` select or unselect by a mask
 such as `*.txt`, Num `*` inverts. F5 copies the selection (or the file under the cursor) to the
 other panel, F6 moves it; a dialog shows the target and lets you change it. A copy shows its
 progress and can go to the background; a conflict shows both files and asks what to do, also for
 all the rest. F7 makes a folder, F8 or Delete moves to the recycle bin after a question, Shift+F8
-deletes for good. F2 in the copy dialog queues the job instead; Ctrl+Shift+Q shows the queue.
+deletes permanently. F2 in the copy dialog queues the job instead; Ctrl+Shift+Q shows the queue.
 Files can also be dragged between the panels and to or from the Explorer. Details:
 [Panels](panels#file-operations).
 
@@ -126,7 +128,7 @@ entry in Alt+Tab and the taskbar, and the main window waits while it is open. Se
 | Vault | After how many minutes without your use the vault locks (0: never); the longest time it stays unlocked at all (default 8 hours, 0: no limit); and whether it locks when Windows locks (Win+L) or goes to sleep (on by default). |
 | Retention | How many rows and days the error log keeps; see [Database](database). |
 | MCP server | The server on or off, its port, the access token (copy, new token) and the rights of the tools per kind. See [MCP server](mcp). |
-| About | Two tabs. *About*: the logo, version, commit, build time and platform, the *Data folder* (marked *(portable)* in [portable mode](installation#portable-mode)), the addresses - a click opens one in your browser, the button beside it copies it, the author and the licence; **Copy version info** puts the version line on the clipboard for a bug report. *Licences*: every crate rCommander is built from with its licence, with a filter. The command palette opens it as *About rCommander*. |
+| About | Two tabs. *About*: the logo, version, commit, build time and platform, the *Data folder* (marked *(portable)* in [portable mode](installation#portable-mode)), the addresses - a click opens one in your browser, the button beside it copies it, the author and the licence, the copyright holder and the note that rCommander comes without any warranty and may be passed on and changed under the GPL, version 3 or later; **Show licence** opens rCommander's own licence text; **Copy version info** puts the version line on the clipboard for a bug report. *Licences*: every crate rCommander is built from with its licence, with a filter; *Show licence texts* shows the full texts of the crates the filter matches, rCommander's own first. Every package also holds them all in the file `THIRD-PARTY-LICENSES`. The command palette opens it as *About rCommander*. |
 
 A page with tabs (Appearance, Keyboard, Plugins, About) switches them with **Ctrl+Tab** and **Ctrl+Shift+Tab**, or with the arrows once the row of tabs has the focus; the tab you chose stays chosen until rCommander closes.
 

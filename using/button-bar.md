@@ -14,7 +14,7 @@ Unpack, Find files, Quick View, Multi-rename, Synchronize folders and the termin
   under it; a click on a row of the menu runs that button, a click beside the menu closes it.
 - **Icons and tooltips**: as in Total Commander, each button shows an icon at the size Settings >
   *Appearance* gives (see [Size and look](#size-and-look)) - its own symbol (a file, or one of rCommander's
-  [own symbols](#choosing-a-symbol)), else an own command's symbol, else for rCommander's
+  [own symbols](#choosing-a-symbol)), else a user command's symbol, else for rCommander's
   commands the matching icon (Reread, Brief, Full, Pack, Unpack, Find files, Quick View and
   others), else on Windows the program's own icon. Only a button with no icon at all shows its
   name as text. The tooltip always names the button; what does not fit the bar's width waits
@@ -67,17 +67,17 @@ open the button bars window:
   bar opens as its sub-bar is not deleted; change that button first.
 - **Name** of the bar, and its **items** in a list: *Add button*, *Add separator*, *Remove*, and
   **Ctrl+Up** and **Ctrl+Down** move the item at the cursor.
-- **The form of a button**: whether it runs a command or opens a sub-bar. A command is what an
-  own command holds - a program with Total Commander's parameters such as `%P%N` or `%S`
+- **The form of a button**: whether it runs a command or opens a sub-bar. A command is what a
+  user command holds - a program with Total Commander's parameters such as `%P%N` or `%S`
   (*Browse...* chooses one), its start folder, its window and *Run as administrator*; or
   rCommander's commands by name, such as `cm_SrcFull` or `view_brief`; or one of your own
   commands `em_...`. A sub-bar is another of your bars.
 - **Symbol**: a `.png` or `.ico` file, on Windows also an `.exe` or `.dll` with the number of the
   icon in it, or one of rCommander's own symbols chosen with *Choose symbol...* (see below);
-  without one, an own command's button shows the symbol the own command has, a button of
+  without one, a user command's button shows the symbol the user command has, a button of
   rCommander's commands its icon, and a program's button the program's own icon on Windows.
-- **Tooltip**: what the pointer shows, and the button's text when it has no icon at all. An own
-  command's button without one takes the own command's tooltip.
+- **Tooltip**: what the pointer shows, and the button's text when it has no icon at all. A user
+  command's button without one takes the user command's tooltip.
 - **Use as button bar** and **Use as vertical bar** show the bar there; **Save** keeps the
   changes.
 
@@ -86,15 +86,15 @@ Sub-bars nest at most four levels deep, and none may open a bar above it; rComma
 
 ### Choosing a symbol
 
-rCommander brings its own collection of symbols for buttons and own commands, as Total Commander
+rCommander brings its own collection of symbols for buttons and user commands, as Total Commander
 brings `WCMICONS.DLL`: 467 symbols in nine categories (files and folders, editing, tools, network
 and servers, development, media, system, arrows, status), drawn in the colour of the theme's text
 in light and dark alike. **Choose symbol...** beside *Browse...* - in this window and in the form
-of an [own command](commands#own-commands) - opens them in place of the form:
+of a [user command](commands#user-commands) - opens them in place of the form:
 
 - **Search** by a symbol's name or an English word for it (*folder*, *trash*, *terminal*,
   *upload*); the grid narrows as you type.
-- **Categories** on the left: *Recently used* (the symbols your own commands and bars use
+- **Categories** on the left: *Recently used* (the symbols your user commands and buttons use
   already), *All symbols*, then the nine categories.
 - **The grid** shows the symbols at the size of your bars; a click puts the cursor on one, a
   double click takes it. Below, the symbol at the cursor shows large, as the button will show it,
@@ -112,7 +112,7 @@ Total Commander's imported bars stay files as before.
 ## Importing Total Commander's bars
 
 *Import .bar...* reads a Total Commander `.bar` file - ANSI or Unicode - with every sub-bar it
-opens, and shows each button with what it becomes: an rCommander command, an own command, a
+opens, and shows each button with what it becomes: an rCommander command, a user command, a
 program, a sub-bar, a separator, or why it is left out (a folder change, a `cm_` command
 rCommander does not know is named). Nothing is saved before *Import*; a bar whose name is taken
 gets a number. In a symbol's or a sub-bar's path, `%COMMANDER_PATH%` is the folder of the file you
@@ -125,7 +125,7 @@ the button bar, the vertical button bar, the drive buttons, the command line, th
 the function-key bar. The bar's own menu hides it too. The command palette (Ctrl+Shift+P) has
 *Show/hide the button bar* and *Show/hide the vertical button bar*; like Total Commander they
 have no key of their own. Total Commander's `cm_VisButtonBar` and `cm_VisButtonBar2` do the same
-in a button or an [own command](commands#own-commands), which can be given a key on the
+in a button or a [user command](commands#user-commands), which can be given a key on the
 Shortcuts tab. The same switches are in Settings > *Appearance* > *Window*, with which bar each
 place shows and the size and look of the buttons:
 

@@ -10,7 +10,9 @@ say so - or, if you choose, when you quit or while it is idle.
   *Help -> Check for updates...* checks at once, whatever the setting says.
 - A check downloads one small public file per channel from the release host (GitHub). It sends
   nothing but the user agent `rCommander/<version>`: no cookie, no installation id, nothing about
-  your system or how you use it. The host sees your address, the time and the version.
+  your system or how you use it. GitHub sees your IP address, the time and the version you run,
+  as with any download; turn *Check for updates by itself* off or name a mirror if you do not
+  want that.
 - **Channels:** *Stable* offers releases only; *Beta* also offers pre-releases and the release
   that follows them. Nothing older than the version you run is ever offered.
 - **Proxy:** empty uses the system's proxy (Windows Internet options, `HTTPS_PROXY`, `NO_PROXY`),
@@ -36,8 +38,10 @@ the command instead (for example `scoop update rcommander`), with *Copy command*
 
 ## Installing
 
-When an update is there, the status line says so. *Install and restart* on the *Updates* settings
-page is one click: if the update is not downloaded yet, it downloads it first (the page shows the
+When an update is there, the status line says so. The *Updates* settings page shows the
+update's size and the download's progress in KiB or MiB, and the day it was released and the
+time of the last check as your system writes dates, in local time. *Install and restart* there
+is one click: if the update is not downloaded yet, it downloads it first (the page shows the
 progress), checks it, closes rCommander, swaps the program files and starts the new version, which
 opens your folders and tabs again. Closing the settings meanwhile does not stop it; a job running
 in the queue holds it back until the queue is empty, and a failed download installs nothing.
@@ -72,7 +76,7 @@ hand.
 ## Afterwards
 
 After a proven update only the newest database copy stays, and after *Days to keep the database
-copy after an update* (14) it goes too; 0 keeps it for good. Files of the previous version that
+copy after an update* (14) it goes too; 0 keeps it forever. Files of the previous version that
 Windows still holds (for example by an `rcommander mcp` an MCP client started) are removed once
 they are free.
 

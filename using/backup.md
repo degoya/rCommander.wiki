@@ -46,7 +46,7 @@ Scheduled backups are not built in; the command line is meant for your own task 
 ## Portable mode
 
 In [portable mode](installation#portable-mode) the database is
-`data\rcommander.db` beside the program, and the `backups` folder next to it - where a restore
+`data\rcommander.db` next to the program, and the `backups` folder next to it - where a restore
 leaves its safety copy and an assistant's backups go - is `data\backups`. Backing up and
 restoring work exactly as described here; only the suggested target for a backup stays in your
 *Documents* folder, so on a USB stick type or browse to a folder on the stick if the backup is to
