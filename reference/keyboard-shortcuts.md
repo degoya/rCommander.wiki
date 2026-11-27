@@ -278,6 +278,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `plugins.list` | The settings' Plugins page lists every installed plugin with its versions and log | The installed plugins: versions, kind, switch, suspension, permissions and signing key; one plugin with its latest calls |
 | `plugins.preview` | Install... on the settings' Plugins page: the preview of a package | What a .rcplug package is before it is installed: name, version, author, claimed files, permissions, key standing |
 | `plugins.remove` | Remove at a version of a plugin on the settings' Plugins page | Remove one installed version of a plugin; refused while an open viewer uses it |
+| `plugins.remove_old` | Remove old versions... on the settings' Plugins page, after its question | List the old installed plugin versions (not running or not verifying), or remove the confirmed ones still old; one an open viewer uses stays |
 | `plugins.resume` | Resume at a suspended plugin on the settings' Plugins page | Let a plugin suspended after repeated failures run again |
 | `plugins.rollback` | Roll back at a plugin on the settings' Plugins page | Run the previous installed version of a plugin instead of the current one |
 | `files.find_duplicates` | The find-files dialog: Find duplicate files on its Advanced tab groups the files found (`files.find_dialog`) | Find duplicate files below start folders by size, name and contents, group by group |
@@ -423,7 +424,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels (Total Commander's cm_VisButtonBar) |
 | `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels (Total Commander's cm_VisButtonBar2) |
 
-327 commands: 64 with a key, 28 in the command palette, 169 in a dialog, 11 asked by the window, 40 shown by it, 15 without a way in, each for the reason it gives.
+328 commands: 64 with a key, 28 in the command palette, 170 in a dialog, 11 asked by the window, 40 shown by it, 15 without a way in, each for the reason it gives.
 
 ## Total Commander
 

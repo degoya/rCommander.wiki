@@ -53,6 +53,14 @@ signer. A plugin runs at most as many calls at once as its package declares. An 
   back on. *Run plugins* on the tab *Global settings* switches every plugin off at once.
 - *Versions* lists what is installed. *Roll back* runs the previous version; *Remove version*
   removes one that is not running and not open in a viewer (*in use*).
+- *Remove old versions...* (below the list of plugins) removes every old version of every plugin
+  at once: each one that is not the version that runs, and each one that does not verify - such
+  as an older build signed by a key this rCommander no longer trusts. *Roll back* has no earlier
+  version to return to afterwards. It can be pressed only when there
+  are any, and it asks first, listing each plugin, version and reason; *Remove* (or Enter)
+  removes them, *Cancel* (or Escape) leaves everything. The version that runs, one under test,
+  one that runs from the next start and a version that came with this rCommander stay; one open in a viewer is named and kept. The status line says how many
+  went.
 - A plugin that crashes, hangs or runs out of memory three times within five minutes is
   *Suspended*: *Resume* lets it run again. *Failures before a plugin is suspended* sets the
   number (1-10).
