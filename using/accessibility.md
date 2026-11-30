@@ -31,8 +31,10 @@ contrast and text size; it does **not** work with a screen reader yet.
 ## Seeing the window
 
 - **Visible focus.** The active panel's cursor row is filled in the accent colour with a bar on
-  its left; the other panel's cursor row has an outline. Text fields, lists and checkboxes have a
-  border you can see without focus.
+  its left; the other panel's cursor row is tinted more quietly. Turn on **Outline the inactive
+  panel's cursor** (Settings, Lists) when that tint is too faint for you: the other panel's cursor
+  row then gets a thin frame, in the colour your theme sets for *Outline of the inactive cursor*
+  (theme editor). Text fields, lists and checkboxes have a border you can see without focus.
 - **Captions on fields.** Every text field has a caption beside or above it that stays while you
   type; the pale text inside an empty field is only an example or a hint.
 - **Contrast.** Every built-in theme keeps its text, marked names, errors and warnings at 4.5:1

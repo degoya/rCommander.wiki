@@ -81,6 +81,7 @@ name an exported settings file carries.
 | Setting | Key | Values | Default | Description |
 | --- | --- | --- | --- | --- |
 | Alternate row colours | `appearance.alternate_rows` | On or off | On | Tints every other row of the file lists and tables, so the eye keeps its line. |
+| Outline the inactive panel's cursor | `appearance.inactive_cursor_outline` | On or off | Off | Draws a thin frame around the cursor row of the inactive panel, so it stays visible with low vision or a faint theme. The theme editor sets its colour (Outline of the inactive cursor). |
 | Shorten long file names | `appearance.name_cut` | One of At the end (`end`), In the middle (`middle`) | At the end | Where a file or folder name too long for its column is cut: at the end, or in the middle so the start and the end stay. The whole name shows in a tooltip. |
 | Tooltip delay for long names (ms) | `appearance.name_tip_delay` | A whole number from 0 to 5000 | 500 | How long the pointer rests on a shortened file or folder name before the whole name shows. 0 shows it at once. |
 | Mark hidden and system files with ! | `appearance.mark_hidden` | On or off | On | When hidden files are shown, the icon of a hidden or system file or folder is faded with a ! over it, as in Total Commander. |
@@ -330,4 +331,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a proven update only the newest copy stays, and after these days it goes too. 0 keeps it forever. **Protected.** |
 
-226 settings on 11 pages: 51 protected, 6 taking effect at the next start.
+227 settings on 11 pages: 51 protected, 6 taking effect at the next start.
