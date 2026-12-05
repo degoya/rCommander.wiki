@@ -48,7 +48,7 @@ another), and the scaffold gets:
   `src/types.rs` (the contract's shapes as plain Rust), `src/lib_tests.rs` - all of it runs with
   `cargo test` without a WebAssembly toolchain;
 - `src/guest.rs`, the translation into the contract's vocabulary, built only for `wasm32` with
-  `wit-bindgen` 0.62;
+  `wit-bindgen` 0.64;
 - `wit/rcommander.wit`, the contract; `locales/en.json`; `README.md`; `CHANGES.md`, a
   `## <version>` section per version in one to three sentences for the people who install it.
 
