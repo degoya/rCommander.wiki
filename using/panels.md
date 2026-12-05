@@ -248,12 +248,21 @@ as in Total Commander, so the same keys select and unselect a range.
 | Ctrl+click | Select or unselect the row; the rest of the selection stays |
 | Shift+click | Select the rows from the last row you clicked (or the cursor) to this one, in place of the selection before |
 | Ctrl+Shift+click | Add those rows to the selection |
+| Click the name of the file under the cursor, wait | Rename it in the list, as Shift+F6 does |
 
 The cursor goes to the row you click, and `..` is never selected. A plain click keeps the
 selection, as in Total Commander; turn on *A click clears the selection (as in Explorer)*
 (Settings, page *Folders*; off by default) to have it cleared as in the Explorer. A click on a
 selected row clears it only when you let go without dragging, so you can still drag all selected
 rows at once. A click with Ctrl or Shift never starts a drag.
+
+**Renaming with the mouse** works as in Total Commander and the Explorer: click the name of the
+file the cursor is already on, and once the time of a double-click has passed without a second
+click, its name opens for editing in the list, just as with Shift+F6. A quick double-click still
+opens the file. In the full view only the name counts, not the size or date beside it; in the
+brief view and the thumbnails the whole cell does. Moving the pointer to drag, pressing a key or
+clicking elsewhere in that moment renames nothing. Switch it off with *Clicking twice slowly on a
+name renames it* (Settings, page *Folders*; on by default).
 
 **The status line** under each panel sums the selection against the whole folder, for example
 *1.2 MiB of 40 MiB in 3 of 120 files, 0 of 8 folders*. A message too long for the room beside
