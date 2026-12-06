@@ -1,7 +1,7 @@
 # Accessibility
 
 What rCommander offers people who work without a mouse or with assistive technology, and where
-it stops. rCommander is built for the keyboard, as Total Commander is; it follows Windows' high
+it stops. rCommander is built for the keyboard; it follows Windows' high
 contrast and text size; it does **not** work with a screen reader yet.
 
 ## Keyboard
@@ -55,10 +55,9 @@ contrast and text size; it does **not** work with a screen reader yet.
 
 ## Marked files: colour only
 
-As in Total Commander, a marked file or folder is shown by the colour of its name alone, with no
-check box or sign beside it. This is a deliberate choice: rCommander is meant to work the way
-Total Commander users are used to, and it departs from the WCAG guideline that colour should not
-be the only cue. To keep marks easy to see:
+A marked file or folder is shown by the colour of its name alone, with no check box or sign
+beside it. This is a deliberate choice, and it departs from the WCAG guideline that colour should
+not be the only cue. To keep marks easy to see:
 
 - every built-in theme keeps marked names at 4.5:1 or more against the list;
 - you can choose the colour of marked names in your own theme
@@ -88,5 +87,5 @@ rCommander will take screen-reader support as soon as a released version of iced
 | Focus ring in dialogs | Yes |
 | Windows' high contrast | Yes, followed while rCommander runs |
 | Windows' text size | Yes, the whole interface scales |
-| Marks beyond colour | No, colour only, as in Total Commander |
+| Marks beyond colour | No, colour only |
 | Screen readers | Only the Windows menu bar; no accessibility tree |

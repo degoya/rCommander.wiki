@@ -139,10 +139,9 @@ other panel's folder, otherwise your home folder. The next step on the server lo
 
 ### Quick connection
 
-**Ctrl+N** connects to an SSH server that is not in the tree, as Total Commander's *New
-connection* does: *Host*, *Port (22)*, *User*, and a *Password* or a *Private key file* with its
-*Key passphrase*; **Connect** shows the server's home folder in the active panel. Unlike Total
-Commander the dialog has fields, not one URL line. Esc closes it.
+**Ctrl+N** connects to an SSH server that is not in the tree: *Host*, *Port (22)*, *User*, and a
+*Password* or a *Private key file* with its *Key passphrase*; **Connect** shows the server's home
+folder in the active panel. Esc closes it.
 
 - **Not saved** (the default), the connection lives only in memory until you close rCommander or
   disconnect it with Ctrl+Shift+F; its password is never written to the database or a log, and no
@@ -775,7 +774,7 @@ never switches the check off; it asks you once, as for an SSH host key.
 ## Editing files on a server
 
 **F4**, **Shift+F4**, **Enter** and **F3** with an external viewer work on files of SFTP, FTP and
-FTPS servers too, as in Total Commander: the file is fetched through the queue into a local copy
+FTPS servers too: the file is fetched through the queue into a local copy
 in a folder only you can read, and your editor or program opens the copy. rCommander watches it:
 
 - **When you save**, it asks *Upload the change?* - *Upload* or *Not now*, with *Upload changes

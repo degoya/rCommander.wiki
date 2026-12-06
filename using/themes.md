@@ -27,7 +27,7 @@ Built-in themes, each in a light and a dark version:
 | --- | --- |
 | **Fluent** | The default: the Windows 11 look, with your system's accent colour. |
 | **Mac** | macOS only: the Mac's greys and your accent colour (chosen by itself while the Mac look is on). |
-| **Classic** | Total Commander's look: a white list and a blue cursor. |
+| **Classic** | The classic look: a white list and a blue cursor. |
 | **High contrast** | Black and white with strong colours, for reading at a glance. |
 | **Solarized** | Ethan Schoonover's Solarized palette. |
 | **Nord** | Arctic Ice Studio's Nord palette. |

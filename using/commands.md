@@ -1,6 +1,6 @@
 # User commands and the Start menu
 
-As in Total Commander, you can give rCommander commands of your own: a program with the panel's
+You can give rCommander commands of your own: a program with the panel's
 files as parameters, a row of rCommander's commands one after the other, or another of your own
 commands. Each user command has a name `em_...`, can get a key, shows in the command palette and
 can stand in the **Start** menu, on the [button bar](button-bar) and in an
@@ -37,7 +37,7 @@ up to 512 user commands.
 
 ### The Start menu
 
-The **Start** menu sits in the menu bar after *Configuration*, as in Total Commander. At its top
+The **Start** menu sits in the menu bar after *Configuration*. At its top
 is *Change Start menu...*, below it your entries, submenus and separators. The *Start menu* tab
 edits them as a tree:
 
@@ -55,7 +55,7 @@ real submenus.
 
 ## Parameters
 
-The *Parameters* field takes Total Commander's placeholders:
+The *Parameters* field takes these placeholders:
 
 | Placeholder | Stands for |
 | --- | --- |
@@ -97,14 +97,14 @@ does not start and the status line says why.
   you look at is not the one that starts.
 - **Batch files** (`.bat`, `.cmd`) on Windows refuse a name with one of `% ^ & | < > "` and start
   nothing, because Windows would read those characters as commands.
-- A console program gets its console window, as in Total Commander.
+- A console program gets its console window.
 
 ## Keys and the palette
 
 Every user command and every Start menu entry can get a key: in the form's *Key* field, or on the
 *Shortcuts* tab of Settings, page *Keyboard*, with *Add key for a user command...* and *Add key
 for a Start menu entry...* - choose the command or entry, press *Record key*, then the key. A
-key bound to a user command keeps its `em_...` name, as in Total Commander.
+key bound to a user command keeps its `em_...` name.
 
 The command palette lists each user command as *Command: <tooltip or name>* and each Start menu
 entry as *Start: <title>*.

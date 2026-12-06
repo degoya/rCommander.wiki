@@ -9,13 +9,32 @@
 | --- | --- | --- | --- |
 | zip | yes | yes, add, delete | Including zip64. Names without the UTF-8 flag are read as code page 437 (the DOS default) unless another code page is set. |
 | 7z | yes | yes, add, delete | Solid or not. Solid archives are read as a stream: a large entry is never unpacked into memory, and unpacking many entries reads each block once, in the archive's order. |
-| tar | yes | yes; add, delete plain tar only | Plain, or compressed with gzip (`.tar.gz`, `.tgz`), xz, bzip2 or zstd. A compressed tar is not changed, as in Total Commander: unpack it and pack it anew. |
+| tar | yes | yes; add, delete plain tar only | Plain, or compressed with gzip (`.tar.gz`, `.tgz`), xz, bzip2 or zstd. A compressed tar is not changed: unpack it and pack it anew. |
 | `.gz`, `.xz`, `.bz2`, `.zst` | yes | no | A single compressed file shows as an archive with one entry. |
-| rar | no | no | Not read: the only RAR readers available are under a licence that GPL-3.0 does not allow. rar is never written. |
+| rar | yes, through an installed UnRAR | no | Read through an UnRAR program you install (see [RAR archives](#rar-archives)); rCommander includes no RAR decoder, because the available ones are under a licence GPL-3.0 does not allow. rar is never written. |
+
+### RAR archives
+
+rCommander reads RAR archives through an UnRAR program you install: on Windows WinRAR's
+`UnRAR.exe` (found by itself in `Program Files\WinRAR`), on Linux and macOS the `unrar` package
+(found on the `PATH`, on macOS also in `/opt/homebrew/bin` and `/usr/local/bin`). To use another
+copy, choose it under **Settings > Programs > UnRAR program**; the line below the field names the
+program found.
+
+With a program, Enter (or Ctrl+PgDn) opens a `.rar` like a folder, a multi-part set from its first
+part too. Browse its folders, view files with F3 or Quick View, copy them out with F5 and unpack
+with Alt+F9. RAR archives are read-only: adding to them, deleting from them and packing into them
+is refused. An archive with encrypted names or encrypted files cannot be read here; open it in
+WinRAR. A RAR archive on a server or inside another archive is not opened; copy it to your
+computer first.
+
+Without an UnRAR program, Enter opens a `.rar` with the program your system has for it, and the
+status line names the setting once per session. The file search does not look inside RAR
+archives.
 
 ## Archives in the panel
 
-- **Enter on a zip, 7z or tar file** opens it in the panel like a folder, as in Total Commander.
+- **Enter on a zip, 7z or tar file** opens it in the panel like a folder.
   Enter goes by the file name, so `.docx` or `.jar` files still open in their program; Settings,
   page *Folders*, *Enter opens archives* turns this off. **Ctrl+PgDn** opens any file whose
   content is an archive, whatever its name.
@@ -43,7 +62,7 @@
 
 ## Changing an archive
 
-As in Total Commander, files go into a zip, 7z or plain tar archive with F5 and come out of it
+Files go into a zip, 7z or plain tar archive with F5 and come out of it
 with F8:
 
 - **Adding:** open the archive in one panel (at its root or in a folder inside it) and press

@@ -26,7 +26,7 @@
   reader can read; see [Accessibility](accessibility). Settings > Appearance > *Menu bar*
   hides the bar.
 - **The button bar** under the menu bar: buttons that start programs, rCommander's commands or
-  your own, as in Total Commander. See [Button bar](button-bar); the *View* menu shows or
+  your own. See [Button bar](button-bar); the *View* menu shows or
   hides it and the other bars - the drive buttons, the command line, the status bar.
 - **The status bar** at the bottom: news such as a finished backup, and the MCP server's address.
 - **Tabs** above each panel: Ctrl+T opens the folder in a new tab, Ctrl+W closes it, Ctrl+Tab

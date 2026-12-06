@@ -10,7 +10,7 @@ Lister you work on in the main window - its keys go to the panels while the othe
 have the keyboard; asking again (Alt+F7, a new comparison) brings the window to the front. When a
 copy or move asks a question (a file exists, a file cannot be read) while one of these windows has
 the keyboard, the main window comes to the front, where the question is. *Multi-rename* keeps the main window waiting until it closes. The smaller
-dialogs are windows of their own too, as in Total Commander, and keep the main window waiting
+dialogs are windows of their own too, and keep the main window waiting
 until they close: copy, move, new folder and delete (F5 to F8), the overwrite and error
 questions and the progress window, backup, restore, export and import, properties, quick
 connect, connecting and disconnecting network drives, pack and unpack, creating checksums, split
@@ -22,7 +22,7 @@ then open over the main window.
 
 ## Find files
 
-**Alt+F7** opens *Find files*, as in Total Commander, starting in the active
+**Alt+F7** opens *Find files*, starting in the active
 panel's folder.
 
 - **General:** *Search for* - masks such as `*.txt;*.md`, exclusions after `|`, or a *Regular
@@ -74,7 +74,7 @@ panel's folder.
 
 ### Selecting duplicates
 
-**Num+** over a fed list of duplicates opens *Select duplicate files*, as in Total Commander, to
+**Num+** over a fed list of duplicates opens *Select duplicate files* to
 mark the copies you want to delete or move:
 
 - **Files** tab: a *Rule* - *By name or mask* (*Select files matching the mask*, *Unselect files
@@ -113,7 +113,7 @@ An assistant gets the same sums over [MCP](mcp) (`files_disk_usage`).
 set one in Settings, page *Programs*, *Viewer (F3)*. Lister reads the file a page at a time, so a
 file of any size opens at once.
 
-Each Lister is a window of its own, titled *Lister - [path]*, as in Total Commander: open several
+Each Lister is a window of its own, titled *Lister - [path]*: open several
 side by side, move one behind the main window, work on in the panels beside it. A new Lister opens
 where the last one is or was. **Esc**, **F10** or the window's X close that Lister only. With
 *Large dialogs in windows of their own* off, Lister covers the main window instead, one over the
@@ -199,7 +199,7 @@ other, and Esc closes the top one.
 - **Markdown** (`.md`, `.markdown`) shows as a preview: headings, emphasis, lists, quotes, code
   blocks and `inline code` in a monospaced font - the viewer's when it is one, else the
   theme's - tables and links, light and dark as the window is. **5** switches
-  between the preview and the text, as Total Commander's 5 does for HTML; 1 to 4, a search or an
+  between the preview and the text; 1 to 4, a search or an
   encoding key show the text. Settings, page *Appearance*, *Show Markdown files as a preview* off
   opens such files as text, and 5 still shows the preview.
   - A code block tagged with a common language - ` ```rust `, ` ```json `, ` ```yaml `,
@@ -238,7 +238,7 @@ Appearance sets the wait (300 by default, 0 for none).
 
 ## Multi-rename
 
-**Ctrl+M** opens Total Commander's multi-rename tool on the selected files, or on the file under
+**Ctrl+M** opens the multi-rename tool on the selected files, or on the file under
 the cursor. It renames nothing until you press *Start*; Escape closes it without a change.
 
 - **Rename mask** (Alt+N) and **Extension** (Alt+X) take the placeholders below; the buttons
@@ -262,7 +262,7 @@ the cursor. It renames nothing until you press *Start*; Escape closes it without
 - **Write a log** (Alt+L) writes each `old → new` pair carried out to a file you name (or pick
   with **Browse...**).
 - **Undo** (Alt+U) reverses the last multi-rename; pressed again, the step before it, and so on.
-- **More...** (Alt+M, or Shift+F10) has, as Total Commander's menu of the dialog:
+- **More...** (Alt+M, or Shift+F10) has:
   - *Names from file...* and *Names from clipboard*: the n-th line becomes the n-th file's new
     name (UTF-8, UTF-16 or ANSI; at most 10,000 names, 1 MiB). The masks are locked meanwhile -
     *Masks again* gives them back -, every name is checked like any new name, and a file without
@@ -276,7 +276,7 @@ the cursor. It renames nothing until you press *Start*; Escape closes it without
 An AI assistant can do the same over [MCP](mcp): preview, run, undo, and keep
 presets.
 
-Placeholders, as in Total Commander (upper and lower case matter):
+Placeholders (upper and lower case matter):
 
 | Placeholder | Stands for |
 | --- | --- |
@@ -308,7 +308,7 @@ Placeholders, as in Total Commander (upper and lower case matter):
 
 The ranges work on `[E]`, `[A]`, `[P]` and `[G]` too, and after `_` on `[B...]`. `[T...]` and
 `[I]` carry from the name mask into the extension mask. Anything else in brackets is an error that
-names its position - also Total Commander's `[T4]` (EXIF time) and plugin fields, which rCommander
+names its position - also `[T4]` (EXIF time) and plugin fields, which rCommander
 does not have.
 
 - **Preview first:** every new name, and every conflict - two entries getting the same name, a
@@ -355,7 +355,7 @@ before. An assistant asks for the same over MCP (`files_compare` with `mode` `st
 
 ### Editing in the compare window
 
-As in Total Commander, the compare window can change the files - line by line:
+The compare window can change the files - line by line:
 
 | Key | Action |
 | --- | --- |
@@ -450,5 +450,4 @@ be there; with a `.crc` file the result is checked, and a file that does not mat
 
 Checksums, split and combine run as jobs of the background queue: pause, background and cancel as
 for a copy. A cancelled split or combine removes what it had written; nothing is ever
-overwritten. Total Commander has no keys for these four - it reaches them through its *Files*
-menu; rCommander has no menu bar yet, so they sit on Ctrl+Shift+F9 to F12.
+overwritten. The four sit on Ctrl+Shift+F9 to F12.

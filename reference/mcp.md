@@ -118,7 +118,7 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
 | `set_cursor` | read | Puts a panel's cursor on an entry, by position or name. |
 | `toggle_selection` | read | Selects or unselects entries by name. |
 | `panel_select` | read | Changes the whole selection: all, none, invert, by the extension under the cursor, or restore the selection of the last file operation. |
-| `panel_select_by_mask` / `panel_deselect_by_mask` | read | Selects / unselects the files a Total Commander mask matches (`*.txt;*.md|draft*`; a trailing `\` for folders), as Num `+` and Num `-` do. |
+| `panel_select_by_mask` / `panel_deselect_by_mask` | read | Selects / unselects the files a mask matches (`*.txt;*.md|draft*`; a trailing `\` for folders), as Num `+` and Num `-` do. |
 | `panel_select_differences` | read | Compares the files of the two panels' folders as Shift+F2 does and selects in each panel the files the other side lacks, has older or has in another size; `by_content` compares the bytes too. |
 | `panel_sort` | read | Sorts by name, extension, size, date, created, accessed or comment (the `descript.ion` comment, by name until the panel shows comments); the same key again turns the order around. |
 | `panel_set_view` | read | Full view (columns), brief view (names only), thumbnails, a column set of your own (`custom` with `set` from `column_sets_list`) or the comments view (name, extension, comment). |
@@ -136,11 +136,11 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
 | `panel_save_selection` | read | Keeps a panel's selection in memory; `panel_select` with `restore` (Num /) brings it back. |
 | `panel_selection_from_file` / `panel_selection_from_text` | read | Selects the entries a text file on this machine (UTF-8, UTF-16 or ANSI) or a text names, one per line; the selection grows and the names the panel does not list are counted. |
 | `panel_selection_to_file` | write | Writes the names of a panel's selection to a new text file, one per line (UTF-8); never over an existing file. |
-| `panel_load_list` | read | Shows the paths of a list file in a panel as a flat view, as Total Commander's LOADLIST; paths that are not there are skipped and counted. |
+| `panel_load_list` | read | Shows the paths of a list file in a panel as a flat view; paths that are not there are skipped and counted. |
 | `panel_filter` | read | Filters a panel as Ctrl+S does (`*.txt`, `t?do*`; a text without wildcards matches any part of a name); without a pattern every entry shows again. Selected entries the filter hides are unselected. |
-| `panel_branch_view` | read | Total Commander's branch view (Ctrl+B): every file below the panel's folder, or below its selected folders, in one flat list; again leaves it. |
+| `panel_branch_view` | read | The branch view (Ctrl+B): every file below the panel's folder, or below its selected folders, in one flat list; again leaves it. |
 | `panel_feed_paths` | read | Shows given files and folders, such as search hits, flat in a panel, as the find-files dialog's *Feed to listbox* does (100,000 at most); with `groups` a duplicate search's result. |
-| `panel_select_duplicates` | read | Total Commander's *Select duplicate files* (Num+ over a duplicate result): selects by mask, by date or size within each group, or by folder, and can leave one file per group. |
+| `panel_select_duplicates` | read | *Select duplicate files* (Num+ over a duplicate result): selects by mask, by date or size within each group, or by folder, and can leave one file per group. |
 | `panel_swap` | read | Swaps the two panels' folders (Ctrl+U), or with `with_tabs` their whole tab rows (Ctrl+Shift+U). |
 | `panel_transfer` | read | Shows the folder under one panel's cursor, or its own folder, in the left or right panel (Ctrl+Left, Ctrl+Right). |
 
@@ -191,7 +191,7 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 | `dirs_compare` | read | Compares two folder trees as *Synchronize dirs* does and proposes per row what to copy or delete; changes nothing. |
 | `dirs_sync_apply` | write | Runs a synchronization as copy and delete jobs of the queue. It compares again, starts from the proposal (or from nothing) and sets actions by row path (`sync_row_not_found`). Without `allow_deletes` nothing is deleted, without `overwrite` existing targets are skipped; either makes the call **destructive** (confirmation code). |
 | `files_checksum` | read | CRC32, MD5, SHA-1, SHA-256, SHA-512 or BLAKE3 of one or more files. |
-| `files_checksum_create` | write | Writes checksum files as Total Commander does (`.md5`, `.sha`, `.sha256`, `.sha512`, `.blake3`, `.sfv`), one for all or one per file; `sha256sum -c` reads them. Never overwrites. |
+| `files_checksum_create` | write | Writes checksum files (`.md5`, `.sha`, `.sha256`, `.sha512`, `.blake3`, `.sfv`), one for all or one per file; `sha256sum -c` reads them. Never overwrites. |
 | `files_checksum_verify` | read | Checks the files a checksum file lists: ok, mismatch, missing, unreadable per line. |
 | `files_split` | write | Splits a file into parts `name.001`, `name.002`, ... with Total Commander's `.crc` file. Never overwrites; a cancelled run removes its parts. |
 | `files_combine` | write | Puts the parts back together and checks size and CRC; with a part missing nothing is written. |
@@ -200,8 +200,8 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 | `files_dir_size` | read | Occupied space of files and folders: bytes, files, folders, hard links counted once. |
 | `files_set_attributes` | write | Changes read-only, hidden, system, archive, the Unix mode (at most 775: no set-uid, set-gid, sticky or everyone-writable bit) and the times of entries, optionally down their folders. A mode the group may write (g+w) asks first. |
 | `files_create_link` | write | Creates a `.lnk` shortcut (Windows), a symbolic link, a hard link or a junction; never replaces an entry. |
-| `files_set_comment` | write | Sets or removes an entry's comment in its folder's `descript.ion`, compatible with Total Commander. Only that comment's line changes and the file keeps its encoding; a comment with a character the encoding lacks is refused with `comment_not_encodable`. |
-| `multi_rename_preview` | read | Total Commander's multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, `[T2]`, `[B0]`, ...), case, search and replace, counter, a list of new names (`new_names`) and the clipboard's text for `[X]`; per entry the new name, the kind of change and any conflict. |
+| `files_set_comment` | write | Sets or removes an entry's comment in its folder's `descript.ion`. Only that comment's line changes and the file keeps its encoding; a comment with a character the encoding lacks is refused with `comment_not_encodable`. |
+| `multi_rename_preview` | read | A multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, `[T2]`, `[B0]`, ...), case, search and replace, counter, a list of new names (`new_names`) and the clipboard's text for `[X]`; per entry the new name, the kind of change and any conflict. |
 | `multi_rename_apply` | write | Renames by the same rule as a background job, logged for undo. The plan is made again from the folder as it is; with any conflict nothing is renamed (`rename_plan_conflicts`). Swaps and rings go through temporary names; nothing is ever overwritten. |
 | `multi_rename_undo` | write | Reverses the latest multi-rename as far as it got, also one cancelled or broken off by a crash; refused as a whole when an entry changed since (`rename_undo_mismatch`). |
 | `multi_rename_preset_list` | read | The saved multi-rename presets by name, each with its rule, and the rule last used. |
@@ -252,7 +252,7 @@ login needs a secret answers `vault_locked` and opens no dialog.
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `ops_copy` | write | Copies files and folders into a folder as a background job. Existing targets follow `on_conflict`; overwriting needs a confirmation code. `rename_mask` renames every entry by Total Commander's copy mask (`*.bak`, `?`, `*`); two entries on one name are refused before anything runs. |
+| `ops_copy` | write | Copies files and folders into a folder as a background job. Existing targets follow `on_conflict`; overwriting needs a confirmation code. `rename_mask` renames every entry by a mask (`*.bak`, `?`, `*`); two entries on one name are refused before anything runs. |
 | `ops_move` | write | Moves files and folders the same way: renamed in place on the same drive, otherwise copied and then removed; `rename_mask` as for `ops_copy`. |
 | `ops_delete` | destructive | Deletes into the recycle bin, or permanently with `permanent=true`. Always needs a confirmation code. |
 | `ops_mkdir` | write | Creates a folder and its missing parents. |

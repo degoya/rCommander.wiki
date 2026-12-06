@@ -1,6 +1,6 @@
 # Button bar
 
-The button bar sits under the menu bar, as in Total Commander: one click starts a program with
+The button bar sits under the menu bar: one click starts a program with
 the files of the panel, runs one of rCommander's commands or one of your own commands, or opens a
 sub-bar of further buttons as a menu. A second, vertical bar can stand between the two panels.
 rCommander starts with the bar *Default*: Reread, Brief and Full view, Invert selection, Pack,
@@ -12,7 +12,7 @@ Unpack, Find files, Quick View, Multi-rename, Synchronize folders and the termin
 
 - **A click** runs the button for the active panel. A button with `▾` opens its sub-bar as a menu
   under it; a click on a row of the menu runs that button, a click beside the menu closes it.
-- **Icons and tooltips**: as in Total Commander, each button shows an icon at the size Settings >
+- **Icons and tooltips**: each button shows an icon at the size Settings >
   *Appearance* gives (see [Size and look](#size-and-look)) - its own symbol (a file, or one of rCommander's
   [own symbols](#choosing-a-symbol)), else a user command's symbol, else for rCommander's
   commands the matching icon (Reread, Brief, Full, Pack, Unpack, Find files, Quick View and
@@ -51,7 +51,7 @@ Escape go back from it, Escape closes the menu.
 ## Dropping files on a button
 
 Drop files from a panel or from the Explorer on a button that starts a program, and the program
-gets them after its own parameters, one argument each - the way Total Commander does. Only local
+gets them after its own parameters, one argument each. Only local
 files go: an entry on a server or inside an archive is left out, and the status line says so. A
 button that runs rCommander's commands takes no files.
 
@@ -68,7 +68,7 @@ open the button bars window:
 - **Name** of the bar, and its **items** in a list: *Add button*, *Add separator*, *Remove*, and
   **Ctrl+Up** and **Ctrl+Down** move the item at the cursor.
 - **The form of a button**: whether it runs a command or opens a sub-bar. A command is what a
-  user command holds - a program with Total Commander's parameters such as `%P%N` or `%S`
+  user command holds - a program with parameters such as `%P%N` or `%S`
   (*Browse...* chooses one), its start folder, its window and *Run as administrator*; or
   rCommander's commands by name, such as `cm_SrcFull` or `view_brief`; or one of your own
   commands `em_...`. A sub-bar is another of your bars.
@@ -86,11 +86,11 @@ Sub-bars nest at most four levels deep, and none may open a bar above it; rComma
 
 ### Choosing a symbol
 
-rCommander brings its own collection of symbols for buttons and user commands, as Total Commander
-brings `WCMICONS.DLL`: 467 symbols in nine categories (files and folders, editing, tools, network
-and servers, development, media, system, arrows, status), drawn in the colour of the theme's text
-in light and dark alike. **Choose symbol...** beside *Browse...* - in this window and in the form
-of a [user command](commands#user-commands) - opens them in place of the form:
+rCommander brings its own collection of symbols for buttons and user commands: 467 symbols in nine
+categories (files and folders, editing, tools, network and servers, development, media, system,
+arrows, status), drawn in the colour of the theme's text in light and dark alike. **Choose
+symbol...** beside *Browse...* - in this window and in the form of a [user
+command](commands#user-commands) - opens them in place of the form:
 
 - **Search** by a symbol's name or an English word for it (*folder*, *trash*, *terminal*,
   *upload*); the grid narrows as you type.
@@ -120,14 +120,13 @@ import.
 
 ## Showing and hiding the bars
 
-The *View* menu shows or hides each bar of the window, as Total Commander's layout settings do:
-the button bar, the vertical button bar, the drive buttons, the command line, the status bar and
-the function-key bar. The bar's own menu hides it too. The command palette (Ctrl+Shift+P) has
-*Show/hide the button bar* and *Show/hide the vertical button bar*; like Total Commander they
-have no key of their own. Total Commander's `cm_VisButtonBar` and `cm_VisButtonBar2` do the same
-in a button or a [user command](commands#user-commands), which can be given a key on the
-Shortcuts tab. The same switches are in Settings > *Appearance* > *Window*, with which bar each
-place shows and the size and look of the buttons:
+The *View* menu shows or hides each bar of the window: the button bar, the vertical button bar,
+the drive buttons, the command line, the status bar and the function-key bar. The bar's own menu
+hides it too. The command palette (Ctrl+Shift+P) has *Show/hide the button bar* and *Show/hide the
+vertical button bar*; they have no key of their own. Total Commander's `cm_VisButtonBar` and
+`cm_VisButtonBar2` do the same in a button or a [user command](commands#user-commands), which can
+be given a key on the Shortcuts tab. The same switches are in Settings > *Appearance* > *Window*,
+with which bar each place shows and the size and look of the buttons:
 
 | Setting | Default |
 | --- | --- |
@@ -142,10 +141,9 @@ place shows and the size and look of the buttons:
 ### Size and look
 
 The symbol size, the room around the symbols and the flat look apply to both bars at once and
-change them at once, without a restart. As in Total Commander's *Change button bar* dialog, the
-symbol and the button have separate sizes: the button is the symbol plus the room on each side.
-Flat buttons have no frame and no fill; the button under the pointer and the one the keyboard is
-on still show theirs. Total Commander has no space between buttons, and neither has rCommander -
+change them at once, without a restart. The symbol and the button have separate sizes: the button
+is the symbol plus the room on each side. Flat buttons have no frame and no fill; the button under
+the pointer and the one the keyboard is on still show theirs. There is no space between buttons -
 a separator in the bar is the gap. On Windows a program's or a library's icon is read at the
 chosen size, so 40 or 48 pixels stay as sharp as 16 or 32; an icon of the collection is drawn at
 any size.

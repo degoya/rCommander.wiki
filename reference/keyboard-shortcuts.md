@@ -5,11 +5,7 @@
 > registry; do not edit by hand. It cannot drift from what the program does: the same data is the
 > program's keymap.
 
-rCommander replaces Total Commander (TC) for its owner, so its default keys are **Total
-Commander 11's**. The keys rCommander has of its own, the ones that do something else than in TC
-and the TC keys it leaves free are listed with their reasons under
-[Total Commander](#total-commander). **Ctrl+Shift+P** opens the command palette: every action by
-name, also the ones without a key.
+**Ctrl+Shift+P** opens the command palette: every action by name, also the ones without a key.
 
 These are the standard keys. **Settings > Keyboard > Shortcuts** changes, adds or removes any of
 them; the menus, the context menus and the command palette then show your keys.
@@ -263,7 +259,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `panel.open_terminal_here` | Command palette: *Terminal in the panel's folder* | Start a shell of the default profile in a panel's folder, shown by that panel or the other one |
 | `panel.set_cursor` | The arrow keys and the quick search (Ctrl+Alt+letters) put the cursor (`panel.move_cursor`) | Put a panel's cursor on an entry, by index or name |
 | `panel.show_files` | Ctrl+Ö in the terminal shows the files again (`panel.toggle_terminal`) | Show a panel's files instead of its terminal; the shell keeps running |
-| `panel.thumbnail_zoom` | Ctrl and the mouse wheel over the thumbnails view (Ctrl+Shift+F1) zoom its tiles; Total Commander has no key for it either (`panel.set_view`) | Make the thumbnails' tiles a step larger or smaller (64 to 512 pixels); writes thumbnails.size |
+| `panel.thumbnail_zoom` | Ctrl and the mouse wheel over the thumbnails view (Ctrl+Shift+F1) zoom its tiles (`panel.set_view`) | Make the thumbnails' tiles a step larger or smaller (64 to 512 pixels); writes thumbnails.size |
 | `panel.toggle_auto_columns` | Command palette: *Switch the automatic column sets on or off* | Switch the automatic column sets by folder mask on or off; the choice is stored |
 | `panel.toggle_hidden` | Command palette: *Show or hide hidden files* | Show or hide hidden and system entries in both panels; the choice is kept |
 | `panel.toggle_selection` | Insert and Space select by the cursor; MCP names the entries (`panel.toggle_cursor_selection`) | Select or deselect entries of a panel by name |
@@ -401,10 +397,10 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `remote_edit.skip` | Asked: Not now, Cancel or Later in the questions about a saved server file | Leave a server file's change in its copy for now (Not now, Cancel, Later) |
 | `remote_edit.upload` | Asked: Upload, Overwrite, Upload as copy or Overwrite in place in the questions about a saved server file; Upload now in the list of server files being edited | Upload a server file's copy: checked first, over the server's file, as a copy beside it or in place |
 | `remote_edit.window` | Command palette: *Server files being edited* | Open the list of server files being edited |
-| `filters.delete` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | Delete a saved file filter by its name |
-| `filters.list` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | The saved file filters (Ctrl+F12), each a name and a mask |
-| `filters.rename` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | Give a saved file filter another name |
-| `filters.save` | No key: the saved file filters are kept and listed over MCP for now; the Ctrl+F12 prompt takes a mask, its list of saved filters is still to come (RC-100-92) | Save a file filter's mask under a name, replacing one of the same name |
+| `filters.delete` | Delete beside the saved filters in the Ctrl+F12 dialog, on the filter chosen in the list (`panel.file_filter`) | Delete a saved file filter by its name |
+| `filters.list` | The Ctrl+F12 dialog lists the saved filters; a click or the arrows take one into the fields, a double click shows its files (`panel.file_filter`) | The saved file filters (Ctrl+F12), each a name and a mask |
+| `filters.rename` | Rename beside the saved filters in the Ctrl+F12 dialog: the chosen filter takes the name typed (`panel.file_filter`) | Give a saved file filter another name |
+| `filters.save` | Save beside the saved filters in the Ctrl+F12 dialog, or Enter in its name field: the mask under the name typed (`panel.file_filter`) | Save a file filter's mask under a name, replacing one of the same name |
 | `panel.load_list` | Commands > Load list file...: the system's open dialog asks for the file | Show the paths of a list file in a panel as a flat view, missing ones skipped and counted |
 | `panel.save_selection` | Command palette: *Save the selection* | Keep the panel's selection in memory; panel.restore_selection (Num /) brings it back |
 | `panel.selection_from_file` | Mark > Load selection from file...: the system's open dialog asks for the file | Select the entries a text file names, one per line (UTF-8, UTF-16 or ANSI); missing names are counted |
@@ -421,59 +417,14 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `button_bar.run` | A click on a button, or Enter on it after Alt+Shift+F11 or Alt+Shift+F12; files dropped on a program's button (`button_bar.focus`) | Run a button of a bar for a panel: its program, internal rows or own command; files dropped on a program's button follow its parameters |
 | `button_bar.save` | Save in the button bars' window; a button's menu (right click or Shift+F10 on it) deletes it; Shift and a drop of a file on a bar adds one (`button_bar.manager`) | Save a button bar: its name and buttons, each a command or a sub-bar, or a separator |
 | `view.toggle_bar` | Command palette: a row per bar of the window, such as Show/hide the button bar - also the View menu | Show or hide a bar of the window: the button bar, the vertical one, the drive bar, the command line, the status bar or the function-key bar |
-| `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels (Total Commander's cm_VisButtonBar) |
-| `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels (Total Commander's cm_VisButtonBar2) |
+| `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels |
+| `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels |
 
-328 commands: 64 with a key, 28 in the command palette, 170 in a dialog, 11 asked by the window, 40 shown by it, 15 without a way in, each for the reason it gives.
-
-## Total Commander
-
-Every other key above does what it does in Total Commander 11, as far as TC's own
-documentation records its keys (its `KEYBOARD.TXT` ships only inside its installer).
-The table is `crates/rc-engine/keymap/tc.json`; a test holds it against the keymap.
-
-### rCommander's own keys
-
-| Key | Why |
-| --- | --- |
-| Ctrl+Ö / Ctrl+; | The terminal toggle on the key right of L, wherever the layout puts it: Ctrl+Ö on a German keyboard as in VS Code (owner 2026-10-17), Ctrl+; on a US one, Ctrl+Ñ on a Spanish one (owner 2026-10-29); Total Commander has no terminal panel |
-| Ctrl+^ / Ctrl+\` | The toggle also on the key left of 1, wherever the layout puts it: Ctrl+\` on a US keyboard as in VS Code, Ctrl+² on a French AZERTY one, where the key right of L is M and Ctrl+M stays Multi-Rename (owner 2026-10-29), Ctrl+^ on a German one, Ctrl+º on a Spanish one |
-| Ctrl+Shift+Ö / Ctrl+Shift+; | A new terminal with a shell choice, on the toggle's key |
-| Ctrl+Shift+^ / Ctrl+Shift+\` | A new terminal with a shell choice on the key left of 1 too |
-| Ctrl+Ä / Ctrl+' | The active terminal over the whole window width and back, on the key beside the toggle's: Ctrl+Ä on a German keyboard (owner 2026-10-18), Ctrl+' on a US one |
-| Ctrl+Shift+C | Copies the full paths of the selection; TC has the command (cm_CopyFullNamesToClip) without a default key |
-| Ctrl+Shift+P | The command palette, as VS Code: every command by name, also the ones without a key |
-| Ctrl+Shift+L | The disk-usage window (RC-100-98): folders by size with their share, as ncdu and TreeSize show them; Total Commander has no such window |
-
-### Keys that do more or something else than in TC
-
-| Key | TC | Why |
-| --- | --- | --- |
-| Ctrl+F | Connect to an FTP server | The connection manager keeps SSH, SFTP and FTP servers in one tree |
-| Ctrl+Shift+F | Disconnect from the FTP server | Closes whatever connection the active panel shows, SSH or FTP |
-| Ctrl+Shift+F5 | Create a shortcut (.lnk) | The dialog also makes symbolic links, hard links and junctions; .lnk stays the default |
-| Ctrl+Shift+A | List of the open tabs | While the panel shows its terminal it lists the terminal's sessions instead, and it works from inside a terminal too (RC-080-16) |
-| Ctrl+Shift+W | Close all tabs | The workspaces window (RC-100-68, owner 2026-11-01): both panels' tabs, views and terminals called up at once; closing all tabs is in the tab menu, the menu Commands and the command palette, without a key of its own (owner 2026-11-07, RC-100-92) |
-| Ctrl+Shift+Q | Quick View window | The queue window (RC-010-14): Ctrl+Q shows the Quick View in the other panel, and a separate Quick View window is not planned |
-| F10 | The menu bar | RCommander opens its menu bar with Alt, so F10 closes the open dialog as Escape does and quits without one (owner 2026-10-18, RC-080-17); the setting keys.f10 narrows or switches it off |
-
-### TC keys left free
-
-| Key | TC | Why |
-| --- | --- | --- |
-| Ctrl+F7 | Unsorted | Not planned yet (later) |
-| Ctrl+F9 | Print the file list | Out of scope (never) |
-| Shift+Alt+F7 | Find files in a separate process | The find dialog searches in the background already |
-| Alt+F11 | Breadcrumb bar of the left panel | Keyboard access to the path bar is not planned yet (later) |
-| Alt+F12 | Breadcrumb bar of the right panel | Keyboard access to the path bar is not planned yet (later) |
-| Ctrl+Shift+M | FTP transfer mode | Not planned yet (later) |
-| F9 | The menu above the active panel | RCommander's menu bar has no menu per panel; Alt opens the menu bar, the command palette (Ctrl+Shift+P) and the context menu (Shift+F10) reach the rest |
-| F1 | Help | The help is the wiki; no in-app help yet |
+328 commands: 64 with a key, 28 in the command palette, 174 in a dialog, 11 asked by the window, 40 shown by it, 11 without a way in, each for the reason it gives.
 
 ## Keys inside the window's parts
 
 These keys belong to a part of the window while it has the keyboard; they are not in the keymap.
-Total Commander's keys where it has them; *rC* marks rCommander's own.
 
 ### Command palette (Ctrl+Shift+P)
 
@@ -505,7 +456,7 @@ Total Commander's keys where it has them; *rC* marks rCommander's own.
 | Esc (while folder sizes are counted) | Stop counting |
 | Tab / Shift+Tab (in a dialog) | Next / previous text field of any dialog, such as the master password and its repeat |
 | Enter (in the settings) | OK |
-| F10 (in any dialog) | *rC* What Esc does there; without a dialog F10 quits (setting `keys.f10`) |
+| F10 (in any dialog) | What Esc does there; without a dialog F10 quits (setting `keys.f10`) |
 | Alt+underlined letter (in a dialog) | The button or checkbox with that letter; the text field, pick list or option group after the caption with it gets the keyboard; the letter alone while a button or checkbox has the focus ring (underlined while Alt is held, or always: `keys.underline_access_keys`) |
 
 ### Menus and lists
@@ -517,9 +468,9 @@ The context menus, the drive menu and the lists of the tabs work as Windows menu
 | Shift+F10, Menu key | The context menu: of the selection or the file under the cursor in the file list; of the drive under the cursor in the drive menu (Alt+F1, Alt+F2); of the tab under the cursor in the list of tabs |
 | Up / Down, Home / End, Enter or Space, Esc | Choose an entry, take it, close the menu |
 | A letter | Take the one entry starting with it; with several, go to the next of them |
-| Ctrl+Shift+A | The list of the panel's tabs, all of them, also those behind `»` (TC); while the panel shows its terminal, the list of the terminal's sessions, from inside the terminal too (*rC*) |
+| Ctrl+Shift+A | The list of the panel's tabs, all of them, also those behind `»`; while the panel shows its terminal, the list of the terminal's sessions, from inside the terminal too |
 | Del (in the list of tabs or of sessions) | Close the tab or the session under the cursor |
-| Ctrl+Up, Ctrl+Down (in the list of tabs) | Move the tab under the cursor one place left or right in its row (*rC*) |
+| Ctrl+Up, Ctrl+Down (in the list of tabs) | Move the tab under the cursor one place left or right in its row |
 
 The drive menu lists every drive, also those behind the drive bar's `»`.
 
@@ -528,21 +479,21 @@ The drive menu lists every drive, also those behind the drive bar's `»`.
 | Key | Action |
 | --- | --- |
 | 1 / 2 / 3 / 4 | Text / binary / hex / image |
-| 5 | A Markdown file: preview or text (TC's 5 shows HTML formatted) |
-| 7 | A viewer plugin's document: its next view - coloured text, tree, ... (*rC*) |
+| 5 | A Markdown file: preview or text |
+| 7 | A viewer plugin's document: its next view - coloured text, tree, ... |
 | A / 6 / 8 | Windows-1252 / UTF-16 LE / UTF-8 |
-| E | Next encoding (*rC*) |
+| E | Next encoding |
 | W | Wrap lines on or off |
-| T | Tab width 8, 4 or 2 (*rC*) |
+| T | Tab width 8, 4 or 2 |
 | N / P | Next / previous file of the panel |
 | F2 | Read the file again |
 | F7, Ctrl+F | Search text (with or without case) or hex bytes |
 | F3 / Shift+F3 | Find next / previous |
-| Ctrl+G | Go to an offset (*rC*) |
+| Ctrl+G | Go to an offset |
 | Ctrl+C, Ctrl+A | Copy the selected text, select all - also in the Markdown preview |
 | Num `+` / Num `-` (also `+`, `=` / `-`) | Zoom an image in / out |
-| Ctrl+`+` / Ctrl+`-` (also Ctrl+Num `+` / Ctrl+Num `-`, Ctrl+`=`), Ctrl+wheel | Text a step larger / smaller, 6 to 72 pt; an image zooms (*rC*) |
-| Ctrl+0 | Text back to the viewer font size; an image fits the window (*rC*) |
+| Ctrl+`+` / Ctrl+`-` (also Ctrl+Num `+` / Ctrl+Num `-`, Ctrl+`=`), Ctrl+wheel | Text a step larger / smaller, 6 to 72 pt; an image zooms |
+| Ctrl+0 | Text back to the viewer font size; an image fits the window |
 | F | Image fit to the window or at 100 % |
 | R / Shift+R | Turn the image right / left |
 | Right / Left (tree) | Unfold a node or step to its first child / fold it or step to its parent, as in the Explorer |
@@ -594,13 +545,13 @@ progress window sends the running job to the background, where the queue window 
 | Tab / Shift+Tab | Through the fields |
 | Enter / Alt+U / Esc | Start / undo the last multi-rename / close |
 | F5 | Next step: the new names become the old ones, the rule goes back to <Default> |
-| Alt+M, Shift+F10 | More...: names from a file or the clipboard, edit names, next step (*rC*: F10 closes the dialog) |
+| Alt+M, Shift+F10 | More...: names from a file or the clipboard, edit names, next step (F10 closes the dialog) |
 
 ### Compare by content (Ctrl+Shift+F3) and synchronize (Alt+Shift+F2)
 
 | Key | Action |
 | --- | --- |
-| Alt+Down / Alt+Up | Next / previous difference (compare; *rC*, as WinMerge) |
+| Alt+Down / Alt+Up | Next / previous difference (compare) |
 | Enter | Compare the folders (synchronize) |
 | Space, click | Change the action of a row (synchronize) |
 | F3, double click | Compare a pair of files by content (synchronize) |
@@ -633,8 +584,8 @@ menu, beside the rows or on `..` the folder's menu.
 
 In a file list a click puts the cursor on the row, Ctrl+click selects or deselects it,
 Shift+click selects the rows from the last clicked one to it in place of the selection,
-Ctrl+Shift+click adds them; `..` is never selected. A plain click keeps the selection, as in
-Total Commander, unless *A click clears the selection* is on (Settings, page *Folders*).
+Ctrl+Shift+click adds them; `..` is never selected. A plain click keeps the selection, unless
+*A click clears the selection* is on (Settings, page *Folders*).
 
 ### Planned keys
 

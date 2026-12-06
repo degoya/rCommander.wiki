@@ -73,6 +73,10 @@ What runs while rCommander restarts ends with it: terminals and their programs, 
 A version whose install failed is never installed by itself again; you can still install it by
 hand.
 
+Only the portable package installs updates by itself. Where rCommander cannot tell how it was
+installed, or a package manager installed it, the setting shows its reason in place of the
+choices and cannot be changed.
+
 ## Afterwards
 
 After a proven update only the newest database copy stays, and after *Days to keep the database
