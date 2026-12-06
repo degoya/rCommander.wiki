@@ -54,8 +54,9 @@
   checkbox has the frame. This holds in the file operation dialogs and questions, the progress
   and queue windows, properties, pack and unpack, checksums, find files, compare and synchronize,
   the database dialogs, the connection manager and its imports, the login-script editor, quick
-  connect, network drives, the hotlist editor and the settings - also on the Shortcuts tab, where
-  every key goes to the recording while one is recorded. The main button (Enter) and Cancel
+  connect, network drives, the hotlist editor and the settings - every row of the settings pages
+  too (a long page such as *Folders* has more rows than letters, so its last rows have none), and
+  on the Shortcuts tab, where every key goes to the recording while one is recorded. The main button (Enter) and Cancel
   (Escape) have no letter. Settings > Keyboard keeps the underline always visible. The question
   of an AI agent (MCP) starts on Deny, and only a click allows a call.
 

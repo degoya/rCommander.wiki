@@ -191,8 +191,11 @@ secret is never shown again (*Stored - type to replace it*), and *Remove the sto
   refuses to store a secret with the old one and asks you to unlock again, instead of losing it.
 - **Removing the last secret** offers to remove the vault and its master password; then nothing
   asks again.
-- **Changing the master password** re-encrypts every stored secret in one step and leaves no old
-  encrypted value in the database file. Older backups keep the old password.
+- **Changing the master password**: Settings, page *Vault*, *Change master password...* (or the
+  command palette's *Change the master password*), offered once a master password is set. Type
+  the current password and the new one twice (at least 8 characters). It re-encrypts every
+  stored secret in one step and leaves no old encrypted value in the database file; the status
+  line confirms it. Backups made before the change still open only with the old password.
 - **How it is kept:** the master password is never stored; a key is derived from it (Argon2id)
   and each secret is encrypted on its own (XChaCha20-Poly1305), bound to its row, so a value moved
   to another connection does not open. After three wrong passwords each try waits longer. A
@@ -234,6 +237,11 @@ answering*, *no licence*, *failed*).
 - **AI assistants** can list the sources and search one (titles, users, addresses), never map a
   secret or read one; a connection with a mapping changes its server, port, kind or user only in
   the window.
+- **One-time code from a password manager**: for an SSH connection, *One-time code from* beside
+  the seed field picks a password-manager entry the same way. At each login the password manager
+  makes the current code; its seed never reaches rCommander. A mapped entry comes before a seed
+  typed into the connection. Only password-manager plugins are offered, not the Windows
+  Credential Manager. Without a licence the plugin answers *no licence* and the login says so.
 
 **PAM systems that lend a secret.** Systems for privileged access lend a password for one
 session instead of handing it out, and often change it afterwards. A secret source that lends
@@ -447,7 +455,8 @@ the current code; the other questions are answered as before. Without a seed the
 unanswered, as before. *Answer one-time code questions at the SSH login* (Settings, on by
 default) switches it off. A server that asks for the code only after the login gets it from a
 login script's *Send one-time code* step. The seed and the codes never appear in logs or MCP
-answers; an assistant only sees that a connection has a seed.
+answers; an assistant only sees that a connection has a seed. With a password-manager plugin
+installed, the code can come from its entry instead (see *Secret source* above).
 
 The server's host key is checked before any secret is read, and the log names the method that
 got in, never a secret. When a stored secret is needed and the vault is locked, the window asks

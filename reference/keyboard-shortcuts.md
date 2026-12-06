@@ -283,7 +283,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `panel.select_duplicates` | Feed to listbox of a duplicate result, then Num+ in the panel opens Select duplicate files (`files.find_dialog`) | Select files of a duplicate search result in a panel by mask, date, size or folder, leaving one per group if asked |
 | `secrets.checkout_reason` | The connection's form: Secret source, Checkout reason, Set (`connections.manager`) | The reason a PAM system is given when the connection's next login checks out its secret |
 | `secrets.import_key` | The connection's form: a key file (`connections.manager`) | Take a private key file (OpenSSH, PEM, PKCS#8, PuTTY ppk) and its passphrase into the vault |
-| `secrets.source_map` | The connection's form: Secret source, an entry the search found (`connections.manager`) | Take a connection's password, key or passphrase from an entry of a secret source instead of the vault |
+| `secrets.source_map` | The connection's form: Secret source, an entry the search found (`connections.manager`) | Take a connection's password, key, passphrase or one-time code from an entry of a secret source instead of the vault |
 | `secrets.source_search` | The connection's form: Secret source, Search (`connections.manager`) | Search a secret source: entry ids, titles, users and addresses, never a value |
 | `secrets.source_unmap` | The connection's form: Secret source, Vault (`connections.manager`) | Take a connection's secret from the vault again instead of a secret source |
 | `secrets.sources` | The connection's form: Secret source lists the sources and their state (`connections.manager`) | The installed secret sources and whether each answers; with a connection, its references |
@@ -303,7 +303,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `terminal.read_screen` | Shown: the terminal itself; MCP reads it as text | A terminal's screen (and scrollback) as text, with the cursor position |
 | `terminal.send_input` | No key: no key needed: typing in a terminal goes to its shell directly | Type text into a terminal session, as if from the keyboard |
 | `terminal.show` | A session of the list of the terminal's sessions (Ctrl+Shift+A in a terminal); Ctrl+Ö shows the panel's terminal | Show a terminal session in its panel, in place of the panel's files or other session |
-| `vault.change_password` | No key: no dialog to change the master password yet, a feature of its own; GUI only, so MCP cannot run it either | Change the master password; every stored secret is re-encrypted in one transaction |
+| `vault.change_password` | The settings' Vault page: Change master password..., and the command palette's row Change the master password, both while a master password is set; GUI only, so MCP cannot run it | Change the master password; every stored secret is re-encrypted in one transaction |
 | `vault.create` | Asked: the question for a master password when the first secret is stored | Set the master password when the first secret is stored; it cannot be recovered |
 | `vault.lock` | Command palette: *Lock the vault* | Lock the vault now: stored secrets need the master password again |
 | `vault.remove` | Asked: the offer to remove the vault once the last stored secret is gone | Remove the vault and its master password once no secret is stored |
@@ -420,7 +420,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels |
 | `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels |
 
-328 commands: 64 with a key, 28 in the command palette, 174 in a dialog, 11 asked by the window, 40 shown by it, 11 without a way in, each for the reason it gives.
+328 commands: 64 with a key, 28 in the command palette, 175 in a dialog, 11 asked by the window, 40 shown by it, 10 without a way in, each for the reason it gives.
 
 ## Keys inside the window's parts
 
