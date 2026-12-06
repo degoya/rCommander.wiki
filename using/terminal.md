@@ -2,7 +2,7 @@
 
 > **Pre-alpha.** Everything on this page is in the current build except the section *Planned*.
 
-Each panel shows **either** its files **or** one of its terminals. Switching is one key, Ctrl+Ö
+Each panel - each of its folder tabs - shows **either** its files **or** one of its terminals. Switching is one key, Ctrl+Ö
 (as in VS Code on a German keyboard), and switching back keeps the terminal running.
 
 The terminal keys sit on a **physical key**, not on a character: Ctrl+Ö is the key right of L.
@@ -210,18 +210,24 @@ add-zsh-hook precmd __rc_precmd
 
 **cmd** has no profile; rCommander sets its `PROMPT` variable for the shells it starts.
 
-## Several terminals in a panel
+## Terminals in folder tabs
 
-A bar above the terminal lists the panel's sessions. Click one to show it, its `x` to close it,
-and `+` to start another with a shell choice. Ctrl+Ö always returns to the session the panel
-showed last.
+Each folder tab has its own terminals. A click on another tab shows that tab's files or its own
+terminal; clicking back shows the same shell again, still running. A new tab (Ctrl+T) and a tab
+copied to the other panel start on their files. Closing a tab ends its terminals without asking.
 
-From the keyboard, Ctrl+Shift+A - also inside the terminal - lists the panel's sessions: the
+A bar above the terminal lists the sessions of the tab the panel shows. Click one to show it, its
+`x` to close it, and `+` to start another with a shell choice. Ctrl+Ö always returns to the
+session the tab showed last.
+
+From the keyboard, Ctrl+Shift+A - also inside the terminal - lists the tab's sessions: the
 arrows or a session's first letter choose, Enter shows it, Delete closes it, Escape goes back to
-the terminal. Ctrl+Shift+Ö starts another session.
+the terminal. Ctrl+Shift+Ö starts another session. Ctrl+Tab stays with the shell; switch tabs
+with the mouse or from the list of tabs.
 
-When a shell ends (`exit`), the panel shows its newest other session, or its files if none is
-left; the status line shows the exit code.
+When a shell ends (`exit`), the tab shows its newest other session, or its files if none is
+left; the status line shows the exit code. A shell that ends in a tab you are not looking at
+only turns that tab back to its files.
 
 ## Shells
 

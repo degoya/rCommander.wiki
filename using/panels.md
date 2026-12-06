@@ -540,7 +540,9 @@ path its tooltip.
   choose, Enter shows the tab, Delete closes it, and Shift+F10 or the Menu key open its menu.
 - **A locked tab** shows `*` before its title and keeps its folder: opening another folder from it
   opens a new tab instead.
-- Each tab keeps its own folder, sort order, view and cursor.
+- Each tab keeps its own folder, sort order, view and cursor - and its own terminals: a click on
+  a tab shows its files or its shell (see [Terminal](terminal#terminals-in-folder-tabs)). Closing
+  a tab, or *Close all tabs*, ends the terminals of the tabs it closes.
 - **Tabs come back after a restart**, locked ones included. A tab whose folder no longer exists
   opens the nearest folder above it, and the status bar says so. The tabs' folders are looked
   for all at once, so tabs on a share that does not answer hold the start up by 2 seconds at
@@ -573,8 +575,8 @@ The hotlist and the folder tabs of Total Commander can be imported; see
 
 | Key | Action |
 | --- | --- |
-| Ctrl+U | Swap the folders of the two panels |
-| Ctrl+Shift+U | Swap the panels' whole tab rows |
+| Ctrl+U | Swap the folders of the two panels; each panel keeps its terminal |
+| Ctrl+Shift+U | Swap the panels' whole tab rows, each tab with its terminals |
 | Ctrl+Left / Ctrl+Right | Show the folder under the cursor (or the active panel's folder) in the left / right panel |
 
 ## File operations
