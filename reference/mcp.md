@@ -463,6 +463,49 @@ commands, Start menu entries and buttons happens in the window.
 | `diagnostics_get_retention` | read | The row and age limits of each table that grows with use, with defaults and bounds. |
 | `diagnostics_set_retention` | write | Changes a limit within its bounds; there is no "unlimited". |
 
+### Code Mode
+
+*Code Mode* lets an agent send one short JavaScript program instead of many single calls. The
+program calls rCommander's reading tools itself, filters and joins their answers, and only its
+result goes back to the agent - for work over many files or folders that saves most of the text
+an agent would otherwise read. For a single call it saves nothing.
+
+It is **off** by default. Switch it on in Settings, page *MCP server*: *Allow Code Mode (programs
+that call reading tools)* (`mcp.code_mode`). Like every setting on that page, no agent can change
+it. Off, the two tools below are not offered and a call of either answers `code_mode_off`.
+
+| Tool | Class | What it does |
+| --- | --- | --- |
+| `code_execute` | read | Runs a program: the body of an async function that calls `await rc.call("<tool>", {<arguments>})` and ends with `return <value>`; an optional `input` is available as `input`. Answers `result`, the number of `calls` and the `run`'s id. |
+| `code_api` | read | Lists every reading tool a program can call, one line each with its arguments and the first sentence of its description, written from the tools themselves. |
+
+An example: `const [l, r] = await Promise.all([rc.call("list_dir", {panel: "left"}),
+rc.call("list_dir", {panel: "right"})]); return l.entries.length + r.entries.length;`.
+
+Every call a program makes is checked exactly like a direct call of the agent: the rights above,
+the protected and sensitive files, network paths, the question in the window where *Read* asks,
+the masking of secrets and the call log. In this first stage a program may call **reading tools
+only**: a writing, deleting or program-running tool ends in `code_mode_read_only` without a
+question, and a program cannot start another program (`code_mode_nested`). The program itself
+reaches nothing else - no files, no network, no environment, no `import`, `require`, `fetch` or
+timers.
+
+The limits are fixed:
+
+| Limit | Value | When it is reached |
+| --- | --- | --- |
+| Time | 10 seconds | `code_limit_time` |
+| Tool calls | 500 per run, 8 at once | `code_limit_calls` |
+| Result | 1 MiB as JSON | `code_limit_result` |
+| Memory | 64 MiB | `code_limit_memory` |
+| Program | 64 KiB of code | `invalid_params` |
+
+A run that reaches a limit ends at once and its partial results are dropped. A syntax error or an
+uncaught error ends it with `code_error` and the program's line. When the agent cancels the call,
+the run and its calls stop; a job of the queue one of them started runs on. In the call log a run
+is one row (`code_execute`, with the count of its calls, its program cut and masked, and the
+run's id); each of its calls is a row of its own under the session `<session> code:<run>`.
+
 ### GUI only
 
 Some commands are a human's decision and run only from rCommander's window, never over MCP:

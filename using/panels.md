@@ -594,7 +594,7 @@ page *Appearance*, hides the bar (*Show the function-key bar*); the keys work ei
 | Shift+F5 | Copy here: the file beside itself under a new name |
 | F6 | Move to the other panel |
 | Shift+F6 | Rename in the list; changing only the case of a name works too |
-| F7 | New folder; several levels at once, such as `a\b\c`, and the cursor lands on the new one. The name under the cursor is offered, selected, so typing replaces it; switch that off with *F7 offers the name under the cursor* (Settings, page *Transfers*) |
+| F7 | New folder; several levels at once, such as `a\b\c`, and the cursor lands on the new one. The name under the cursor is offered, selected, so typing replaces it; a file's name comes without its extension (`README.md` offers `README`), a folder's whole. Switch that off with *F7 offers the name under the cursor*, or keep the extension with *F7 leaves out a file's extension* (Settings, page *Transfers*) |
 | F8, Del | Move to the recycle bin, after a question |
 | Shift+F8, Shift+Del | Delete permanently, after a warning that this cannot be undone |
 

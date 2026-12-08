@@ -476,7 +476,7 @@ where the check guesses wrong - for connections made after the change.
 | Message | Meaning |
 | --- | --- |
 | *The SSH server cannot be reached.* | No connection to host and port: name, port, network or firewall |
-| *The SSH server did not answer in time.* | Connecting, the handshake or the login took too long |
+| *The SSH server did not answer in time.* | Connecting, the handshake or the login took too long, or the server did not open a file session or a terminal within 30 seconds |
 | *The SSH server accepted none of the login methods tried.* | Every method in the order was refused; check user, key, password or agent |
 | *This connection has no user name to log in as.* | The form's *User* is empty |
 | *The vault is locked. Unlock it in rCommander.* | A stored secret is needed and the vault is locked |
@@ -484,7 +484,7 @@ where the check guesses wrong - for connections made after the change.
 | *The connection was lost.* | The line dropped; the next use connects again |
 | *The SSH server offers no SFTP.* | The server allows a login but no file access over SFTP |
 | *The SFTP server did not answer in time.* | A listing or a file request took too long |
-| *The folder on the server holds more entries than a listing may show.* | More than 500,000 entries |
+| *The folder on the server holds more entries than a listing may show.* | More than 500,000 entries; over FTP a listing past that number fails as a protocol error |
 
 ### OpenSSH certificates
 

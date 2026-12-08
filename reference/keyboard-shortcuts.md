@@ -296,7 +296,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `keymap.set` | OK or Apply after a key changed on the settings' Shortcuts tab | Store the deviations from the standard keymap (keys.overrides); only a person moves a key |
 | `settings.get` | Shown: the settings dialog | Every setting (or one) with its value, default, type and bounds; never the MCP token |
 | `settings.set` | The settings dialog | Change one setting; MCP and vault settings are refused (only a person changes them) |
-| `ssh.exec` | Run command... at an SSH connection, or the command line on an SFTP panel (`connections.manager`) | Run one command on an SSH connection without a terminal: stdout, stderr and the exit code, under a time and size limit |
+| `ssh.exec` | Run command... at an SSH connection (`connections.manager`) | Run one command on an SSH connection without a terminal: stdout, stderr and the exit code, under a time and size limit |
 | `terminal.open_ssh` | Terminal at an SSH connection, or the terminal key on an SFTP panel (`connections.manager`) | Start a shell on an SSH connection's server in a terminal session, after its login script |
 | `terminal.close` | Delete on a session in the list of the terminal's sessions (Ctrl+Shift+A in a terminal); a session also closes when its shell ends | End a terminal session and its program (whatever runs in it is lost) |
 | `terminal.list` | Shown: the shell choice of a new terminal (Ctrl+Shift+Ö) | The open terminal sessions and the shells a new one can run |
