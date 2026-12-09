@@ -942,6 +942,8 @@ name>/<path>`. Ctrl+Shift+C copies the full paths too.
   or administrator rights, and the dialog says so and suggests a junction.
 - **Folder sizes** are counted in the background; Esc stops. Hard links count once. With
   Alt+Shift+Enter in a folder of thousands of subfolders the sizes appear in quick batches.
+  Sorted by size, counted folders take their place by their size as soon as their count
+  lands; a folder not counted yet sorts as smaller than every counted one.
 - **Comments** are kept in the folder's `descript.ion`, the file other file managers keep
   comments in too, so they all see the same comments. An empty comment removes it. Changing a comment changes only its own line:
   the file keeps its encoding (UTF-8, UTF-16 or an older code page such as OEM 850) and every
@@ -975,7 +977,9 @@ works as on a local drive:
 - **Copy and move (F5, F6)** between this machine and a server, both ways, and between two
   servers ([transfers](connections#transfers)). A file goes to a server under a temporary name (`<name>.rcpart`) and gets its own name
   only when it is complete, so a cancel or a lost connection never leaves half a file under that
-  name, and a file it overwrites stays until the new one is there. A move removes a source file
+  name, and a file it overwrites stays until the new one is there. A file someone else puts under that name
+  during the transfer is never replaced: the copy says the target exists. A name too long for the
+  added `.rcpart` gets a shortened temporary name. A move removes a source file
   only after its copy has the right size on the target. Two transfers per server run at once,
   four in all; the rest wait in the [queue](#queue-window) (settings page *Transfers*). A broken
   connection is retried and the file continues from its `.rcpart` part
