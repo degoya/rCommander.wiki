@@ -87,7 +87,8 @@ user and secrets from a [shared credential](#shared-credentials) instead.
 
 **Test connection** in the form tests the connection without keeping a session, for SSH and FTP
 alike: connect, check the host key, log in, disconnect; it shows the login method and the time it
-took, or why it failed. An SSH connection's form also shows its session - *No session open.*,
+took, or why it failed. While it runs a circle turns beside *Testing the connection...* and the button
+waits for the answer; a server that does not answer takes as long as its timeouts. An SSH connection's form also shows its session - *No session open.*,
 *Connecting...* or *Connected, 2 channels open.* - with **Connect** or **Disconnect**.
 
 **Colours per connection:** *Theme (light)* and *Theme (dark)* give a connection a
