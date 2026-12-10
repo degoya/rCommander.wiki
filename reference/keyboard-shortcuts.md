@@ -276,6 +276,8 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `plugins.remove` | Remove at a version of a plugin on the settings' Plugins page | Remove one installed version of a plugin; refused while an open viewer uses it |
 | `plugins.remove_old` | Remove old versions... on the settings' Plugins page, after its question | List the old installed plugin versions (not running or not verifying), or remove the confirmed ones still old; one an open viewer uses stays |
 | `plugins.resume` | Resume at a suspended plugin on the settings' Plugins page | Let a plugin suspended after repeated failures run again |
+| `plugins.revoke_digest` | Withdraw version... at a plugin's running version on the settings' Plugins page, after its question | Withdraw one installed plugin version by its content digest, with an optional reason; no document opens with it again and it never loads again (one already open keeps its session) |
+| `plugins.revoke_key` | Revoke key... at a plugin signed by a confirmed key on the settings' Plugins page, after its question | Revoke a confirmed plugin signing key by its fingerprint; no document opens with a plugin signed by it again and none of them loads again (one already open keeps its session) |
 | `plugins.rollback` | Roll back at a plugin on the settings' Plugins page | Run the previous installed version of a plugin instead of the current one |
 | `files.find_duplicates` | The find-files dialog: Find duplicate files on its Advanced tab groups the files found (`files.find_dialog`) | Find duplicate files below start folders by size, name and contents, group by group |
 | `files.search` | The find-files dialog runs the search (`files.find_dialog`) | Find files and folders by name masks or regex, content, size, date and attributes, page by page |
@@ -420,7 +422,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels |
 | `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels |
 
-328 commands: 64 with a key, 28 in the command palette, 175 in a dialog, 11 asked by the window, 40 shown by it, 10 without a way in, each for the reason it gives.
+330 commands: 64 with a key, 28 in the command palette, 177 in a dialog, 11 asked by the window, 40 shown by it, 10 without a way in, each for the reason it gives.
 
 ## Keys inside the window's parts
 

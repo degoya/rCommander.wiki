@@ -47,6 +47,16 @@ cannot be installed, and neither can a package for a plugin you have installed t
 another key than the installed one: remove the installed plugin first if you trust the new
 signer. A plugin runs at most as many calls at once as its package declares. An unsigned package installs only in development mode (below).
 
+### Revoke a key or withdraw a version
+
+Select a plugin to see its details. *Revoke key...* is offered for a signing key you confirmed
+yourself (not rCommander's own key): it asks first, then the key is no longer trusted. *Withdraw
+version...* withdraws the version that runs. Either way no document opens with the plugin again (one already open
+keeps going until you close it); it stays in the
+list with the reason (*key revoked* or *version withdrawn*) and does not load again, also after a
+restart; a newer version signed by a revoked key cannot be installed. Only you can do this in the
+window - an AI assistant cannot.
+
 ### Enable, disable, versions
 
 - *Disable* switches a plugin off - the built-in viewer shows its files again - and *Enable*

@@ -81,6 +81,12 @@ claude mcp add --transport http rcommander http://127.0.0.1:<port>/mcp --header 
 - These settings, and the vault's, can only be changed in the window: `settings_set` refuses
   every `mcp.*` and `vault.*` setting, so an assistant can never widen its own rights. The same
   holds for *Ask before a password goes over plain FTP* (`ftp.ask_plaintext`).
+- An assistant can read, but not change, the terminal's clipboard and paste switches
+  (`terminal.osc52_copy`, `terminal.osc52_remote`, `terminal.paste_image`): a server could
+  otherwise put a command into your clipboard or receive a pasted picture without you asking.
+- A network share an assistant may not reach (`\\server\share`) is refused as a path and also
+  as a file or entry name, including a name a mask builds; rCommander never contacts that server
+  to resolve it.
 - The HTTP server listens on `127.0.0.1` only and refuses a request without the token, from a web
   page (a foreign `Origin`) or addressed to a foreign host name (DNS rebinding).
 - `rcommander mcp` checks the running app without sending the token: it asks `/health` with a
