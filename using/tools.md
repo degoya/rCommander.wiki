@@ -116,7 +116,7 @@ file of any size opens at once.
 Each Lister is a window of its own, titled *Lister - [path]*: open several
 side by side, move one behind the main window, work on in the panels beside it. A new Lister opens
 where the last one is or was. **Esc**, **F10** or the window's X close that Lister only. With
-*Large dialogs in windows of their own* off, Lister covers the main window instead, one over the
+*Dialogs in windows of their own* off, Lister covers the main window instead, one over the
 other, and Esc closes the top one.
 
 | Key | Action |
@@ -236,7 +236,12 @@ arrow key through a long folder reads only the entry you stop at; an entry you l
 was read is no longer waited for. *Quick View waits on servers (milliseconds)* in Settings >
 Appearance sets the wait (300 by default, 0 for none).
 
+Quick View can also stand docked in a column right of the panels, beside both: see
+[Favorites and preview columns](panels#favorites-and-preview-columns).
+
 ## Multi-rename
+
+![The multi-rename dialog for the six marked photos IMG_2041.jpg to IMG_2046.jpg: the name and extension masks, search and replace, case and counter, and the preview of the old and new names](images/screenshots/multi-rename.png)
 
 **Ctrl+M** opens the multi-rename tool on the selected files, or on the file under
 the cursor. It renames nothing until you press *Start*; Escape closes it without a change.

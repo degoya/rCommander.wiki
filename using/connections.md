@@ -10,6 +10,8 @@ manager: there is no RDP or VNC.
 
 ## The connection manager
 
+![The connection manager over the panels: the demo connections Web server and Build machine over SSH, Backup storage over FTPS and Public mirror over anonymous FTP, the selected one's host, port and user in the form beside the list](images/screenshots/connection-manager.png)
+
 **Ctrl+F** or **Net > Connections...** in the menu bar opens the connection manager: the tree of folders
 and connections on the left, the selected connection's form on the right. It opens with the
 keyboard in the tree, on the connection you used last (the one you last connected to, or the row
@@ -25,7 +27,7 @@ window beside it - the main window's keys go to the panels while the manager doe
 keyboard. It opens where you left it; **Ctrl+F** brings it to the front, its X closes it as Escape
 does. *Run command* opens over it, in its window; the login-script editor opens in a window of
 its own beside it. Settings page
-*Appearance*, *Large dialogs in windows of their own*, switches this off: the manager then opens
+*Appearance*, *Dialogs in windows of their own*, switches this off: the manager then opens
 over the main window.
 
 **The tree** (for example *Customers / Acme / web-01*): folders nest up to 32 levels, names are

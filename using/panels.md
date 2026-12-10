@@ -186,6 +186,26 @@ A tree reads a folder again after its panel was read again. It holds at most 100
 past that it says so and reads no more. File operations, the context menu and drag and drop in a
 tree come later. An assistant shows or hides a panel's tree over MCP (`panel_show_tree`).
 
+## Favorites and preview columns
+
+Two columns can stand beside the panels, each off by default:
+
+- **Favorites column**, left of the panels: the drive menu's entries - drives, devices, WSL
+  distributions and servers - as a standing list. A click shows the entry in the active panel;
+  the drive the active panel is on is marked.
+- **Preview column**, right of the panels: Quick View docked beside them, following the cursor of
+  the active panel from the first key or click. It reads nothing before that, and shows nothing
+  for a terminal or a tree panel. **Shift+Tab** gives it Quick View's keys while it shows a file
+  (after a separate tree, when there is one); **Esc**, **Tab** or a click give them back.
+  **Ctrl+Q** stays Quick View in the other panel.
+
+*Favorites column* and *Preview column* (Settings, page *Lists*) say which columns stand at the
+start. **View > Show favorites column** and **View > Quick View column**, or the command palette,
+show or hide one for the session; neither has a key of its own - give one under Settings >
+Keyboard. A window too narrow for the panels hides the preview column first, then the favorites
+column. An assistant shows or hides them over MCP (`view_favorites_column`,
+`view_preview_column`).
+
 ## Sorting
 
 | Key | Sorts by |
