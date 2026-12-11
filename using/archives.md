@@ -77,7 +77,7 @@ with F8:
 **The old archive is never changed in place.** The job runs in the background queue: it writes
 the new archive beside the old one, reads it back, and only then puts it in the old one's place.
 A cancel, an error or a crash leaves the old archive exactly as it was; at most an unfinished
-`.rcpart` file stays beside it. Entries that stay are copied as they are - a zip entry without
+`.rcpart` file stays beside it, and the next change of the same archive removes it. Entries that stay are copied as they are - a zip entry without
 unpacking it, a 7z block without decoding it unless an entry is deleted from it - so their
 checksums and dates stay. *Check a changed archive* (Settings, page *Folders*, on) is the read
 back; off, a large archive is not read a second time.

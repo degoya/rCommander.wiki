@@ -766,8 +766,9 @@ last; **Space** or **Insert** selects or unselects the job under the cursor and 
 **Shift+Up** / **Shift+Down** extend the selection, **Ctrl+A** selects all. The selected jobs are
 shown in the selection colour, and the line under the list says how many there are. The keys and
 buttons below work on all of them: they move up, down, to the front or to the end together and
-keep their order, *Move to list* puts them into another list, and **Delete** takes them off the
-queue. Waiting and finished jobs simply go; if one of them is already running, paused or partly
+keep their order, *Move to list* puts them into another list, *Pause* and *Resume* pause or
+resume all of them - *Resume* shows while one of them is paused, and the resumed jobs then run one
+after the other -, and **Delete** takes them off the queue. Waiting and finished jobs simply go; if one of them is already running, paused or partly
 done, rCommander asks once, then cancels it exactly as a single cancel does. Jobs of one copy or
 move (see below) can be moved or removed one by one - the others stay together.
 
@@ -785,7 +786,7 @@ not; when some have not finished, one question says how many, and running ones a
 | Ctrl+A | Select all jobs of the list |
 | Ctrl+Up / Ctrl+Down | Move the selected waiting jobs up or down |
 | Ctrl+Home / Ctrl+End | Move the selected waiting jobs to the front (they start next) or to the end |
-| P | Pause or resume the job under the cursor (also an *Interrupted* transfer) |
+| P | Resume the selected paused jobs (also an *Interrupted* transfer), or pause the selected jobs when none is paused |
 | Delete | Take the selected jobs off; asks first when one of them is running or partly done (the file being written is removed) |
 | Enter | Answer the job's question, such as a conflict |
 | Shift+F10, context-menu key | The queue's menu |

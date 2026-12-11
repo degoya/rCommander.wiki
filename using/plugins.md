@@ -197,8 +197,9 @@ viewer back. It offers two views:
   and close it. A list of more than 1000 entries opens in ranges (`[0..999]`, ...). Invalid JSON
   shows a first node naming the line and column of the first error.
 
-It reads a file once and keeps only a small index, so a JSON file of hundreds of megabytes opens
-without being held in memory; colouring and unfolding read only what is on screen.
+It reads a file once and keeps only a small index, so a JSON file of up to 256 MiB opens without
+being held in memory (100 MiB in about a second); colouring and unfolding read only what is on
+screen. A larger file opens in the built-in viewer.
 
 - **JSONC** allows `//` and `/* */` comments and a comma before a closing bracket; **JSON5**
   allows those too, and bare keys, single-quoted strings and its extra number forms. Comments

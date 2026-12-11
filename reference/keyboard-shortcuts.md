@@ -239,7 +239,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `multi_rename.preview` | The preview table of the multi-rename dialog (Ctrl+M) (`multi_rename.open_dialog`) | Preview a multi-rename: each entry's new name, the kind of change and its conflict |
 | `multi_rename.undo` | Undo (Alt+U) in the multi-rename dialog (Ctrl+M) (`multi_rename.open_dialog`) | Reverse the latest multi-rename as far as it got; refused when an entry no longer fits |
 | `mcp.answer` | Asked: the question of an MCP call waiting in the window | Answer the question of an MCP call waiting in the window: allow, allow for the session, or deny |
-| `mcp.revoke` | Command palette: *Take back what MCP may do without asking* | Take back every MCP call a person allowed for a session: the next one asks again |
+| `mcp.revoke` | Command palette: *Revoke what MCP may do without asking* | Take back every MCP call a person allowed for a session: the next one asks again |
 | `connections.set_favourite` | Space on a connection marks it for the drive bar (`connections.manager`) | Show a connection among the servers of the drive bar, or take it away |
 | `connections.set_folder_favourite` | Space on a folder, or its star in the toolbar, marks it for the drive bar (`connections.manager`) | Show a folder of the connection tree as a button of the drive bar, or take it away |
 | `ops.answer` | Asked: the question of a running job: a conflict or a failing file | Answer the question a job waits on: a conflict or a failing file |
