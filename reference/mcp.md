@@ -341,6 +341,15 @@ A connection is reached by path: `list_dir`, `files_stat` and `navigate` take
 `sftp_protocol`, `sftp_listing_too_large`, `connection_lost`. FTP folders in the panels and
 transfers come later.
 
+A place on this computer can be written as `file:///<absolute path>` or
+`file://localhost/<absolute path>` (on Windows `file:///C:/Data`) in `navigate`, `list_dir`,
+`files_stat`, `files_read_text`, `files_read_hex`, `ops_copy`, `ops_move`, `ops_mkdir` and
+`ops_delete` - also from a panel inside an archive or on a server. Escapes are decoded once;
+another host, a relative path, a bare `?` or `#` or bytes that are no UTF-8 are refused with
+`invalid_params`. Every guard judges the place the location names, exactly as if it had been
+written plainly: a share behind `file:///` is a network path, a protected file stays refused, and
+a question shows the decoded path.
+
 **Quick connections** - the ones a person opens with Ctrl+N without saving them - are out of
 reach: they appear in `drives_list` with a negative id, but every tool that names one answers
 `connection_not_found`, so an assistant can neither use nor log in over the person's ad-hoc

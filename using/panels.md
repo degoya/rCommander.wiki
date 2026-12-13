@@ -15,6 +15,10 @@
 - **The path bar** above each list shows the folder as segments: click one to go there. Click the
   free space after the last segment and the bar turns into a *Go to:* field for a typed path,
   also a server's as `sftp://<connection name>/<path>` or `ftp://<connection name>/<path>`; Enter goes, Esc cancels.
+  `file:///<path>` (or `file://localhost/<path>`; on Windows `file:///C:/Data`) is always a
+  folder on this computer, also typed inside an archive or in a server's panel, where a plain
+  `/home/you` would stay inside. `%20` and the like are read once; another host, a relative path
+  or a bare `?` or `#` is refused. The same holds for `cd` and for a copy or move target.
   Environment variables are filled in: `%LOCALAPPDATA%\Temp` or
   `%USERPROFILE%\Documents` go there (the folder variables Windows sets - `APPDATA`,
   `LOCALAPPDATA`, `USERPROFILE`, `ProgramFiles`, `ProgramData`, `TEMP` and the like); any other
@@ -131,7 +135,8 @@ each over its name. Ctrl+F1 or Ctrl+F2 go back to a list.
   lines less one. Selecting, opening and the F-keys work as in the lists.
 - **Ctrl and the mouse wheel** make the tiles larger or smaller; *Tile size* (Settings, page
   *Appearance*, tab *Thumbnails*; 32 to 512 pixels, 96 at first) keeps it.
-- Only the tiles on screen and one line below are made, in the background, two at a time, with
+- Only the tiles on screen and one line below are made, in the background - the tiles on screen
+  first, as many at a time as the computer has cores less one, eight at most - with
   the Lister's limits for pictures; a tile scrolled away before its turn is skipped, so a large
   folder scrolls without waiting.
 - **Large photos** fill quickly: a JPEG's tile is made from the small picture the camera stored
@@ -198,6 +203,24 @@ Two columns can stand beside the panels, each off by default:
   for a terminal or a tree panel. **Shift+Tab** gives it Quick View's keys while it shows a file
   (after a separate tree, when there is one); **Esc**, **Tab** or a click give them back.
   **Ctrl+Q** stays Quick View in the other panel.
+
+Two more settings beside them, both off by default, say what the favorites column lists:
+
+- *Standard folders in the favorites column and the drive menu* puts a **Favorites** heading above
+  the drives, with your standard folders that exist: your home folder, Desktop, Documents and
+  Downloads, then Applications on macOS or Pictures, Music and Videos on Windows and Linux - each
+  where the system keeps it, so a renamed or moved folder is found. A click shows the folder in
+  the active panel, also from inside an archive or from a server; the folder the panel shows is
+  marked. The drive menu (**Alt+F1**, **Alt+F2**) starts with the same folders, for the arrows,
+  **Enter** and letters. The folders are looked up once, at the first key or click after the
+  start; a folder made later appears after a restart.
+- *Sections in the favorites column* lists the column as **Favorites** (the standard folders,
+  when their setting is on), **Devices** (this computer's drives, WSL distributions, phones and
+  cameras), **Connections** (your servers) and **Shares** (network drives under their server,
+  each with its free space), under plain names: a drive by its volume name, the root as
+  *Computer*, your home folder as *Home*. The drive menu keeps its own groups and names.
+
+The rows of the column are for the pointer; from the keyboard every entry is in the drive menu.
 
 *Favorites column* and *Preview column* (Settings, page *Lists*) say which columns stand at the
 start. **View > Show favorites column** and **View > Quick View column**, or the command palette,

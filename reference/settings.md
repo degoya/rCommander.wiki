@@ -96,6 +96,8 @@ name an exported settings file carries.
 | Separate tree | `panels.separate_tree` | One of Off (`off`), One for both panels (`one`), One beside each panel (`two`) | Off | A folder tree beside the panels: off, one left of both panels for the active one, or one left of each panel. Ctrl+Shift+F8 switches; Shift+Tab moves the keyboard between a file list and its tree. |
 | Separate tree's width | `panels.tree_width` | A whole number from 120 to 800 | 220 | In pixels at the default list font size, 120 to 800. Drag the tree's right edge to change it, double-click it for the default. |
 | Favorites column | `panels.favorites_column` | On or off | Off | The drive menu's entries (drives, devices, WSL, servers) as a column left of the panels at the start; a click shows the entry in the active panel. The View menu shows or hides it for the session. |
+| Standard folders in the favorites column and the drive menu | `panels.favorites_places` | On or off | Off | Home, Desktop, Documents, Downloads and the other standard folders that exist, listed as Favorites above the drives of the favorites column and of the drive menu (Alt+F1, Alt+F2); a click or Enter shows the folder in the panel. |
+| Sections in the favorites column | `panels.favorites_sections` | On or off | Off | Lists the favorites column as Favorites, Devices, Connections and Shares, with plain names for volumes and a share's free space. The drive menu (Alt+F1, Alt+F2) keeps its groups. |
 | Preview column | `panels.preview_column` | On or off | Off | Quick View in a column right of the panels at the start, following the active panel from the first key or click. Ctrl+Q still shows Quick View in the other panel; the View menu shows or hides the column for the session. |
 | Volume name in the drive line | `panels.drive_line_volume` | On or off | On | Shows the drive's volume name in brackets after the drive; for a server or a WSL distribution, its name. |
 | Root and up buttons in the drive line | `panels.drive_line_buttons` | On or off | On | Ends each panel's drive line with \\ (to the drive's root) and .. (one folder up). |
@@ -337,4 +339,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a successful update only the newest copy stays, and after this many days it is deleted too. 0 keeps it forever. **Protected.** |
 
-233 settings on 11 pages: 53 protected, 6 taking effect at the next start.
+235 settings on 11 pages: 53 protected, 6 taking effect at the next start.

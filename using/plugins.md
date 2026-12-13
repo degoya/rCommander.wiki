@@ -5,8 +5,10 @@
 > PowerShell, Python, diffs, logs, web code, SVG, Dockerfiles, SQL, Makefiles, server
 > configuration, C, C++, C#, Java, Kotlin, Go and Rust, Terraform/HCL, Protocol Buffers and
 > GraphQL, Ruby, Perl, Lua and VBScript, reStructuredText, LaTeX and BibTeX. Secret sources and
-> server inventories ([Connections](connections#server-inventories)) are plugins too. Packers, file systems, connection
-> types, columns and the other kinds come later, one stage at a time.
+> server inventories ([Connections](connections#server-inventories)) are plugins too. A packer
+> plugin adds an archive format: such an archive opens like a folder - view, copy out, unpack,
+> test; packing into it, adding and deleting come later. File systems, connection types, columns
+> and the other kinds come later, one stage at a time.
 
 A plugin adds a file format to rCommander. It is a signed package (`.rcplug`) that runs in a
 sandbox: it has no file system, no network and no access to your passwords or keys - it sees
