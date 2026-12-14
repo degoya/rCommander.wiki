@@ -36,7 +36,7 @@ unique within a folder. A folder lists its folders, its connections, then its
 
 | Key | Action |
 | --- | --- |
-| Arrows, Enter | Move; Enter opens or closes a folder, and shows a connection in the active panel |
+| Arrows, Enter | Move; Enter opens or closes a folder, and opens a connection in the active panel as its *Opens as* says: its files, or a terminal |
 | Shift+Enter | Terminal on the SSH server at the cursor, in the active panel |
 | Ctrl+Enter | Connect to the SSH server at the cursor; the manager stays open |
 | Insert | New connection (a shared credential: the *New credential* button) |
@@ -109,13 +109,18 @@ An SSH server opens in a panel over **SFTP**, an FTP or FTPS server over **FTP**
 folder* or else its home folder (on FTP where the login starts), and the panel then works as on a
 local drive (see [Panels](panels#server-panels)).
 
-- **From the connection manager:** **Enter** (or a double click) on an SSH connection, or **Open
-  in panel** under its form, shows it in the active panel and closes the manager. **Terminal**
-  (Shift+Enter in the tree) starts a shell on the server in the active panel (see
-  [Terminal](terminal#ssh-terminals)), **Connect** (Ctrl+Enter) opens its session and leaves the
-  manager open, and **Run command...** opens the dialog of [one command](#running-a-command);
-  these are for SSH servers.
-- **From the drive bar:** a click on a server shows it in that panel. The bar shows each server
+- **From the connection manager:** **Open in panel** under the form of an SSH connection shows
+  its files in the active panel and closes the manager. **Terminal** (Shift+Enter in the tree)
+  starts a shell on the server in the active panel (see [Terminal](terminal#ssh-terminals)).
+  **Enter** (or a double click) does the one the connection's *Opens as* names: *Files* (the
+  default) as *Open in panel*, *Terminal* as *Terminal*. **Connect** (Ctrl+Enter) opens its
+  session and leaves the manager open, and **Run command...** opens the dialog of
+  [one command](#running-a-command); these are for SSH servers.
+- **From the drive bar:** a click on a server shows it in that panel - its files, or for an SSH
+  connection whose *Opens as* is *Terminal* a shell on it. The drive menu (Alt+F1, Alt+F2) and
+  the favorites column open a server the same way. A server picked again shows the shell that
+  panel's tab already runs on it and starts no second one; *Open in panel* in the connection
+  manager shows the files of such a server. The bar shows each server
   marked *Show in the drive bar* (Space in the tree) as a button of its own; by default those are
   the connections at the top of the tree. A folder carries the star too: the folders at the top of
   the tree have it by default, and a folder deeper down gets it with Space, the toolbar's star or

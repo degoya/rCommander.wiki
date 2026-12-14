@@ -23,6 +23,12 @@
   `%USERPROFILE%\Documents` go there (the folder variables Windows sets - `APPDATA`,
   `LOCALAPPDATA`, `USERPROFILE`, `ProgramFiles`, `ProgramData`, `TEMP` and the like); any other
   `%NAME%` stays as typed. The same holds for `cd` in the [command line](#command-line).
+- **Breadcrumb path bar** (Settings, page *Appearance*, off by default): the path bar shows the
+  folders as buttons separated by `›`, and under them a line with the folder's item count and the
+  drive's free space ("6 items, 15 GiB available"; hidden files count only when they are shown).
+  A path too long for the panel is cut at its start by `…`, which goes to the nearest folder that
+  was cut. A click on the empty rest of the row opens the *Go to:* field as before. The buttons
+  are for the pointer; the keyboard keeps the path prompt.
 - **Compatibility folders such as `Anwendungsdaten` or `Application Data`** in your user folder are
   links Windows keeps for old programs, and Windows refuses to list them. Entering one shows the
   folder it leads to (`AppData\Roaming`) with that folder's path; a folder
@@ -219,6 +225,15 @@ Two more settings beside them, both off by default, say what the favorites colum
   cameras), **Connections** (your servers) and **Shares** (network drives under their server,
   each with its free space), under plain names: a drive by its volume name, the root as
   *Computer*, your home folder as *Home*. The drive menu keeps its own groups and names.
+  - A click on a section's heading **folds** or unfolds it. Hold a heading for a moment (0.4 s)
+    and it lifts: drop it on another heading and it **takes that place**. Moving the pointer out
+    of the window drops the move. The command palette has *Fold or unfold section: ...* and
+    *Move section to the end: ...* for each section; an assistant has `view_favorites_fold` and
+    `view_favorites_move`. Folds and order are kept across restarts.
+  - A share has a **Disconnect** button at the right of its row (Windows and macOS). On macOS it
+    disconnects the share at once; a share with open files stays, and the status line says why.
+    On Windows it opens the *Disconnect network drive* dialog with that share chosen, because
+    disconnecting there also makes Windows forget the drive for the next sign-in.
 
 The rows of the column are for the pointer; from the keyboard every entry is in the drive menu.
 

@@ -101,6 +101,7 @@ name an exported settings file carries.
 | Preview column | `panels.preview_column` | On or off | Off | Quick View in a column right of the panels at the start, following the active panel from the first key or click. Ctrl+Q still shows Quick View in the other panel; the View menu shows or hides the column for the session. |
 | Volume name in the drive line | `panels.drive_line_volume` | On or off | On | Shows the drive's volume name in brackets after the drive; for a server or a WSL distribution, its name. |
 | Root and up buttons in the drive line | `panels.drive_line_buttons` | On or off | On | Ends each panel's drive line with \\ (to the drive's root) and .. (one folder up). |
+| Breadcrumb path bar | `panels.path_breadcrumbs` | On or off | Off | Shows each panel's path as folder buttons separated by ›, with the folder's item count and the volume's free space under them. A click on a folder goes there, a click on the empty rest of the row opens the path prompt, and a path too long for the panel is cut at its start with …, which goes to the nearest folder that was cut. |
 | File icons | `appearance.file_icons` | One of Native (`native`), Generic (`generic`), Off (`off`) | Native | Native shows the icons Explorer shows (on Windows; elsewhere the generic ones); Generic a file and a folder symbol; Off no icons. |
 
 ### Appearance > Columns
@@ -339,4 +340,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a successful update only the newest copy stays, and after this many days it is deleted too. 0 keeps it forever. **Protected.** |
 
-235 settings on 11 pages: 53 protected, 6 taking effect at the next start.
+236 settings on 11 pages: 53 protected, 6 taking effect at the next start.

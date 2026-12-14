@@ -313,6 +313,8 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `vault.unlock` | Asked: the master-password question when a connection needs a stored secret | Unlock the vault with the master password, when a connection needs a stored secret |
 | `files.read_hex` | Shown: the Lister (F3) in its hex view | A capped window of a file as hex rows, as xxd prints them; private keys withheld |
 | `files.read_text` | Shown: the Lister (F3) in its text view | A capped window of a file as text in its detected encoding, and whether it was cut |
+| `view.favorites_fold` | Command palette: a row per section of the sectioned favorites column, while it is in sections: Fold or unfold section | Fold, unfold or turn over one section of the favorites column in sections, kept for the next start |
+| `view.favorites_move` | Command palette: a row per section of the sectioned favorites column, while it is in sections, that moves it to the end; before another section is the heading's drag | Move one section of the favorites column in sections before another, or to the end |
 | `view.open` | F3 opens the Lister when no external viewer is set (`file.open_external`) | Open a file in the window's viewer (Lister): text, binary, hex or image |
 | `view.toggle_favorites_column` | Command palette: *Show/hide the favorites column* | Show or hide the column of drives, devices, WSL and servers left of the panels for this session |
 | `view.toggle_preview_column` | Command palette: *Show/hide the preview column* | Show or hide the Quick View column right of the panels, following the active panel, for this session |
@@ -424,7 +426,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels |
 | `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels |
 
-332 commands: 64 with a key, 30 in the command palette, 177 in a dialog, 11 asked by the window, 40 shown by it, 10 without a way in, each for the reason it gives.
+334 commands: 64 with a key, 32 in the command palette, 177 in a dialog, 11 asked by the window, 40 shown by it, 10 without a way in, each for the reason it gives.
 
 ## Keys inside the window's parts
 
