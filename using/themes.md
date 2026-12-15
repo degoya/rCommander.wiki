@@ -39,6 +39,7 @@ Built-in themes, each in a light and a dark version:
 | **Rosé Pine** | Dusty rose and plum; the light version is Dawn. |
 | **Kanagawa** | Japanese ink: indigo, autumn red and gold; the light version is Lotus. |
 | **Ayu** | Clear, with orange and yellow accents; the dark version is almost black. |
+| **Slate** | rCommander's own: mid-grey lists on a darker window, or white lists on pale grey, with a strong blue cursor. |
 
 Every built-in theme keeps text and its background at a contrast of at least 4.5:1. The colours
 of errors, warnings and success messages are fitted to every theme, your own ones too, so they

@@ -82,6 +82,7 @@ name an exported settings file carries.
 | --- | --- | --- | --- | --- |
 | Alternate row colours | `appearance.alternate_rows` | On or off | On | Tints every other row of the file lists and tables, so the eye keeps its line. |
 | Outline the inactive panel's cursor | `appearance.inactive_cursor_outline` | On or off | Off | Draws a thin frame around the cursor row of the inactive panel, so it stays visible with low vision or a faint theme. The theme editor sets its colour (Outline of the inactive cursor). |
+| Extra row height (pt) | `appearance.row_spacing` | A whole number from 0 to 12 | 0 | Adds points to the height of every row of the file lists, 0 to 12. 0 leaves the rows as the font makes them. |
 | Shorten long file names | `appearance.name_cut` | One of At the end (`end`), In the middle (`middle`) | At the end | Where a file or folder name too long for its column is cut: at the end, or in the middle so the start and the end stay. The whole name shows in a tooltip. |
 | Tooltip delay for long names (ms) | `appearance.name_tip_delay` | A whole number from 0 to 5000 | 500 | How long the pointer rests on a shortened file or folder name before the whole name shows. 0 shows it at once. |
 | Mark hidden and system files with ! | `appearance.mark_hidden` | On or off | On | When hidden files are shown, the icon of a hidden or system file or folder is faded with a ! over it. |
@@ -99,6 +100,7 @@ name an exported settings file carries.
 | Standard folders in the favorites column and the drive menu | `panels.favorites_places` | On or off | Off | Home, Desktop, Documents, Downloads and the other standard folders that exist, listed as Favorites above the drives of the favorites column and of the drive menu (Alt+F1, Alt+F2); a click or Enter shows the folder in the panel. |
 | Sections in the favorites column | `panels.favorites_sections` | On or off | Off | Lists the favorites column as Favorites, Devices, Connections and Shares, with plain names for volumes and a share's free space. The drive menu (Alt+F1, Alt+F2) keeps its groups. |
 | Preview column | `panels.preview_column` | On or off | Off | Quick View in a column right of the panels at the start, following the active panel from the first key or click. Ctrl+Q still shows Quick View in the other panel; the View menu shows or hides the column for the session. |
+| Inspector in the preview column | `panels.preview_inspector` | On or off | Off | Sections under the preview in the preview column with what the panel already lists about the entry under the cursor: name, kind, size, location, dates, owner and mode. Nothing more is read; the command palette shows, hides and folds the sections; the folds are kept for the next start. |
 | Volume name in the drive line | `panels.drive_line_volume` | On or off | On | Shows the drive's volume name in brackets after the drive; for a server or a WSL distribution, its name. |
 | Root and up buttons in the drive line | `panels.drive_line_buttons` | On or off | On | Ends each panel's drive line with \\ (to the drive's root) and .. (one folder up). |
 | Breadcrumb path bar | `panels.path_breadcrumbs` | On or off | Off | Shows each panel's path as folder buttons separated by ›, with the folder's item count and the volume's free space under them. A click on a folder goes there, a click on the empty rest of the row opens the path prompt, and a path too long for the panel is cut at its start with …, which goes to the nearest folder that was cut. |
@@ -340,4 +342,4 @@ bundled viewers' settings are described in [Plugins](plugins#the-bundled-viewers
 | Minutes without input before an idle update | `update.idle_minutes` | A whole number from 5 to 240 | 30 | How long nothing may happen before "when idle" restarts into the update (5 to 240). **Protected.** |
 | Days to keep the database copy after an update | `update.backup_retention_days` | A whole number from 0 to 3650 | 14 | Before every update the database is copied; after a successful update only the newest copy stays, and after this many days it is deleted too. 0 keeps it forever. **Protected.** |
 
-236 settings on 11 pages: 53 protected, 6 taking effect at the next start.
+238 settings on 11 pages: 53 protected, 6 taking effect at the next start.

@@ -79,6 +79,8 @@ Each panel has its own view and sort order.
 - **Every other row is lightly tinted** so the eye keeps its line; the cursor and marked files
   always show their own colour. Turn it off under Settings, *Appearance*, *Alternate row
   colours*.
+- **Taller rows**: Settings, *Appearance*, *Panels and lists*, *Extra row height (pt)* adds 0 to 12
+  points to every row of both lists, in the full and the brief view. The thumbnails keep their size.
 - **Colours**: the panels draw with the colour theme of the light or the dark mode - see
   [Themes](themes): built-in themes, your own ones and their editor.
 - **Colours by file type:** Settings, *Appearance*, tab *Themes*, below the themes, *Colours by file type* holds rules - a mask as for Num+
@@ -209,6 +211,13 @@ Two columns can stand beside the panels, each off by default:
   for a terminal or a tree panel. **Shift+Tab** gives it Quick View's keys while it shows a file
   (after a separate tree, when there is one); **Esc**, **Tab** or a click give them back.
   **Ctrl+Q** stays Quick View in the other panel.
+  - *Inspector in the preview column* (Settings, *Appearance*, *Panels and lists*; off by default)
+    puts two sections under the preview: **General** - name, type, size, location and dates - and
+    **Permissions** - owner, group and mode, on Windows the attributes. They show what the panel
+    already lists about the file in the preview; what a listing does not carry is left out. A click
+    on a heading folds the section, and the folds are kept across restarts. The command palette has
+    *Fold or unfold inspector section: ...* for each and *Show/hide the preview inspector* for the
+    session; an assistant has `view_fold_preview_inspector` and `view_preview_inspector`.
 
 Two more settings beside them, both off by default, say what the favorites column lists:
 
