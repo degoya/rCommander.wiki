@@ -13,7 +13,7 @@ Unpack, Find files, Quick View, Multi-rename, Synchronize folders and the termin
 - **A click** runs the button for the active panel. A button with `▾` opens its sub-bar as a menu
   under it; a click on a row of the menu runs that button, a click beside the menu closes it.
 - **Icons and tooltips**: each button shows an icon at the size Settings >
-  *Appearance* gives (see [Size and look](#size-and-look)) - its own symbol (a file, or one of rCommander's
+  *Appearance* > *Bars* gives (see [Size and look](#size-and-look)) - its own symbol (a file, or one of rCommander's
   [own symbols](#choosing-a-symbol)), else a user command's symbol, else for rCommander's
   commands the matching icon (Reread, Brief, Full, Pack, Unpack, Find files, Quick View and
   others), else on Windows the program's own icon. Only a button with no icon at all shows its
@@ -39,7 +39,7 @@ the bar's menu - the same kind of menu as the file list's:
 | *Delete* | Takes the button out of the bar (only on a button). |
 | *Insert button...* | Adds a new button after this one in the button bars window (only on a button). |
 | *Edit bar...* | Opens the bar in the button bars window. |
-| *Symbol size* | 16, 24, 32 or 48 pixels, the size in force checked; *Other...* opens Settings > *Appearance* > *Window*, where any size from 16 to 48 can be typed. |
+| *Symbol size* | 16, 24, 32 or 48 pixels, the size in force checked; *Other...* opens Settings > *Appearance* > *Bars*, where any size from 16 to 48 can be typed. |
 | *Flat buttons* | Switches the flat look on and off for both bars (checked while on). |
 | *Hide button bar*, *Hide vertical button bar* | Hides the bar; the *View* menu brings it back. |
 
@@ -125,7 +125,7 @@ the drive buttons, the command line, the status bar and the function-key bar. Th
 hides it too. The command palette (Ctrl+Shift+P) has *Show/hide the button bar* and *Show/hide the
 vertical button bar*; they have no key of their own. Total Commander's `cm_VisButtonBar` and
 `cm_VisButtonBar2` do the same in a button or a [user command](commands#user-commands), which can
-be given a key on the Shortcuts tab. The same switches are in Settings > *Appearance* > *Window*,
+be given a key on the Shortcuts tab. The same switches are in Settings > *Appearance* > *Bars*,
 with which bar each place shows and the size and look of the buttons:
 
 | Setting | Default |

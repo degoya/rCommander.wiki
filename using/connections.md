@@ -17,7 +17,7 @@ and connections on the left, the selected connection's form on the right. It ope
 keyboard in the tree, on the connection you used last (the one you last connected to, or the row
 you left the manager on), so the arrows and Enter choose at once; a folder that holds it opens.
 Typing a letter there puts it into *Filter by name or host*, which filters as you type; the arrows
-and Page Up/Down still move in the tree, Enter connects. Settings page *Keyboard*, *The connection
+and Page Up/Down still move in the tree, Enter connects. Settings page *Keyboard*, tab *Keys*, *The connection
 manager opens in its list, on the connection used last*, off: the manager opens in the filter. Tab and Shift+Tab go round everything in the manager - the filter, the
 tree, the buttons under it, each field of the form and the buttons - and the keys work where the
 frame is. Escape closes the manager from anywhere in it.
@@ -27,7 +27,7 @@ window beside it - the main window's keys go to the panels while the manager doe
 keyboard. It opens where you left it; **Ctrl+F** brings it to the front, its X closes it as Escape
 does. *Run command* opens over it, in its window; the login-script editor opens in a window of
 its own beside it. Settings page
-*Appearance*, *Dialogs in windows of their own*, switches this off: the manager then opens
+*Appearance*, tab *Window*, *Dialogs in windows of their own*, switches this off: the manager then opens
 over the main window.
 
 **The tree** (for example *Customers / Acme / web-01*): folders nest up to 32 levels, names are
@@ -77,7 +77,7 @@ narrow tree shows the names alone. The manager fills the window but for a margin
 **The form** of a connection: *Name*, *Protocol* (SSH, FTP (unencrypted), FTPS (explicit TLS),
 FTPS (implicit TLS)), *Host*, *Port*, *User*, *Log in with* (*Password*, *Private key*, *SSH agent
 or Pageant*, *Keyboard-interactive*, *Anonymous*), *Password*, *Private key file* (**Browse...** opens
-Windows' file dialog in `~/.ssh`; with *Take the key file into the vault when saving*), *Key passphrase*, *Login script*, *Opens as* (*Files* or
+Windows' file dialog in `~/.ssh`; with *Take the key file into the vault when saving*), *Key passphrase*, *Login script*, with a key or an agent *Password (script/sudo)* (see [Login scripts](#login-scripts)), *Files as root (sudo)* (see [Files as root](#files-as-root)), *Opens as* (*Files* or
 *Terminal*), *Start folder*, *Theme (light)* and *Theme (dark)* (see below), *Notes* and *Show in
 the drive bar*. *Save* checks every field and
 shows a problem at the field; nothing is saved while one is wrong - a name, user or start folder
@@ -98,7 +98,7 @@ waits for the answer; a server that does not answer takes as long as its timeout
 connection - its list, headers and tab - and its SSH terminal draw in that theme, so you tell
 servers apart at a glance; the other panel, the menus and the dialogs keep the window's theme.
 Local and WSL terminals always use the window's theme. Only themes of the matching mode are
-offered; a theme you delete falls back to *Default*. **Settings > Appearance > Theme and window >
+offered; a theme you delete falls back to *Default*. **Settings > Appearance > Window >
 Themes of the connections** turns the colours per connection off without forgetting them.
 Duplicate, the export and the import carry the two themes; an import into a rCommander that lacks
 the theme brings the connection in without one and says so.
@@ -132,13 +132,13 @@ local drive (see [Panels](panels#server-panels)).
   *Connected* in the drive menu. A click takes the panel back to the folder last shown there,
   without logging in again; a right click (or Shift+F10 on its row in the menu) offers
   *Disconnect*, also when no panel shows the server. *Show open connections in the drive bar*
-  (Settings, page *Folders*, on) switches the buttons off.
+  (Settings, page *Folders*, tab *Drives*, on) switches the buttons off.
 - **Typed:** the path bar's *Go to:* field takes `sftp://<connection name>/<path>` and
   `ftp://<connection name>/<path>` (also `ftps://`).
 - **Back where you were:** opening a server again returns to the folder the panel last showed
   there.
 - **Large folders** show their first entries while the rest is still arriving; the *Owner*
-  column (Settings, *Appearance*) shows who owns each entry (see
+  column (Settings, page *File lists*, tab *Columns*) shows who owns each entry (see
   [Panels](panels#server-panels)).
 
 **Ctrl+Shift+F** in the file list closes the active panel's server connection. Every panel that
@@ -314,7 +314,7 @@ If your keys are already in an agent, rCommander uses them and stores nothing.
 - **Certificates** an agent holds for its keys are offered too, before the keys (see
   [OpenSSH certificates](#openssh-certificates)).
 - **At a login** the connection's own key is offered first, then the agents' keys, at most
-  Settings, page *Terminal*, *Most agent keys offered per login* (5, 1 to 20) - a server counts
+  Settings, page *Terminal*, tab *SSH*, *Most agent keys offered per login* (5, 1 to 20) - a server counts
   every key it is offered against its limit of tries.
 
 ## Import from `~/.ssh/config`
@@ -361,7 +361,7 @@ connection manager, or an assistant over MCP (`connections_import_ssh_config`).
 
 ## Import from Total Commander
 
-**Settings → Import → Import from Total Commander...** takes over what you set up in Total
+**Settings > Import/Export > Import from Total Commander...** takes over what you set up in Total
 Commander (it moved there from the connection manager, because it brings more than connections): the directory hotlist, the folder tabs, the list colours and the list font from `wincmd.ini`, and the FTP, FTPS and SFTP
 connections from `wcx_ftp.ini`. An assistant can do it over MCP (`import_total_commander`), never
 with passwords.
@@ -460,7 +460,7 @@ paste the `otpauth://totp/...` link or the Base32 secret from the authenticator 
 connection's *One-time code seed*. The seed is stored in the vault, and at the login rCommander
 answers the server's question for a code (`verification code`, `one-time`, `OTP`, `token`) with
 the current code; the other questions are answered as before. Without a seed the question stays
-unanswered, as before. *Answer one-time code questions at the SSH login* (Settings, on by
+unanswered, as before. *Answer one-time code questions at the SSH login* (Settings, page *Terminal*, tab *SSH*, on by
 default) switches it off. A server that asks for the code only after the login gets it from a
 login script's *Send one-time code* step. The seed and the codes never appear in logs or MCP
 answers; an assistant only sees that a connection has a seed. With a password-manager plugin
@@ -476,7 +476,7 @@ one on Linux for two. rCommander finds out once when it opens the server's files
 the home folder under its own name and in the other case - it writes nothing. Where case does not
 count, copying `Data` into `data\sub` is refused as a copy into itself, and renaming `a.txt` to
 `A.TXT` goes through a temporary name, so the new case sticks. *Upper and lower case on SFTP
-servers* (Settings, page *Transfers*, *Detect for each server*) sets it for every server instead,
+servers* (Settings, page *Transfers*, tab *Servers*, *Detect for each server*) sets it for every server instead,
 where the check guesses wrong - for connections made after the change.
 
 **When it fails**, the answer says why:
@@ -493,6 +493,39 @@ where the check guesses wrong - for connections made after the change.
 | *The SSH server offers no SFTP.* | The server allows a login but no file access over SFTP |
 | *The SFTP server did not answer in time.* | A listing or a file request took too long |
 | *The folder on the server holds more entries than a listing may show.* | More than 500,000 entries; over FTP a listing past that number fails as a protocol error |
+
+### Files as root
+
+A panel can show and change a server's files as root while you log in as a normal user. Switch on
+*Files as root (sudo)* in the connection's form; it is off by default. The server needs `sudo`, with
+a rule that lets your user run `sftp-server` as root.
+
+- **The password.** rCommander first tries `sudo` without one. If `sudo` asks, it gets the
+  connection's password: the login password, or with a key or an agent *Password (script/sudo)*.
+  Without a stored one you are asked. It is sent once, never appears in a command line or a log, and
+  a wrong one is not tried again by itself.
+- **How you see it.** The tab carries a small red shield; its tooltip says *Files as root*.
+- **Back and forth.** The tab's menu (right click) switches this tab between *Files as root* and the
+  login user, as does *Show the server's files as root, or as the login user* in the command palette.
+- **Without the option**, a folder your user may not open offers *Open as root* in the status line:
+  until rCommander is closed, or *Always for this connection*.
+- **Overwriting a file keeps its owner, group and rights**, also when you edit it with F4. A new file
+  belongs to root.
+- **Path of sftp-server** is needed only when the program is in none of the usual places.
+- **Assistants** can never switch this on. Before one reads root's files, rCommander asks you once per
+  connection; your yes holds until rCommander closes or you switch *Files as root* off. Every call
+  that writes there asks you each time. Both hold whatever your rules allow otherwise, also for a tab
+  behind another one. Without an answer, or without a window, the call is refused.
+
+| Message | What to do |
+| --- | --- |
+| *The server has no sudo...* | Install `sudo`, or log in as a user with the rights |
+| *sudo on the server does not allow this user...* | Add a rule for your user to the sudoers file |
+| *sudo did not accept the connection's password...* | Correct the password in the connection's form |
+| *sudo on the server runs only from a terminal...* | `requiretty` is set; remove it for your user |
+| *The server's sftp-server program was not found...* | Enter its path in the connection's form |
+
+After any of these the panel stays where it was; it never shows the normal user's files instead.
 
 ### OpenSSH certificates
 
@@ -513,7 +546,7 @@ trusts the CA instead of each key. rCommander logs in with such a certificate:
 - **The connection form** shows under the stored key *Certificate <key id> for <principals>* and
   its validity; an expired one, or one not yet valid, shows in red before you connect. Once a
   CA renews it, take the key in again.
-- *Use OpenSSH certificates at the SSH login* (Settings, page *Terminal*, on) switches it off:
+- *Use OpenSSH certificates at the SSH login* (Settings, page *Terminal*, tab *SSH*, on) switches it off:
   keys then log in alone and the agents' certificates are passed over.
 
 An assistant sees a stored key's certificate - key id, serial, principals, validity, the CA's
@@ -559,7 +592,7 @@ connection's form lists them, up to 32 per connection:
 - **Who reaches it:** every program and every user of this computer can reach a forwarded port,
   also on `127.0.0.1`, and through it the target. Only `127.0.0.1` and `::1` are offered;
   `0.0.0.0`, `::` or another address that other computers reach needs *Allow port forwards from
-  other computers* (Settings, page *Terminal*, off) - and the firewall will ask. A port another
+  other computers* (Settings, page *Terminal*, tab *SSH*, off) - and the firewall will ask. A port another
   program holds, or one under 1024 without the rights, does not start, and the message says why.
 - *Reconnect port forwards after a lost session* (on): the next connection through a forward
   connects its session again; off, a lost session stops its forwards.
@@ -639,7 +672,7 @@ does not trust - a Proxmox node signs its own - becomes the certificate question
 
 A machine without an address is not created; the preview lists it as left out.
 
-The inventory plugins for particular systems are installed like any plugin (*Settings, Plugins*);
+The inventory plugins for particular systems are installed like any plugin (Settings, page *Plugins*, tab *Installed*);
 `rcommander plugin new --type inventory` starts one of your own
 ([Plugin development](plugin-development)). An assistant lists the inventories and
 starts a sync over MCP (`inventory_sources`, `inventory_refresh`); setting one up or deleting it
@@ -672,20 +705,27 @@ then the *Steps*. They are numbered cards joined by a line and run from top to b
 its kind, its fields, the arrows *Move up* and *Move down* and *Remove*; *Press Enter after* is a checkbox, and *Add a
 step:* adds one at the end. A *Send secret* step chooses its secret in a list: the connection's
 password or one stored with the script. *Secrets stored with this script* (*Label*, *Value*,
-*Store*, once the script is saved) keeps passwords other than the login's - **sudo's or root's
-password goes here** when the connection logs in with a key. A *Send secret* step says so while
+*Store*, once the script is saved) keeps passwords that belong to the script rather than to one
+connection, such as root's for `su -`. A *Send secret* step says so while
 no secret is stored, and warns in red when the step before it does not wait for a password
-prompt: the secret could be typed into the shell and kept in its history (Settings > Terminal >
+prompt: the secret could be typed into the shell and kept in its history (Settings > Terminal > SSH >
 *Warn when a login script types a secret without a password prompt*). A pattern that is not a
 valid regular expression shows at its field and is not saved. *Test run* plays the script against
 a sample you paste (*Run against the sample*) and says which step matched on which line, or where
 it stopped. *Save* (Enter), *Close* and, at the left, *Delete* are the button row at the bottom.
 
 Example - a server you log in to with a key, then `sudo -i`: start from the template *sudo -i
-with password*, *Save*, store your sudo password under *Secrets stored with this script* (say
-with the label `sudo`), choose `sudo` in step 3's list, *Save* again, and pick the script under
-*Login script* in the connection. It runs when the connection opens as a terminal (*Opens as*),
-not in the file view.
+with password*, *Save*, pick the script under *Login script* in the connection, and type your sudo
+password into *Password (script/sudo)* below it. The script runs when the connection opens as a
+terminal (*Opens as*), not in the file view; for files see [Files as root](#files-as-root).
+
+**The password beside a key or an agent.** *Password (script/sudo)* shows as soon as the chosen
+script sends the connection's password; otherwise the switch *Password for the login script or
+sudo* opens it. It is encrypted in the vault like the other secrets and serves the login script
+and [files as root](#files-as-root) only: it is never used to log in to the server, and the key's passphrase is never sent in its
+place. Without one stored, saving says so, and opening the terminal asks for it - with **Store in
+the vault**, or for this terminal only. An assistant's call is never asked: its terminal opens and
+the script stops with the reason.
 
 **In action:** when an SSH terminal opens, the connection's script runs on the new shell before
 you can type: the status line shows *Login script <name>: step 2 of 4 - Ctrl+C stops it.* and
@@ -711,7 +751,7 @@ against the system's authorities first; for one they do not vouch for, you decid
 An FTP server opens in a panel as an SSH server does; a large folder fills in while it arrives.
 Links show at once, as links: rCommander asks the server what one points to only when you enter,
 open or copy it, and from then on a link to a folder shows as a folder. *Look up FTP links when
-listing* (Settings, page *Transfers*, off) asks for every link of a listing instead - up to 64,
+listing* (Settings, page *Transfers*, tab *Servers*, off) asks for every link of a listing instead - up to 64,
 shown last once the listing is in - for connections made after the change. rCommander keeps one
 connection per server
 for listings and commands and up to two more for transfers; a third transfer waits. An idle
@@ -734,7 +774,7 @@ the password unencrypted?* - **Send this time** (the next connection only), **Se
 rCommander closes** (that server, until you quit), or **Cancel**, which sends nothing. While
 the question waits, the status bar shows no error; after a yes the connection opens right away in
 the same panel, unless that panel went somewhere else meanwhile. An anonymous login sends no password and never asks. *Ask before a password
-goes over plain FTP* (Settings, page *Transfers*, on) off logs in at once and only warns
+goes over plain FTP* (Settings, page *Transfers*, tab *Servers*, on) off logs in at once and only warns
 afterwards. An assistant cannot answer this question: its FTP login is refused (*Allow it in
 rCommander first*) and the question waits in the window for you.
 
@@ -772,9 +812,9 @@ never switches the check off; it asks you once, as for an SSH host key.
   your disk and constant memory; within one SFTP server it uses its one connection. If the
   target fails, the error says so (*On the target:*); a lost connection on either side resumes
   as below.
-- **At once:** two transfers per server and four in all by default (settings page *Transfers*).
+- **At once:** two transfers per server and four in all by default (settings page *Transfers*, tab *Queue*).
 - **Rights of an SFTP upload:** while it runs, the file on the server is readable by you alone;
-  once complete it gets *Rights of a completed SFTP upload* (Settings, page *Transfers*):
+  once complete it gets *Rights of a completed SFTP upload* (Settings, page *Transfers*, tab *Servers*):
   *Everyone may read* (644, the default), *The group may write too* (664) or *Only you* (600). A
   copy that keeps the source's attributes sets those afterwards; a file overwritten in place keeps
   its own rights. For connections made after the change.
@@ -785,7 +825,7 @@ never switches the check off; it asks you once, as for an SSH host key.
   are used up the job pauses as *Interrupted - resume or cancel* in the
   [queue](panels#queue-window); quitting rCommander keeps it, and after the next start a notice
   says how many interrupted transfers wait there. Cancel removes the part. A copy that finds a
-  part an earlier copy left asks with **Resume** beside *Overwrite*. Settings page *Transfers*:
+  part an earlier copy left asks with **Resume** beside *Overwrite*. Settings page *Transfers*, tab *Advanced*:
   *Retries after a lost connection* and *First wait before a retry*.
 
 ## Editing files on a server
@@ -796,7 +836,7 @@ in a folder only you can read, and your editor or program opens the copy. rComma
 
 - **When you save**, it asks *Upload the change?* - *Upload* or *Not now*, with *Upload changes
   without asking* to stop asking. *After a server file opened for editing is saved* (Settings,
-  page *Programs*) chooses *Ask* or *Upload without asking*.
+  page *Programs*, tab *Server files*) chooses *Ask* or *Upload without asking*.
 - **Before an upload** the file on the server is looked at (*Check the server's file before an
   upload*, on): if its size or time changed since you opened it, you choose *Overwrite*, *Upload
   as copy* (beside it) or *Not now*; if it is gone, *Upload anyway*. The upload goes to a
@@ -811,7 +851,7 @@ in a folder only you can read, and your editor or program opens the copy. rComma
   *Upload*, *Discard* or *Later* for each.
 - **Programs:** Enter refuses a server file that would run as a program (an extension of
   `PATHEXT` on Windows, an execute bit elsewhere) - copy it first with F5, or turn on *Enter
-  opens programs on a server* (Settings, page *Programs*).
+  opens programs on a server* (Settings, page *Programs*, tab *Server files*).
 - **Download mark (Windows):** every copy fetched for editing gets the mark a browser gives a
   download - a `Zone.Identifier` stream with `ZoneId=3`, the Internet zone - so SmartScreen warns
   before it runs and Office opens it in Protected View. The mark is set before rCommander notes

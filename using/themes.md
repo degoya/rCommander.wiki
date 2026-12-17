@@ -10,7 +10,7 @@ background. Every theme is either light or dark.
 ![The Themes tab of the settings with the theme of the light and the dark mode and the list of built-in and own themes](images/screenshots/settings-themes.png)
 
 **Settings > Appearance > Themes** names one theme for the light mode and one for the dark mode.
-**Settings > Appearance > Theme** (System, Light, Dark) still decides which mode is in use:
+**Settings > Appearance > Window > Theme** (System, Light, Dark) still decides which mode is in use:
 *System* follows Windows (or macOS) when it switches between light and dark, also while
 rCommander runs. A change takes effect at once, open terminals included; their text stays.
 
@@ -115,7 +115,7 @@ A panel on the distribution (`\\wsl.localhost\<distro>\...` or `\\wsl$\<distro>\
 the distribution's WSL terminal draw with it; the other panel, menus and dialogs keep the
 window's theme. A change recolours open terminals.
 
-The switch **Themes of connections and WSL distributions** (tab *Theme and window*) turns both
+The switch **Themes of connections and WSL distributions** (tab *Window*) turns both
 off: then everything draws in the window's theme, and the choices are kept. The choices travel
 with the settings export; a theme the importing machine lacks is left out, and the import says
 so.

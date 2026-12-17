@@ -18,7 +18,7 @@
 rCommander reads RAR archives through an UnRAR program you install: on Windows WinRAR's
 `UnRAR.exe` (found by itself in `Program Files\WinRAR`), on Linux and macOS the `unrar` package
 (found on the `PATH`, on macOS also in `/opt/homebrew/bin` and `/usr/local/bin`). To use another
-copy, choose it under **Settings > Programs > UnRAR program**; the line below the field names the
+copy, choose it under **Settings > Programs > Programs > UnRAR program**; the line below the field names the
 program found.
 
 With a program, Enter (or Ctrl+PgDn) opens a `.rar` like a folder, a multi-part set from its first
@@ -36,7 +36,7 @@ archives.
 
 - **Enter on a zip, 7z or tar file** opens it in the panel like a folder.
   Enter goes by the file name, so `.docx` or `.jar` files still open in their program; Settings,
-  page *Folders*, *Enter opens archives* turns this off. **Ctrl+PgDn** opens any file whose
+  page *Folders*, tab *Selection and mouse*, *Enter opens archives* turns this off. **Ctrl+PgDn** opens any file whose
   content is an archive, whatever its name.
 - The path bar runs on through the archive (`C:\data\backup.zip` › `docs`), the size column shows
   the packed size, and `..` at the archive's root returns to the folder, with the cursor on the
@@ -79,7 +79,7 @@ the new archive beside the old one, reads it back, and only then puts it in the 
 A cancel, an error or a crash leaves the old archive exactly as it was; at most an unfinished
 `.rcpart` file stays beside it, and the next change of the same archive removes it. Entries that stay are copied as they are - a zip entry without
 unpacking it, a 7z block without decoding it unless an entry is deleted from it - so their
-checksums and dates stay. *Check a changed archive* (Settings, page *Folders*, on) is the read
+checksums and dates stay. *Check a changed archive* (Settings, page *Folders*, tab *Advanced*, on) is the read
 back; off, a large archive is not read a second time.
 
 It is refused, and the archive left alone, when:
@@ -163,7 +163,7 @@ the packed files (move to archive)* already ticked.
   fails at once, before anything is written, and the error says how much it needs and how much
   is free.
 - **Decoder memory** is limited too: an xz or 7z archive whose compression needs more working
-  memory than Settings, page *Folders*, *Archive decoder memory (MiB)* allows (256 by default,
+  memory than Settings, page *Folders*, tab *Advanced*, *Archive decoder memory (MiB)* allows (256 by default,
   16 to 4096) is refused before it is unpacked - even a tiny file could otherwise ask for
   gigabytes.
 - A damaged archive answers with an error.

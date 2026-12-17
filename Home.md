@@ -58,7 +58,7 @@ macOS packages ship with every release since 0.9.0.
   to them, phones and cameras on USB (MTP) as devices. *In the current build: SSH servers open in a panel over SFTP, FTP and FTPS servers
   over FTP.*
 - **A small connection manager.** SSH, FTP and FTPS servers in folders (Ctrl+F), passwords and
-  keys in an encrypted vault, ssh-agent and Pageant, import from `~/.ssh/config` and, under Settings → Import,
+  keys in an encrypted vault, ssh-agent and Pageant, import from `~/.ssh/config` and, under Settings > Import/Export,
   from Total Commander (hotlist, tabs, connections), login scripts such as `sudo -i` that run when an SSH
   terminal opens, a command run on a server, host-key and FTPS certificate questions in the
   window, connection tests, quick connections on Ctrl+N; jump hosts, local port forwards and

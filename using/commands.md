@@ -109,6 +109,11 @@ key bound to a user command keeps its `em_...` name.
 The command palette lists each user command as *Command: <tooltip or name>* and each Start menu
 entry as *Start: <title>*.
 
+It also lists every page and tab of the settings, such as *Settings: Appearance > Bars* or
+*Settings: Vault*: type part of the page's or the tab's name, and Enter opens exactly that place.
+These rows stand after all others. A single setting is found by the search inside the settings
+(Ctrl+F there, see [Settings](first-steps#settings)).
+
 ## Starting as administrator
 
 On **Windows**, a `*` in front of a command starts it as administrator; Windows asks its own
@@ -127,7 +132,7 @@ only*; rCommander never falls back to starting the program without the rights yo
 
 ## Importing from Total Commander
 
-The import from Total Commander (**Settings → Import → Import from Total Commander...**, see
+The import from Total Commander (**Settings > Import/Export > Import from Total Commander...**, see
 [Connections](connections#import-from-total-commander)) also reads *User commands (usercmd.ini)*
 and the *Start menu ([user] in wincmd.ini)* into its preview. Total Commander's `cm_` names
 become rCommander's rows; one rCommander does not know stays as written and is named in the

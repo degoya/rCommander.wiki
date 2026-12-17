@@ -18,7 +18,7 @@ only the file it is asked to show, and rCommander draws whatever it returns. Wri
 ## The Plugins page
 
 **Configuration > Plugins...** in the menu bar opens it, as does Settings, page *Plugins*. It has
-two tabs: *Installed* and *Global settings* (**Ctrl+Tab** switches them).
+three tabs: *Installed*, *Settings* and *Advanced* (**Ctrl+Tab** switches them).
 
 The tab *Installed* lists every installed plugin with its version, kind and state (*On*,
 *Off*, *Suspended*; *bundled* for one that came with rCommander, *unsigned* for one installed in
@@ -62,7 +62,7 @@ window - an AI assistant cannot.
 ### Enable, disable, versions
 
 - *Disable* switches a plugin off - the built-in viewer shows its files again - and *Enable*
-  back on. *Run plugins* on the tab *Global settings* switches every plugin off at once.
+  back on. *Run plugins* at the top of the tab switches every plugin off at once.
 - *Versions* lists what is installed. *Roll back* runs the previous version; *Remove version*
   removes one that is not running and not open in a viewer (*in use*).
 - *Remove old versions...* (below the list of plugins) removes every old version of every plugin
@@ -83,9 +83,9 @@ window - an AI assistant cannot.
   (`plugins.recent_calls_shown`, 0-100, default 10) sets how many; 0 hides the list, the summary
   stays.
 
-### Global settings
+### Settings for every plugin
 
-The tab *Global settings* holds what applies to every plugin:
+The tabs *Settings* and *Advanced* hold what applies to every plugin:
 
 | Setting | What it does |
 | --- | --- |
@@ -377,7 +377,7 @@ The **SVG viewer** is for `.svg` and `.svgz` files.
 - **Picture** (shown first) - the drawing rendered: paths, gradients, transformations, embedded
   pictures, and text in a bundled font (Lato), since the plugin sees no installed fonts. Zoom and
   fit work as for any picture; a drawing larger than *Largest picture shown at full detail*
-  (Settings, *Appearance*, tab *Viewer*) is scaled down.
+  (Settings, page *Viewer*, tab *Display*) is scaled down.
 - **Source** (press **7**, and **7** again for the picture) - the SVG coloured like the XML
   viewer's. It is written only when you first switch to it, so Quick View stays quick.
 - **Size**: the longest side 512, 1024 (default) or 2048 pixels. **Background**: transparent,

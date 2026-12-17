@@ -18,7 +18,7 @@ contrast and text size; it does **not** work with a screen reader yet.
   checkbox, the arrows choose in a list or a group, Escape cancels. Every control shows a focus
   ring when it has the keyboard.
 - **Access keys.** Hold Alt and the dialogs underline one letter per button, checkbox and caption;
-  Alt with the letter presses it. **Settings > Keyboard > General > Always underline access keys** shows
+  Alt with the letter presses it. **Settings > Keyboard > Keys > Always underline access keys** shows
   the letters without Alt.
 - **The menu bar.** Alt with a menu's underlined letter opens it; the arrows, Enter and Escape
   work in it.
@@ -32,7 +32,7 @@ contrast and text size; it does **not** work with a screen reader yet.
 
 - **Visible focus.** The active panel's cursor row is filled in the accent colour with a bar on
   its left; the other panel's cursor row is tinted more quietly. Turn on **Outline the inactive
-  panel's cursor** (Settings, Lists) when that tint is too faint for you: the other panel's cursor
+  panel's cursor** (Settings, File lists, tab *Rows*) when that tint is too faint for you: the other panel's cursor
   row then gets a thin frame, in the colour your theme sets for *Outline of the inactive cursor*
   (theme editor). Text fields, lists and checkboxes have a border you can see without focus.
 - **Captions on fields.** Every text field has a caption beside or above it that stays while you
@@ -74,7 +74,7 @@ window with a title and nothing inside it.
 The one part a screen reader can read is the **Windows menu bar**. On Windows rCommander normally
 draws its own menu bar in the theme's colours, which a screen reader cannot read. When a screen
 reader is running at start, rCommander uses the Windows menu instead - unless you chose a menu
-bar style yourself in **Settings > Appearance > Theme and window > Menu bar style**. You can pick
+bar style yourself in **Settings > Appearance > Bars > Menu bar style**. You can pick
 *Windows menu* there at any time.
 
 rCommander will take screen-reader support as soon as a released version of iced offers it.

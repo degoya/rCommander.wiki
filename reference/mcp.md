@@ -17,7 +17,7 @@ and menus use - an MCP `navigate` moves the panel you are looking at.
 
 Whatever an agent reads through rCommander - file names, file contents, terminal screens - it
 passes to the provider of its AI client, which may process it in another country. You choose the
-agent and set what it may read (*Settings -> MCP server*, the rights of the tools); for that
+agent and set what it may read (*Settings > MCP server > Approvals*, the rights of the tools); for that
 processing you or your organisation are responsible. rCommander itself contains no AI system: it
 is a tool interface, so the EU AI Act's transparency duties (Art. 50) fall on the provider of the
 AI system you connect.
@@ -110,7 +110,7 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
   pass it back as `cursor` for the next page. The listing is kept between its pages, so the pages
   of one folder repeat or skip nothing; a cursor of another call or folder is `invalid_params`.
 - **The tool list follows your rights.** `tools/list` leaves out the tools whose class you set to
-  *Denied* (Settings, page *MCP server*); calling one all the same answers `policy_denied`. Each
+  *Denied* (Settings, page *MCP server*, tab *Approvals*); calling one all the same answers `policy_denied`. Each
   listed tool carries the MCP hints of its class: `readOnlyHint`, `destructiveHint` and, for the
   tools that run programs, `openWorldHint`.
 
@@ -320,6 +320,7 @@ rCommander's window.
 | `connections_test` | write | Tests a connection without keeping a session - SSH or FTP: connect, check the host key, log in, disconnect; answers the login method and the time it took. |
 | `connections_session_prefs` | read | A connection's session settings: the order of login methods, the one agent key to offer, keepalive (30 s) and idle close (10 minutes). |
 | `connections_set_session_prefs` | write | Changes them for the connection's next session. |
+| `connections_root_files` | read | Whether a connection shows its files [as root](connections#files-as-root), and the path of its `sftp-server`. Only you can change it, in the window. Reading root's files asks you once per connection, every call that writes there asks each time, whatever the rules allow. A program of Code Mode is refused with `root_files_ask` until you allowed reading. |
 | `ssh_exec` | exec | Runs one command on an SSH connection's server, without a terminal, and waits for it: `stdout`, `stderr` (each kept up to `max_output_bytes`, 1 MiB by default, 4 MiB at most, then `stdout_truncated` / `stderr_truncated`), `exit_code` or `exit_signal`, `timed_out` and `duration_ms`. `timeout_secs` stops it (60 by default, 3600 at most), keeping the output so far; `stdin` feeds it text. `command` and `stdin` take at most 1000 characters. No login script runs, and nothing can answer a prompt such as a `sudo` password. |
 
 A connection needs its secrets from the vault. While the vault is locked these tools answer
@@ -485,7 +486,7 @@ program calls rCommander's reading tools itself, filters and joins their answers
 result goes back to the agent - for work over many files or folders that saves most of the text
 an agent would otherwise read. For a single call it saves nothing.
 
-It is **off** by default. Switch it on in Settings, page *MCP server*: *Allow Code Mode (programs
+It is **off** by default. Switch it on in Settings, page *MCP server*, tab *Server*: *Allow Code Mode (programs
 that call reading tools)* (`mcp.code_mode`). Like every setting on that page, no agent can change
 it. Off, the two tools below are not offered and a call of either answers `code_mode_off`.
 
@@ -603,7 +604,7 @@ associations; making a copy portable. They form their own class, **GUI only**: t
 - **The start workspace is yours.** `settings_set` refuses `workspaces.on_start` with
   `setting_protected`: a workspace opened at the next start could open terminals and SSH sessions
   no one was asked about.
-- **Optionally, the panels are the agent's ground.** Settings, page *MCP server*, *Ask before
+- **Optionally, the panels are the agent's ground.** Settings, page *MCP server*, tab *Approvals*, *Ask before
   reading or writing outside the panels' folders* (off) makes every reading or writing tool ask
   first when a file or folder it names lies outside the two folders the panels show - judged
   where the path really leads, so neither `..` nor a link inside a panel leaves it unasked. The
@@ -699,21 +700,21 @@ in the command palette (Ctrl+Shift+P), takes everything back. Settings, page *MC
 server*, *Minutes an executing call stays allowed* sets the time (30; 0 never offers it).
 
 Without a window (`rcommander mcp` with nothing running) there is nobody to ask: a tool that
-asks is refused (`headless_ask_denied`). Settings, page *MCP server*, *Allow confirmation codes
+asks is refused (`headless_ask_denied`). Settings, page *MCP server*, tab *Approvals*, *Allow confirmation codes
 without a window* lets such a call hand out a confirmation code instead - but nothing then proves
 that you saw it. Such a code is fixed to the panels as the first call found them: its answer
 names the arguments with the selection or the entry under the cursor written out, and the call
 with the code runs exactly those, whatever is selected by then; a panel that shows another
 folder by then ends it with `panel_changed`.
 
-You set the rights per class in Settings, page *MCP server*: *Allowed*, *Ask* or *Denied* each
+You set the rights per class in Settings, page *MCP server*, tab *Approvals*: *Allowed*, *Ask* or *Denied* each
 for *Read*, *Write*, *Delete, overwrite, read screens* and *Run programs*. *Denied* refuses with
 `policy_denied`; *Ask* is the question or the confirmation code above. The rights are stored in the setting
 `mcp.policy`, which no MCP tool can change.
 
 ### The call log
 
-Settings, page *MCP server*, *Calls of the agents* lists every tool call an agent made and what
+Settings, page *MCP server*, tab *Log*, *Calls of the agents* lists every tool call an agent made and what
 rCommander decided: *allowed*, *asked* (a confirmation code handed out), *confirmed* (by you, an
 allowance for the session or a redeemed code), *declined* (you said no, the time ran out or
 nobody could be asked), *denied* (by the rights above), *refused* (before the rights: a secret, a

@@ -19,7 +19,7 @@ is never replaced unless you ask for it.
 3. Tick **Replace the file if it exists** only if you mean to overwrite an older backup.
 4. Click **Back up**. The status bar shows the path and the size when it is done.
 
-Backups with a generated name are kept up to Settings, page *Exchange*, *Automatic backups to keep* (10 by
+Backups with a generated name are kept up to Settings, page *Import/Export*, *Automatic backups to keep* (10 by
 default): after a new one the oldest generated ones are removed. A backup you named yourself is
 never removed, nor is the safety copy a restore makes.
 

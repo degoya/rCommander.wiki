@@ -17,7 +17,7 @@ connect, connecting and disconnecting network drives, pack and unpack, creating 
 and combine, the directory hotlist and *Run command*. The small questions - an AI agent's call
 (starting on *Deny*), a host key, a certificate, an archive password, quitting while jobs run -
 open in a window above the one they belong to, one at a time. The X of the title bar and Alt+F4 do what Escape does
-there. Settings page *Appearance*, *Dialogs in windows of their own*, switches this off: they
+there. Settings page *Appearance*, tab *Window*, *Dialogs in windows of their own*, switches this off: they
 then open over the main window.
 
 ## Find files
@@ -48,14 +48,14 @@ panel's folder.
   An archive inside an archive is not opened; an encrypted entry, or an archive the archive
   limits stop (see [Archives](archives#safety)), is skipped while the search goes on. A hit shows
   as `backup.zip › docs\notes.txt`. *Find files starts with Search archives ticked* (Settings,
-  page *Folders*) sets the box's start.
+  page *Folders*, tab *Search and filters*) sets the box's start.
 - **Everything** (General tab, Windows): where [Everything](https://www.voidtools.com) 1.4 or
   later runs, tick *Everything*, or type `ev:` before the masks, and the candidates come from
   Everything's index instead of a walk through the folders. Exclusions, filters, depth, hidden
   files and the text search stay rCommander's: every candidate is checked as in a normal search,
   so the hits are the same, only sooner. A regular expression, *Search archives* or a folder
   outside the drives walks the folders as before; so does a search when Everything does not
-  answer within 10 seconds. *Find files offers Everything* (Settings, page *Folders*) hides the
+  answer within 10 seconds. *Find files offers Everything* (Settings, page *Folders*, tab *Search and filters*) hides the
   box.
 - **Enter** (*Start search*) runs the search in the background; hits appear while it runs, and
   **Stop** or Esc ends it.
@@ -100,7 +100,7 @@ goes: its subfolders largest first, with *Size*, *Share*, *Files* and *Folders*,
   opens the folder in the panel, **Ctrl+R** (*Read again*) reads it all again.
 - The tab *Largest files* lists the largest files found; *Feed to listbox* hands them to the panel
   as a flat list.
-- *Disk usage shows* (Settings, page *Folders*): the bytes of the files, or the space they occupy
+- *Disk usage shows* (Settings, page *Folders*, tab *Drives*): the bytes of the files, or the space they occupy
   on the volume where the file system says (a dash elsewhere). *Largest files listed*: 10 to
   1000.
 - Folders that cannot be read are counted and named; reading stops at 1,000,000 folders.
@@ -110,7 +110,7 @@ An assistant gets the same sums over [MCP](mcp) (`files_disk_usage`).
 ## Lister (F3)
 
 **F3** opens the file under the cursor in Lister, rCommander's viewer - or in your own viewer if you
-set one in Settings, page *Programs*, *Viewer (F3)*. Lister reads the file a page at a time, so a
+set one in Settings, page *Programs*, tab *Programs*, *Viewer (F3)*. Lister reads the file a page at a time, so a
 file of any size opens at once.
 
 Each Lister is a window of its own, titled *Lister - [path]*: open several
@@ -127,7 +127,7 @@ other, and Esc closes the top one.
 | E | Next encoding (also UTF-16 BE, Latin-1 and CP437) |
 | W | Line wrap on or off |
 | T | Tab width 8, 4 or 2 |
-| N / P | Next / previous file of the panel; after F3 with files marked, of the marked files only (switch: *N and P step through the marked files*, Settings, page *Appearance*); after Shift+F3 none |
+| N / P | Next / previous file of the panel; after F3 with files marked, of the marked files only (switch: *N and P step through the marked files*, Settings, page *Viewer*, tab *Display*); after Shift+F3 none |
 | F2 | Read the file again |
 | F7, Ctrl+F | Search: text with or without *Match case*, or *Hex bytes* such as `4F 6B 0A`, forward or *Backward* |
 | F3 / Shift+F3 | Next / previous match |
@@ -151,7 +151,7 @@ other, and Esc closes the top one.
   step larger or smaller, from 6 to 72 points, in the text, binary, hex, DOS and Markdown views;
   **Ctrl+0** goes back to the viewer font size. The status line names the new size, and the line
   at the top stays at the top. The size stays with that Lister, also for the files **N** and **P**
-  step to; the next Lister opens at the viewer font size again. Settings, page *Appearance*: *A
+  step to; the next Lister opens at the viewer font size again. Settings, page *Viewer*, tab *Display*: *A
   changed text size* - *Is saved as the viewer font size* stores every change there instead, so
   every viewer opens at it (Ctrl+0 then stores the default 13); *Ctrl+wheel, Ctrl++ and Ctrl+-
   change the viewer's text size* off turns the keys off.
@@ -159,13 +159,12 @@ other, and Esc closes the top one.
   larger, Num- or `-` smaller - with Ctrl, or Ctrl and the mouse wheel, too, Ctrl+0 fits again -
   **F** fit or 100 %, **R** and **Shift+R** turn a quarter right or left (not
   saved). A picture with more than 32 million pixels - a long scan, a panorama - is shown scaled
-  down to that many, its own size still in the status line and for the zoom (Settings, page
-  *Appearance*: *Largest picture shown at full detail*). Only files above 256 MiB, 256 million
+  down to that many, its own size still in the status line and for the zoom (Settings, page *Viewer*, tab *Display*: *Largest picture shown at full detail*). Only files above 256 MiB, 256 million
   pixels or 32768 pixels a side are refused, and a damaged one says so.
 - **Photo EXIF:** a JPEG, PNG or WebP photo with EXIF data offers it as a second view - **7**
   switches between the picture and a tree of the groups *Image*, *Photo*, *GPS*,
   *Interoperability* and *Thumbnail* with their fields. Only the EXIF block is read. *Show a
-  photo's EXIF beside the picture* (Settings, page *Appearance*, tab *Viewer*) turns it off.
+  photo's EXIF beside the picture* (Settings, page *Viewer*, tab *Display*) turns it off.
 - **Certificates and keys:** a certificate, certificate request or key file - `.pem`, `.crt`,
   `.cer`, `.csr`, `.key`, `.pub`, `.der`, a PEM bundle such as `fullchain.pem`, OpenSSH keys
   (`id_ed25519`, `id_rsa.pub`) and `authorized_keys` - opens as its checks and its objects: the
@@ -183,7 +182,7 @@ other, and Esc closes the top one.
     the fingerprint of its public half - never its contents. An encrypted key is never decrypted
     and no password is asked for. PKCS#12 files (`.p12`, `.pfx`) are named as not supported;
     files above 4 MiB open as they are.
-  - Settings, page *Appearance*, tab *Viewer*: *Show certificates and keys with their checks*
+  - Settings, page *Viewer*, tab *Formats*: *Show certificates and keys with their checks*
     off opens such files as they are; *Warn this many days before a certificate expires* (30 by
     default, 0 never warns).
 - **Viewer plugins** colour many more formats - JSON, XML, YAML, CSV, configuration files,
@@ -192,28 +191,26 @@ other, and Esc closes the top one.
   documents and the facts of audio and video files, chosen by the file's extension or its whole
   name; **7** switches between a plugin's views. See [Plugins](plugins#the-bundled-viewers).
 - **.nfo and .diz** open in the DOS character set (code page 437) without wrapping, so their
-  box-drawing art stays whole; **S** switches any text to DOS, **A** back to ANSI (Settings, page
-  *Appearance*: *Open as DOS text (code page 437)* lists the extensions). DOS text draws its lines
+  box-drawing art stays whole; **S** switches any text to DOS, **A** back to ANSI (Settings, page *Viewer*, tab *Formats*: *Open as DOS text (code page 437)* lists the extensions). DOS text draws its lines
   exactly as tall as the font's full block, so the block characters of the art join without gaps;
   *Let the blocks of DOS art touch* switches that off.
 - **Markdown** (`.md`, `.markdown`) shows as a preview: headings, emphasis, lists, quotes, code
   blocks and `inline code` in a monospaced font - the viewer's when it is one, else the
   theme's - tables and links, light and dark as the window is. **5** switches
   between the preview and the text; 1 to 4, a search or an
-  encoding key show the text. Settings, page *Appearance*, *Show Markdown files as a preview* off
+  encoding key show the text. Settings, page *Viewer*, tab *Display*, *Show Markdown files as a preview* off
   opens such files as text, and 5 still shows the preview.
   - A code block tagged with a common language - ` ```rust `, ` ```json `, ` ```yaml `,
     ` ```toml `, ` ```ini `, ` ```sh `, ` ```python `, ` ```js ` / ` ```ts `, ` ```sql `,
     ` ```c ` / ` ```cpp `, ` ```powershell `, ` ```xml ` / ` ```html `, ` ```diff ` - shows its
     keywords, strings, numbers and comments in the theme's colours. A block without a tag, with
-    another one, or over 64 KiB stays plain. Settings, page *Appearance*, tab *Viewer*: *Colour
+    another one, or over 64 KiB stays plain. Settings, page *Viewer*, tab *Display*: *Colour
     code blocks in the Markdown preview* off leaves every block plain (for files opened
     afterwards).
   - Select in the preview as in a browser: drag with the mouse, also across paragraphs, lists,
     tables and code; **Shift**+click extends, a double click takes a word, a triple click a line.
     **Ctrl+A** selects the whole document, also what is scrolled out of sight, **Ctrl+C** copies
-    the selection as plain text. Settings, page
-    *Appearance*, *Select and copy in the Markdown preview* off turns this off for the files
+    the selection as plain text. Settings, page *Viewer*, tab *Display*, *Select and copy in the Markdown preview* off turns this off for the files
     opened afterwards.
   - The file is never trusted: images are not loaded, only their alt text shows; HTML in the
     file is shown as text, never run; a link opens only on a click and only when it is `http`,
@@ -234,7 +231,7 @@ In a folder on this computer Quick View shows each entry at once. On a server, o
 inside an archive it shows an entry once the cursor has rested on it for a moment, so holding an
 arrow key through a long folder reads only the entry you stop at; an entry you left before it
 was read is no longer waited for. *Quick View waits on servers (milliseconds)* in Settings >
-Appearance sets the wait (300 by default, 0 for none).
+Viewer > Display sets the wait (300 by default, 0 for none).
 
 Quick View can also stand docked in a column right of the panels, beside both: see
 [Favorites and preview columns](panels#favorites-and-preview-columns).
@@ -272,7 +269,7 @@ the cursor. It renames nothing until you press *Start*; Escape closes it without
     name (UTF-8, UTF-16 or ANSI; at most 10,000 names, 1 MiB). The masks are locked meanwhile -
     *Masks again* gives them back -, every name is checked like any new name, and a file without
     a line is a conflict.
-  - *Edit names...*: the new names open in your editor (Settings, page *Programs*). Save them
+  - *Edit names...*: the new names open in your editor (Settings, page *Programs*, tab *Programs*). Save them
     there, then press *Take names* in the dialog (or *Cancel*).
   - *Next step* (**F5**): after a rename without errors, the new names become the old ones and
     the rule goes back to *<Default>*, so a second rule works on the result of the first. Each
@@ -323,7 +320,7 @@ does not have.
   overwritten.
 - **A rename that fails halfway** through a swap or a ring is undone at once: every name is as
   before, and the message names the first error. With *Undo a failed multi-rename* (Settings,
-  page *Transfers*, on) switched off, or when undoing fails too, it stops there and lists each
+  page *Transfers*, tab *Copying*, on) switched off, or when undoing fails too, it stops there and lists each
   file left under a temporary name with the name it was to get; **Undo** puts them back.
 - **Undo** reverses the latest multi-rename as far as it got, also after a cancel or a crash, and
   refuses as a whole when an entry has changed since.
@@ -353,7 +350,7 @@ their path, column, kind and old and new value, filtered by kind - *Added*, *Rem
 If the data is the same, the window says only order or formatting differ.
 
 Each file is handed to the plugin whole, up to *Largest file a compare plugin is handed (MiB)*
-(Settings, page *Plugins*; 16 MiB, 1 to 256); larger files, and a plugin that fails, are compared
+(Settings, page *Plugins*, tab *Advanced*; 16 MiB, 1 to 256); larger files, and a plugin that fails, are compared
 line by line with a note why. At most 10,000 changes are listed. Key and credential files never
 go to a plugin. Without a compare plugin, or without its licence, the window compares lines as
 before. An assistant asks for the same over MCP (`files_compare` with `mode` `structure`).
@@ -385,8 +382,12 @@ lines and binary files are not edited.
 
 ### An external compare program
 
-Set *External compare program* (Settings, page *Programs*) - WinMerge, Beyond Compare, Meld,
-KDiff3, `opendiff` on macOS - and Ctrl+Shift+F3, **Commands > Compare by content...**, the
+Choose your program under *Compare tool* (Settings, page *Programs*, tab *Programs*): Beyond Compare, Araxis Merge
+or WinMerge on Windows; FileMerge, Kaleidoscope, Beyond Compare or Araxis Merge on macOS; Beyond
+Compare on Linux. rCommander looks for it where its installer puts it, when a compare starts; if it
+is not there you get a message, never another program. On Windows it must be installed for all
+users. For any other program, or one in another folder, leave *Custom* and set *External compare
+program* - Meld or KDiff3, for example. With either, Ctrl+Shift+F3, **Commands > Compare by content...**, the
 *Compare* button of the overwrite question and a row of *Synchronize directories* start it with
 the two files instead of the compare window. *Arguments of the compare program* is `"%1" "%2"`
 at first: `%1` is the left file, `%2` the right one, double quotes keep spaces in one argument,
@@ -403,7 +404,7 @@ neither file changed since. It never starts the external compare program.
 **Shift+F2** compares the files of the two panels' folders by name, size and time (two seconds
 apart still count as equal) and selects in each panel the files the other side lacks, has older,
 or has in another size. Subfolders are not compared; for that, synchronize. With *Num+, Num- and
-Shift+F2 select folders too* on (Settings, page *Folders*) it also selects the folders only one
+Shift+F2 select folders too* on (Settings, page *Folders*, tab *Selection and mouse*) it also selects the folders only one
 side has.
 
 ## Synchronize directories
@@ -439,7 +440,7 @@ that points outside its folder is reported, never opened.
 
 **Enter** or a double click on a checksum file - `.sfv`, `.md5`, `.sha`, `.sha1`, `.sha256`,
 `.sha512`, `.b3` or `.blake3` - checks it the same way, just that one file, whatever else is
-selected. Its context menu has *Verify checksums* too. Settings, page *Folders*, *Enter verifies
+selected. Its context menu has *Verify checksums* too. Settings, page *Folders*, tab *Selection and mouse*, *Enter verifies
 checksum files* turns this off: Enter then opens the file in its program.
 
 ## Split and combine

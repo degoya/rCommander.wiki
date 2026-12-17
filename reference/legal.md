@@ -2,7 +2,7 @@
 
 - **Privacy:** rCommander has no telemetry, no crash reports and no account; settings,
   connections and secrets stay in its database on your computer. It goes online only for the
-  update check (GitHub sees your IP address and the version; *Settings -> Updates*, see
+  update check (GitHub sees your IP address and the version; *Settings > Updates*, see
   [Updates](updates)) and for the servers and plugin addresses you set up. The
   website's privacy policy: https://rcommander.net/privacy
 - **AI:** rCommander contains no AI system; see [MCP server](mcp#your-data-and-the-ai-provider)
@@ -15,6 +15,6 @@
   their respective owners; rCommander is an independent project, not affiliated with or endorsed
   by them.
 - **Licence:** Copyright © 2026 Alexander Herling / DEGOYA.digital. GPL-3.0-or-later, WITHOUT ANY
-  WARRANTY to the extent permitted by law; the full text is in *Settings -> About -> Show
+  WARRANTY to the extent permitted by law; the full text is in *Settings > About > Show
   licence* and in `LICENSE` in every package. The licence texts of the libraries rCommander is
   built from are in `THIRD-PARTY-LICENSES` in every package.

@@ -25,6 +25,7 @@ Only **durable state**: things you set up and expect to find again.
 | `connection_folders`, `connections` | The connection tree. A connection's password, private key and passphrase are stored in it **encrypted** with the vault key; only the public half of a stored key (type, fingerprint, comment) is readable. Imported connections remember where they came from, so a second import updates them. An SSH connection names its jump host here, and a key's OpenSSH certificate is kept in clear beside the key: it is public. |
 | `connection_forwards` | The local port forwards of SSH connections, at most 32 per connection; they go with their connection. |
 | `vault_meta` | At most one row: how the vault key is derived from the master password, and a check value. Never the password or the key. |
+| `connection_root_files` | Which connections show their files as root, and the path of `sftp-server` if you entered one. |
 | `known_hosts` | The SSH host keys you trusted. |
 | `tls_certificates` | The FTPS server certificates you trusted, by host and port with their SHA-256 fingerprint. |
 | `user_commands`, `start_menu_items` | Your user commands (`em_...`) and the Start menu, at most 512 rows each. |
@@ -58,6 +59,6 @@ before it word for word is stored once.
 A graphics driver reset, standby or a change of GPU can take the device from under rCommander;
 its windows then draw nothing any more. rCommander notices and asks in a Windows message box
 whether to restart. *Yes* keeps the tabs and places, and transfers continue at the next start;
-*No* leaves the window as it is. Settings, page *Appearance*, *Ask to restart when the graphics
+*No* leaves the window as it is. Settings, page *Appearance*, tab *Window*, *Ask to restart when the graphics
 are lost* (`appearance.gpu_loss_notice`, on) switches the question off. An AI assistant can read and clear
 the log and change the limits over MCP (`diagnostics_*` tools).

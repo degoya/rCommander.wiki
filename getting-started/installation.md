@@ -19,8 +19,8 @@ Linux and macOS: no installer and no administrator rights are needed. Each archi
   `xattr -dr com.apple.quarantine /Applications/rCommander.app` in a terminal).
   On a Mac rCommander looks like a Mac app: its menus are in the menu bar at the top of the
   screen, Cmd works as Ctrl, and it draws in macOS's colours and fonts with your accent colour.
-  **Settings > Appearance > Mac look on macOS** switches to the look of the other systems at the
-  next start; **Settings > Keyboard > Cmd works as Ctrl on macOS** leaves Cmd to the system.
+  **Settings > Appearance > Window > Mac look on macOS** switches to the look of the other systems at the
+  next start; **Settings > Keyboard > Keys > Cmd works as Ctrl on macOS** leaves Cmd to the system.
 
 Every release lists its files with their SHA-256 in `SHA256SUMS`.
 

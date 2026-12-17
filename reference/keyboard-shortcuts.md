@@ -17,7 +17,7 @@ The menus and the palette show what your layout prints on it.
 
 On macOS **Cmd** does what Ctrl does (Cmd+R refreshes, Cmd+Shift+P opens the palette; Ctrl still
 works), and the menus and the palette write the keys as the Mac does: Ctrl+Shift+F is ⇧⌘F.
-**Settings > Keyboard > Cmd works as Ctrl on macOS** turns that off: Cmd is left to the system and
+**Settings > Keyboard > Keys > Cmd works as Ctrl on macOS** turns that off: Cmd is left to the system and
 Ctrl shows as ⌃.
 
 ## Keys of the panels
@@ -257,6 +257,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `panel.git_status` | Shown: the git letters and dots beside the names and the branch in the panel's status line, with panels.git_status on | The git marks and branch a panel knows of its folder; starts no process |
 | `panel.list_dir` | Shown: a panel lists a folder | The entries of a directory (a panel's by default), without moving a panel |
 | `panel.open_terminal_here` | Command palette: *Terminal in the panel's folder* | Start a shell of the default profile in a panel's folder, shown by that panel or the other one |
+| `panel.root_files` | Command palette: *Show the server's files as root, or as the login user* | Show the SSH server's files in a panel as root over sudo, or as the login again |
 | `panel.set_cursor` | The arrow keys and the quick search (Ctrl+Alt+letters) put the cursor (`panel.move_cursor`) | Put a panel's cursor on an entry, by index or name |
 | `panel.show_files` | Ctrl+Ö in the terminal shows the files again (`panel.toggle_terminal`) | Show a panel's files instead of its terminal; the shell keeps running |
 | `panel.thumbnail_zoom` | Ctrl and the mouse wheel over the thumbnails view (Ctrl+Shift+F1) zoom its tiles (`panel.set_view`) | Make the thumbnails' tiles a step larger or smaller (64 to 512 pixels); writes thumbnails.size |
@@ -285,13 +286,16 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `panel.select_duplicates` | Feed to listbox of a duplicate result, then Num+ in the panel opens Select duplicate files (`files.find_dialog`) | Select files of a duplicate search result in a panel by mask, date, size or folder, leaving one per group if asked |
 | `secrets.checkout_reason` | The connection's form: Secret source, Checkout reason, Set (`connections.manager`) | The reason a PAM system is given when the connection's next login checks out its secret |
 | `secrets.import_key` | The connection's form: a key file (`connections.manager`) | Take a private key file (OpenSSH, PEM, PKCS#8, PuTTY ppk) and its passphrase into the vault |
+| `secrets.provide_password` | Shown: the question for the password a login script needs, when a connection opens without it | The connection's password its login script needs, for the next shell or stored in the vault |
 | `secrets.source_map` | The connection's form: Secret source, an entry the search found (`connections.manager`) | Take a connection's password, key, passphrase or one-time code from an entry of a secret source instead of the vault |
 | `secrets.source_search` | The connection's form: Secret source, Search (`connections.manager`) | Search a secret source: entry ids, titles, users and addresses, never a value |
 | `secrets.source_unmap` | The connection's form: Secret source, Vault (`connections.manager`) | Take a connection's secret from the vault again instead of a secret source |
 | `secrets.sources` | The connection's form: Secret source lists the sources and their state (`connections.manager`) | The installed secret sources and whether each answers; with a connection, its references |
 | `connections.connect` | The connection's Connect (`connections.manager`) | Open the SSH session of a connection: host key checked, login by agent, key or password from the vault |
 | `connections.disconnect` | Ctrl+Shift+F closes the active panel's connection; also the manager's Disconnect | Close the SSH or FTP session of a connection, or cancel its setup; panels showing the server go back to a local folder |
+| `connections.root_files` | The form of an SSH connection reads its option Files as root (sudo) (`connections.manager`) | Whether an SSH connection shows its server's files as root, and where its sftp-server is |
 | `connections.session_prefs` | No key: the session settings (login order, keep-alive, idle close) have no page in the connection form yet; MCP reads them | A connection's SSH session settings: auth order, agent key, keepalive, idle close |
+| `connections.set_root_files` | Files as root (sudo) in the form of an SSH connection, with the path of sftp-server; Enter saves the form (`connections.manager`) | Show an SSH connection's files as root over sudo, or as its login again |
 | `connections.set_session_prefs` | No key: the session settings (login order, keep-alive, idle close) have no page in the connection form yet; MCP changes them | Change a connection's SSH session settings, used by its next session |
 | `connections.test` | The connection's Test (`connections.manager`) | Test a connection: connect, check the host key, log in, disconnect; answers the method and the time |
 | `keymap.list` | Shown: the Shortcuts tab of the settings' Keyboard page | The keys in force: every row of the keymap with its key, command, context, whether the person changed it and whether the window keeps it |
@@ -382,13 +386,13 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `forwards.start` | Start on a port forward under the form of an SSH connection; one marked to start with the session starts when it connects (`connections.manager`) | Start a local port forward: listen on its port and carry each connection over the SSH session |
 | `forwards.stop` | Stop on a running port forward under the form; Ctrl+Shift+F on the connection stops all of its forwards (`connections.manager`) | Stop a running port forward: its listener and every connection through it close |
 | `forwards.stop_all` | Command palette: *Stop all port forwards* | Stop every running port forward, or those of one connection |
-| `column_sets.create` | The settings' Columns tab (Appearance): New, or Copy of the marked set | Save a new column set: a name, its columns (field, title, width, alignment) and folder masks |
-| `column_sets.delete` | The settings' Columns tab (Appearance): Delete on the marked set | Delete a column set; a panel or tab showing it shows the full view |
+| `column_sets.create` | The settings' Columns tab (File lists): New, or Copy of the marked set | Save a new column set: a name, its columns (field, title, width, alignment) and folder masks |
+| `column_sets.delete` | The settings' Columns tab (File lists): Delete on the marked set | Delete a column set; a panel or tab showing it shows the full view |
 | `column_sets.get` | Shown: the settings' Columns tab shows the marked set in its editor | One column set: its name, columns and folder masks |
 | `column_sets.list` | Shown: the settings' Columns tab, the column header's menu (a right click) and the palette's rows Column set: <name> | The column sets in their order, which also decides whose folder mask wins |
-| `column_sets.move` | The settings' Columns tab (Appearance): Up and Down move the marked set | Give a column set another place in the list |
-| `column_sets.rename` | The settings' Columns tab (Appearance): the name field, then Save | Give a column set another name |
-| `column_sets.update` | The settings' Columns tab (Appearance): Save stores the columns and masks; dragging a set's column in the header stores its width | Change a column set's columns and folder masks |
+| `column_sets.move` | The settings' Columns tab (File lists): Up and Down move the marked set | Give a column set another place in the list |
+| `column_sets.rename` | The settings' Columns tab (File lists): the name field, then Save | Give a column set another name |
+| `column_sets.update` | The settings' Columns tab (File lists): Save stores the columns and masks; dragging a set's column in the header stores its width | Change a column set's columns and folder masks |
 | `start_menu.delete` | Delete or F8 on the row at the cursor, after a question; a submenu with its rows (`start_menu.manager`) | Delete a row of the Start menu; a submenu with everything in it |
 | `start_menu.list` | Shown: the Start menu's tab of the own commands' window, the menu bar's Start menu and the palette's Start rows | The Start menu in menu order: entries with their commands, submenus, separators |
 | `start_menu.manager` | Command palette: *Change Start menu* | Open the own commands' window at its Start menu tab (Change Start menu...) |
@@ -428,7 +432,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels |
 | `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels |
 
-336 commands: 64 with a key, 34 in the command palette, 177 in a dialog, 11 asked by the window, 40 shown by it, 10 without a way in, each for the reason it gives.
+340 commands: 64 with a key, 35 in the command palette, 179 in a dialog, 11 asked by the window, 41 shown by it, 10 without a way in, each for the reason it gives.
 
 ## Keys inside the window's parts
 
@@ -593,7 +597,7 @@ menu, beside the rows or on `..` the folder's menu.
 In a file list a click puts the cursor on the row, Ctrl+click selects or deselects it,
 Shift+click selects the rows from the last clicked one to it in place of the selection,
 Ctrl+Shift+click adds them; `..` is never selected. A plain click keeps the selection, unless
-*A click clears the selection* is on (Settings, page *Folders*).
+*A click clears the selection* is on (Settings, page *Folders*, tab *Selection and mouse*).
 
 ### Planned keys
 

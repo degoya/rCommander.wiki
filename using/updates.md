@@ -6,7 +6,7 @@ say so - or, if you choose, when you quit or while it is idle.
 ## Checking
 
 - By default rCommander checks once a day, the first time a few minutes after it starts
-  (*Settings -> Updates*: *Check for updates by itself*, *Hours between checks*).
+  (*Settings > Updates*: *Check for updates by itself*, *Hours between checks*).
   *Help -> Check for updates...* checks at once, whatever the setting says.
 - A check downloads one small public file per channel from the release host (GitHub). It sends
   nothing but the user agent `rCommander/<version>`: no cookie, no installation id, nothing about

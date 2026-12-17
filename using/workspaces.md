@@ -15,11 +15,11 @@ or your local projects folder on the left and a web server on the right.
 - **The command palette** (Ctrl+Shift+P) has a row *Workspace: <name>* for each workspace.
 - **The menu bar's *Workspaces* menu** lists them, with *Save current state as...* and
   *Manage...*.
-- **A key of its own**: in the workspaces window *Add key...*, or Settings > *Shortcuts* >
+- **A key of its own**: in the workspaces window *Add key...*, or Settings > *Keyboard* > *Shortcuts* >
   *Add key for a workspace...*.
 
 What happens to the tabs a panel already has is the setting *Calling up a workspace*
-(`workspaces.apply_mode`, Settings > *Folders*):
+(`workspaces.apply_mode`, Settings > *Folders* > *Start and tabs*):
 
 | Choice | Effect |
 | --- | --- |
@@ -67,7 +67,8 @@ whether the panel shows its files or a terminal (local shell, WSL or SSH) with i
 *Call up when rCommander starts* in a workspace's form makes it the one rCommander calls up when
 it starts, after the tabs of the last run came back; switched off, the start shows the last run's
 tabs alone. Only one workspace can have it. The setting behind it is *Workspace at the start*
-(`workspaces.on_start`, Settings > *Folders*). A start folder given with `RC_START_DIR` wins.
+(`workspaces.on_start`, Settings > *Folders* > *Start and tabs*), where you choose a workspace by
+name or *None*. Deleting that workspace sets it back to *None*. A start folder given with `RC_START_DIR` wins.
 
 ## For AI assistants
 

@@ -23,7 +23,7 @@
   `%USERPROFILE%\Documents` go there (the folder variables Windows sets - `APPDATA`,
   `LOCALAPPDATA`, `USERPROFILE`, `ProgramFiles`, `ProgramData`, `TEMP` and the like); any other
   `%NAME%` stays as typed. The same holds for `cd` in the [command line](#command-line).
-- **Breadcrumb path bar** (Settings, page *Appearance*, off by default): the path bar shows the
+- **Breadcrumb path bar** (Settings, page *File lists*, tab *Layout*, off by default): the path bar shows the
   folders as buttons separated by `›`, and under them a line with the folder's item count and the
   drive's free space ("6 items, 15 GiB available"; hidden files count only when they are shown).
   A path too long for the panel is cut at its start by `…`, which goes to the nearest folder that
@@ -60,7 +60,7 @@ Each panel has its own view and sort order.
   even with the pointer off the bar; a click above or below the thumb scrolls a screen.
 - **Columns never overlap:** each cell stays inside its column. A name too long for it is
   shortened at its end (`Board.Games.2019…`); rest the pointer on it for half a second and the
-  full name shows. *Settings > Appearance* has *Shorten long file names* (at the end or in the
+  full name shows. *Settings > File lists > Rows* has *Shorten long file names* (at the end or in the
   middle, so start and end stay readable) and the tooltip's delay. Extension, size and date keep
   their width; the name takes the rest.
 - **Hidden characters in names are spelled out.** A control, zero-width, direction-changing or
@@ -77,9 +77,8 @@ Each panel has its own view and sort order.
   share is kept across restarts. While a terminal fills both panels (Ctrl+Ä / Ctrl+') there is no
   divider.
 - **Every other row is lightly tinted** so the eye keeps its line; the cursor and marked files
-  always show their own colour. Turn it off under Settings, *Appearance*, *Alternate row
-  colours*.
-- **Taller rows**: Settings, *Appearance*, *Panels and lists*, *Extra row height (pt)* adds 0 to 12
+  always show their own colour. Turn it off under Settings, *File lists*, *Rows*, *Alternate row colours*.
+- **Taller rows**: Settings, *File lists*, *Rows*, *Extra row height (pt)* adds 0 to 12
   points to every row of both lists, in the full and the brief view. The thumbnails keep their size.
 - **Colours**: the panels draw with the colour theme of the light or the dark mode - see
   [Themes](themes): built-in themes, your own ones and their editor.
@@ -94,8 +93,7 @@ Each panel has its own view and sort order.
   `1,234` and `1.5 KiB` in English, `1.234` and `1,5 KiB` in German and Spanish, `1 234` and
   `1,5 Kio` in French.
 - **An *Owner* column** shows user and group (`alice:staff`) where they are known: on an SFTP
-  server, and local folders on Linux and macOS. It is off at first; turn it on under Settings,
-  *Appearance*, *Owner column*. Its width is dragged like the others.
+  server, and local folders on Linux and macOS. It is off at first; turn it on under Settings, *File lists*, *Columns*, *Owner column*. Its width is dragged like the others.
 
 ### Column sets and the comments view
 
@@ -108,7 +106,7 @@ Besides the full and the brief view, a panel can show columns of your choosing.
   *Extension* column it shows the whole name. *Attributes* shows Windows' flags (`rahs`, `-` for
   one that is not set), elsewhere the rights. A field a place does not know - the last access on
   an FTP server, say - stays empty.
-- **Settings, page *Appearance*, tab *Columns*** (or **View > Column sets...**) makes and edits
+- **Settings, page *File lists*, tab *Columns*** (or **View > Column sets...**) makes and edits
   them: *New*, *Copy*, *Up*, *Down* and *Delete* for the list of sets; for the set chosen its
   *Name*, its *Columns* (*Add column*, *Column up*, *Column down*, *Remove*) and *Folder masks*;
   *Save* keeps it. Up to 64 sets are kept. Deleting asks nothing - a set is quickly made again.
@@ -141,8 +139,7 @@ each over its name. Ctrl+F1 or Ctrl+F2 go back to a list.
 
 - **The arrows** move a tile left or right and a line up or down; PgUp and PgDn move a page of
   lines less one. Selecting, opening and the F-keys work as in the lists.
-- **Ctrl and the mouse wheel** make the tiles larger or smaller; *Tile size* (Settings, page
-  *Appearance*, tab *Thumbnails*; 32 to 512 pixels, 96 at first) keeps it.
+- **Ctrl and the mouse wheel** make the tiles larger or smaller; *Tile size* (Settings, page *File lists*, tab *Thumbnails*; 32 to 512 pixels, 96 at first) keeps it.
 - Only the tiles on screen and one line below are made, in the background - the tiles on screen
   first, as many at a time as the computer has cores less one, eight at most - with
   the Lister's limits for pictures; a tile scrolled away before its turn is skipped, so a large
@@ -175,11 +172,11 @@ shares, WSL, in archives, on SFTP and FTP servers and on devices.
 - **Tree in the panel** (**Ctrl+F8**, **View > Tree in panel**): the panel shows the tree of its
   drive in place of the files, unfolded down to its folder. The other panel follows the tree's
   cursor once it rests for a moment; with *Tree: Enter opens the folder in the panel* (Settings,
-  page *Folders*) only after Enter or a double-click. **Ctrl+F1**, **Ctrl+F2**, Ctrl+F8 again or
+  page *File lists*, tab *Layout*) only after Enter or a double-click. **Ctrl+F1**, **Ctrl+F2**, Ctrl+F8 again or
   another drive show the files again.
 - **Separate tree** (**Ctrl+Shift+F8**, **View > Separate tree**) switches between no tree, one
   tree left of both panels that follows the active one, and one tree beside each panel - the
-  setting *Separate tree* (Settings, page *Appearance*). It follows its panel's folder and leads
+  setting *Separate tree* (Settings, page *File lists*, tab *Layout*). It follows its panel's folder and leads
   it: a folder chosen in the tree opens in the panel, with the same rule as above. Drag the
   tree's right edge to change its width (*Separate tree's width*); a double-click puts it back.
   **Shift+Tab** moves the keyboard between a file list and its tree.
@@ -211,7 +208,7 @@ Two columns can stand beside the panels, each off by default:
   for a terminal or a tree panel. **Shift+Tab** gives it Quick View's keys while it shows a file
   (after a separate tree, when there is one); **Esc**, **Tab** or a click give them back.
   **Ctrl+Q** stays Quick View in the other panel.
-  - *Inspector in the preview column* (Settings, *Appearance*, *Panels and lists*; off by default)
+  - *Inspector in the preview column* (Settings, *File lists*, *Layout*; off by default)
     puts two sections under the preview: **General** - name, type, size, location and dates - and
     **Permissions** - owner, group and mode, on Windows the attributes. They show what the panel
     already lists about the file in the preview; what a listing does not carry is left out. A click
@@ -246,10 +243,10 @@ Two more settings beside them, both off by default, say what the favorites colum
 
 The rows of the column are for the pointer; from the keyboard every entry is in the drive menu.
 
-*Favorites column* and *Preview column* (Settings, page *Lists*) say which columns stand at the
+*Favorites column* and *Preview column* (Settings, page *File lists*, tab *Layout*) say which columns stand at the
 start. **View > Show favorites column** and **View > Quick View column**, or the command palette,
 show or hide one for the session; neither has a key of its own - give one under Settings >
-Keyboard. A window too narrow for the panels hides the preview column first, then the favorites
+Keyboard > Shortcuts. A window too narrow for the panels hides the preview column first, then the favorites
 column. An assistant shows or hides them over MCP (`view_favorites_column`,
 `view_preview_column`).
 
@@ -271,7 +268,7 @@ names that are otherwise the same, so `--- incoming ---` sorts by its leading bl
 Letters with accents sort at their base letter, as in Explorer: `Äpfel` next
 to `Apfel`, `Éclair` among the E's, `ß` as `ss`; an accent decides only between names otherwise
 the same, the one without it first.
-Settings, page *Folders*: *Sort names* can sort like Linux instead (the byte order of `ls`,
+Settings, page *File lists*, tab *Rows*: *Sort names* can sort like Linux instead (the byte order of `ls`,
 capitals first) or by the panel's target - Windows' order on this computer's drives, Linux' on
 SSH and FTP servers and inside WSL; *Sort numbers by their value* off sorts `file10` before
 `file2`. The cursor
@@ -282,7 +279,7 @@ stays on its entry when the order changes.
 | Key | Action |
 | --- | --- |
 | Ins | Select or unselect the entry under the cursor and move down |
-| Space | The same; on a folder it also counts the folder's size into the size column. With *Space moves the cursor to the next entry* off (Settings, Folders), the cursor stays on the entry |
+| Space | The same; on a folder it also counts the folder's size into the size column. With *Space moves the cursor to the next entry* off (Settings, Folders, tab *Selection and mouse*), the cursor stays on the entry |
 | Shift+arrows, Shift+PgUp/PgDn, Shift+Home/End | Select while moving |
 | Num `+` | *Select group:* select the files matching a mask |
 | Num `-` | *Unselect group:* unselect the files matching a mask |
@@ -297,7 +294,7 @@ spaces, a mask with spaces in double quotes, and exclusions after `|` - for exam
 `*.txt *.md|draft*` or `"my notes*";*.md`. The same rules hold in the search, the unpack mask and
 synchronizing. A mask applies to files only; one that
 ends in `\` applies to folders only. With *Num+, Num- and Shift+F2 select folders too* on
-(Settings, page *Folders*; off by default) a mask without `\` takes folders of a fitting name too,
+(Settings, page *Folders*, tab *Selection and mouse*; off by default) a mask without `\` takes folders of a fitting name too,
 `*.*` every folder but `..`. The mask field opens in the panel with your last mask;
 Up and Down go through the last 20 masks, and the four newest stand beside the field to click.
 Enter applies it, Esc cancels.
@@ -317,7 +314,7 @@ so the same keys select and unselect a range.
 
 The cursor goes to the row you click, and `..` is never selected. A plain click keeps the
 selection; turn on *A click clears the selection (as in Explorer)*
-(Settings, page *Folders*; off by default) to have it cleared as in the Explorer. A click on a
+(Settings, page *Folders*, tab *Selection and mouse*; off by default) to have it cleared as in the Explorer. A click on a
 selected row clears it only when you let go without dragging, so you can still drag all selected
 rows at once. A click with Ctrl or Shift never starts a drag.
 
@@ -327,7 +324,7 @@ click, its name opens for editing in the list, just as with Shift+F6. A quick do
 opens the file. In the full view only the name counts, not the size or date beside it; in the
 brief view and the thumbnails the whole cell does. Moving the pointer to drag, pressing a key or
 clicking elsewhere in that moment renames nothing. Switch it off with *Clicking twice slowly on a
-name renames it* (Settings, page *Folders*; on by default).
+name renames it* (Settings, page *Folders*, tab *Selection and mouse*; on by default).
 
 **The status line** under each panel sums the selection against the whole folder, for example
 *1.2 MiB of 40 MiB in 3 of 120 files, 0 of 8 folders*. A message too long for the room beside
@@ -363,7 +360,7 @@ they share as its root; missing entries are passed over and counted.
 
 rCommander can open files by type with programs of your choosing, ahead of
 the system's associations. **File > Internal associations by file kind...** (or Settings, page
-*Programs*, *Internal associations...*) lists the rules in the order they are tried; the first
+*Programs*, tab *Associations*, *Internal associations...*) lists the rules in the order they are tried; the first
 whose mask matches counts.
 
 - **A rule** has a **mask** as for Num+ (`*.log *.txt`, masks after `|` excluded), a description,
@@ -381,7 +378,7 @@ whose mask matches counts.
 - **F3 and F4** do not use the internal associations: they stay with Lister
   or your viewer and your editor.
 
-Settings, page *Programs*: *Use the internal associations* (on) switches them off and on; *Load
+Settings, page *Programs*, tab *Associations*: *Use the internal associations* (on) switches them off and on; *Load
 extra commands from all matching types* (off) adds the named commands of every matching rule to
 the context menu, not only the first's. Only you change these settings; an agent over MCP can
 read them, and its *file_open* follows them as Enter does - a rule that starts as administrator or
@@ -393,12 +390,12 @@ When you switch to rCommander from another program, both panels read their folde
 is on this computer (WSL included): a file you just saved elsewhere is there, and the cursor, the
 selection and the scroll position stay. Moving between rCommander's own windows reads nothing
 again. Server panels and archives are never read again this way; network drives and shares only with
-*Also network drives and shares* on. Both switches are on the *Folders* page of the settings
+*Also network drives and shares* on. Both switches are on the *Folders* page of the settings, tab *Refresh*
 (*Read the panels again on return to the window*).
 
 ## File watcher
 
-With *Read the panels again when their folder changes* (Settings, page *Folders*; off by
+With *Read the panels again when their folder changes* (Settings, page *Folders*, tab *Refresh*; off by
 default) the folders the two panels show are watched: a file another
 program creates, deletes or renames appears within about a second, and the cursor and the
 selection stay. The command palette's *Switch the file watcher on or off* toggles it; it has no
@@ -434,7 +431,7 @@ Hidden files (the hidden or system attribute on Windows, a leading dot elsewhere
 default. The status line has a switch, *Hidden files: hidden* / *shown*;
 it applies to both panels and is kept across restarts. There is no default key for it
 (Ctrl+H stays free). Shown, a hidden or system file or folder has its icon faded with a red **!**
-over it (*Mark hidden and system files with !*, Settings, page *Appearance*).
+over it (*Mark hidden and system files with !*, Settings, page *File lists*, tab *Rows*).
 
 ## Git status
 
@@ -456,7 +453,7 @@ The marks follow about a third of a second after a panel shows a folder: when yo
 press F2 or Ctrl+R, after a copy or a move, and when you come back to the window. The list never
 waits for git; until git answers it shows no marks.
 
-**Switching it on.** *Git status in the file lists* (Settings, page *Folders*) is **off** by
+**Switching it on.** *Git status in the file lists* (Settings, page *File lists*, tab *Rows*) is **off** by
 default: rCommander starts no git process until you choose *Local drives* (fixed and removable
 drives and WSL distributions) or *Also network drives* (network drives and shares too). Only you
 can switch it on - an agent over MCP cannot, and an agent's navigation starts git only where you
@@ -514,8 +511,8 @@ context menu of the drive under the cursor, as a right click on the drive does.
   as it was. Ctrl+R there says that the device is busy instead of waiting, and copying a file
   that is being transferred right now says so instead of asking whether to overwrite it. When
   the transfer has finished, both panels are read again and the new files appear. Settings >
-  Folders > *Say when a transfer to a portable device is running* turns this off.
-  Devices appear and disappear within a few seconds of plugging them in; Settings > Folders >
+  Folders > Drives > *Say when a transfer to a portable device is running* turns this off.
+  Devices appear and disappear within a few seconds of plugging them in; Settings > Folders > Drives >
   *Show portable devices in the drive bar* turns them off. Not on macOS.
 - **The drive line** under the bar stands out from the window; the active panel's is tinted in
   your accent colour. It shows the panel's drive (a click opens the drive menu), the volume name in
@@ -523,7 +520,7 @@ context menu of the drive under the cursor, as a right click on the drive does.
   *[System] 42 GiB free of 476 GiB*; the tooltip of a drive button says the same. At its right end
   **\\** goes to the root of the drive and **..** one folder up, as Ctrl+\\ and Backspace do; both
   are greyed out at the root. In a narrow panel the name and the free space are shortened in the
-  middle, and the whole line shows when you point at it. *Settings > Appearance* switches the
+  middle, and the whole line shows when you point at it. *Settings > File lists > Layout* switches the
   volume name and the two buttons off.
 - **Alt+F1 / Alt+F2** open the drive menu of the left / right panel: arrows, Home and End move,
   Enter or a drive's letter chooses, Esc closes.
@@ -550,7 +547,7 @@ context menu of the drive under the cursor, as a right click on the drive does.
   `D:\` and the left in `D:\x\y`, `d:` on the right opens `D:\x\y`) - turn off *A drive letter in
   the command line (such as d:) follows the other panel on the same drive too* to leave it there
   as well. Turn off *A drive change goes to the
-  other panel's folder* (Settings, page *Folders*; on by default) to go by the panel's own memory
+  other panel's folder* (Settings, page *Folders*, tab *Drives*; on by default) to go by the panel's own memory
   only. WSL distributions and servers count as drives here too.
 - **No waiting for slow drives.** Volume names and free space are asked in the background with a
   two-second limit; an empty CD drive or a disconnected network drive shows *Not ready* instead
@@ -584,9 +581,9 @@ path its tooltip.
 
 - **Reorder by dragging:** drag a tab along its row and let go where the accent mark shows; a
   plain click still selects it, Escape or leaving the row cancels. Locked tabs move too, and the
-  order is kept across restarts (Settings, page *Folders*: *Drag tabs to reorder*).
+  order is kept across restarts (Settings, page *Folders*, tab *Start and tabs*: *Drag tabs to reorder them*).
 - **A tab's menu** (right click) shows each entry's key, as Windows menus do - *Close tab*
-  Ctrl+W; so do the file list's own menu and the queue's (Settings, page *Keyboard*, can hide the
+  Ctrl+W; so do the file list's own menu and the queue's (Settings, page *Keyboard*, tab *Keys*, can hide the
   keys).
 - **Too many tabs for the row:** a tab is never cut in half. The row shows the tabs that fit
   (always including the active one) and ends with **»**, which lists every tab of the panel with
@@ -598,8 +595,8 @@ path its tooltip.
   as the tab moves to other folders, survives a restart and goes with workspaces. An empty name
   shows the folder's name again.
 - **Close all tabs** (also in **Commands** and the palette; no key at first, set one under
-  Settings, page *Keyboard*) closes every tab of the panel but the active one, after asking
-  whether the locked tabs close too. *Ask before closing all tabs* (Settings, page *Folders*)
+  Settings, page *Keyboard*, tab *Shortcuts*) closes every tab of the panel but the active one, after asking
+  whether the locked tabs close too. *Ask before closing all tabs* (Settings, page *Folders*, tab *Start and tabs*)
   off closes the unlocked ones at once.
 - **With the keyboard:** in the list of tabs (Ctrl+Shift+A) the arrows or a tab's first letter
   choose, Enter shows the tab, Delete closes it, and Shift+F10 or the Menu key open its menu.
@@ -622,7 +619,7 @@ Each tab remembers the last 50 folders it showed.
   list by part of a path (`*` and `?` work); Backspace takes a letter back, Escape clears the
   filter first.
 - Below the history, *Most visited folders* lists the folders you open most, with their count.
-  *Most visited folders in the history list* (Settings, page *Folders*; 10) sets how many; the
+  *Most visited folders in the history list* (Settings, page *Folders*, tab *Start and tabs*; 10) sets how many; the
   counts halve every 30 days, and 0 shows none and counts nothing.
 
 ## Directory hotlist
@@ -648,26 +645,26 @@ The hotlist and the folder tabs of Total Commander can be imported; see
 
 The **function-key bar** at the bottom of the window shows what F3 to F8 do; hold Shift, Ctrl or
 Alt and it shows what they do with that key. A click on a button does what the key does. Settings,
-page *Appearance*, hides the bar (*Show the function-key bar*); the keys work either way.
+page *Appearance*, tab *Bars*, hides the bar (*Show the function-key bar*); the keys work either way.
 
 | Key | Action |
 | --- | --- |
 | F3 | View the file under the cursor: rCommander's own viewer, or the external viewer set in Settings (see [Tools](tools#lister-f3)); with files marked, Lister steps through those |
 | Alt+F3 | View with the other viewer: Lister when an external viewer is set, else the program Windows associates with the file |
 | Shift+F3 | View only the file under the cursor, even with files marked |
-| F4 | Edit in your editor (Settings, page *Programs*; Notepad when empty) |
+| F4 | Edit in your editor (Settings, page *Programs*, tab *Programs*; Notepad when empty) |
 | Shift+F4 | New text file: asks for a name, creates the file and opens it in the editor |
 | F5 | Copy to the other panel |
 | Shift+F5 | Copy here: the file beside itself under a new name |
 | F6 | Move to the other panel |
 | Shift+F6 | Rename in the list; changing only the case of a name works too |
-| F7 | New folder; several levels at once, such as `a\b\c`, and the cursor lands on the new one. The name under the cursor is offered, selected, so typing replaces it; a file's name comes without its extension (`README.md` offers `README`), a folder's whole. Switch that off with *F7 offers the name under the cursor*, or keep the extension with *F7 leaves out a file's extension* (Settings, page *Transfers*) |
+| F7 | New folder; several levels at once, such as `a\b\c`, and the cursor lands on the new one. The name under the cursor is offered, selected, so typing replaces it; a file's name comes without its extension (`README.md` offers `README`), a folder's whole. Switch that off with *F7 offers the name under the cursor*, or keep the extension with *F7 leaves out a file's extension* (Settings, page *Transfers*, tab *Copying*) |
 | F8, Del | Move to the recycle bin, after a question |
 | Shift+F8, Shift+Del | Delete permanently, after a warning that this cannot be undone |
 
 **Where there is no recycle bin** - an SFTP or FTP server, a network share or drive, a WSL folder -
 F8 and Del delete nothing and say that there is no recycle bin; Shift+F8 deletes permanently. With
-*Delete permanently where there is no recycle bin* switched on (Settings, page *Transfers*), F8 and
+*Delete permanently where there is no recycle bin* switched on (Settings, page *Transfers*, tab *Copying*), F8 and
 Del there ask the Shift+F8 question instead - it asks to delete them permanently - and deletes
 them after OK. Off by default.
 
@@ -685,7 +682,7 @@ behind the others going to the same place. The delete dialogs (F8, Del, Shift+F8
 F2 too. A new folder (F7), packing and unpacking, checksums, splitting and combining files,
 synchronizing folders and multi-rename start at once as well, even while a copy writes to the same
 drive; to queue packing, checksums, sync and multi-rename instead, switch off *Packing, checksums,
-sync and multi-rename run at once* (Settings, page *Transfers*).
+sync and multi-rename run at once* (Settings, page *Transfers*, tab *Queue*).
 
 **The progress window** has two bars. *File* is the file being copied,
 its name above the bar and how much of it is done at the right; it starts again with each file
@@ -700,7 +697,7 @@ choice.
 **Background jobs** collect in a bar under the panels; you keep working. Click the bar's count to
 open or fold it. The bar is a preview of the [queue window](#queue-window): open, it lists the
 window's first five jobs in the window's order, each with *Pause* and *Cancel*, and *N more in the
-queue* counts what the window lists beyond them (Settings, page *Transfers*: *Jobs listed under
+queue* counts what the window lists beyond them (Settings, page *Transfers*, tab *Queue*: *Jobs listed under
 the panels*). The job in the progress window is not repeated in the bar. On the bar itself,
 *Pause all* (or *Resume all*) and *Cancel all* act on every job of the bar, *Show* brings the
 first of your own jobs back into the progress window, and *Queue* opens the queue window. Jobs that write to different places run side by side; jobs to the same place
@@ -726,7 +723,7 @@ the internet*, and still finishes. Unpacking does the same; see [Archives](archi
 
 **Links to folders** - a symbolic link or a junction to a folder - are copied and moved this way:
 a move within one drive renames the link itself; its target stays where it is.
-To another drive or a server, *Links to folders* (Settings, page *Transfers*) decides: *Copy the
+To another drive or a server, *Links to folders* (Settings, page *Transfers*, tab *Copying*) decides: *Copy the
 folder's contents* (the default) brings the folder it leads to as a plain folder, and a move then
 removes only the link, once everything below it has arrived - never the folder it leads to;
 *Copy the link* makes the link anew at the target, leading where it led (where the target can
@@ -739,7 +736,7 @@ part of the F5 or F6 target renames every entry on the way. F5 and F6 offer
 `<other folder>\*.*` with the cursor before the mask, so typing a mask is quick; **Shift+F5** on
 several selected entries offers `*.*` to copy them beside themselves, and **Shift+F6** on two or
 more opens a rename dialog with `*.*` (*Shift+F6 on several selected items opens a dialog*,
-Settings, page *Transfers*, on; off keeps the editor in the list). Name and extension are worked
+Settings, page *Transfers*, tab *Copying*, on; off keeps the editor in the list). Name and extension are worked
 on apart, split at the last dot:
 
 | In the mask | Writes |
@@ -775,7 +772,7 @@ kind, source and target, the place it writes to, its state (*Waiting*, *Counting
 accent stripe at its left and its state in the accent colour. Under it you see the file it is on,
 under the job's own path, and at the right edge how much is done, the speed and the time left.
 With more than one job running, the line under the list shows how many run and their speed
-together (Settings page *Transfers*, *Show the speed of all running jobs together*, on). The
+together (Settings page *Transfers*, tab *Queue*, *Show the speed of all running jobs together*, on). The
 column of the place a job writes to - *Local*, a server or share by its name, or *Runs at once* -
 is left out while every job listed shares one (*Leave out the lane column while all jobs share
 one lane*, on). New jobs join while the queue runs.
@@ -786,7 +783,7 @@ top of the default list as a group of their own, marked *Runs at once* where oth
 place they write to; finished, they go with the finished jobs. You pause, resume and cancel them
 like any other job, also with *Pause all* and *Cancel all*. They wait for nobody, so they cannot
 be moved up or down, put into another list or saved with a list: those menu entries are dimmed
-for them. Settings page *Transfers*, *Show jobs that run at once in the queue* (on), switches the
+for them. Settings page *Transfers*, tab *Queue*, *Show jobs that run at once in the queue* (on), switches the
 group off: the window then lists only the jobs queued with F2, while the bar under the panels
 still shows every job and its last line says *N more in the background*.
 
@@ -804,7 +801,7 @@ makes each of them a job of its own, side by side and in the order selected (in 
 F2), so each can be paused, moved, cancelled or removed on its own. They still belong together: an answer
 *for all* (*Overwrite all*, *Skip all*, ...) holds for every one of them, *Cancel* in a question or
 in the progress window stops all of them, and the progress window stays open from the first to
-the last. Settings page *Transfers*, *One queue job per file or folder*, switches this off: the
+the last. Settings page *Transfers*, tab *Queue*, *One queue job per file or folder*, switches this off: the
 whole selection is then one job, as before.
 
 **Several jobs at once:** select jobs as in the Explorer - a click selects one,
@@ -900,7 +897,7 @@ type over a panel go into it**.
 - **Quick search:** Ctrl+Alt with letters (AltGr on a German keyboard works as well, for letters
   AltGr types nothing for) jumps to the first name that starts with them; Down and
   Up go to the next and previous match, Esc or any other key ends the search. `*` and `?` work as
-  wildcards. Settings, page *Folders*, *Quick search starts with* can make it Alt with letters,
+  wildcards. Settings, page *Folders*, tab *Search and filters*, *Quick search starts with* can make it Alt with letters,
   or letters alone (then the command line takes text only after a click into it); two more
   switches match anywhere in a name and tell upper from lower case. With *Quick search hides what
   does not match* on, the quick search shows only the files and folders it finds, as the filter
@@ -917,12 +914,12 @@ File filters show only some files and keep doing so in every folder:
 | Key | Menu **View** | Shows |
 | --- | --- | --- |
 | Ctrl+F10 | *All files* | Every file again; also lifts the quick filter |
-| Ctrl+F11 | *Programs* | Programs only: the extensions of *Programs (Ctrl+F11)* (Settings, page *Folders*; `exe com bat cmd pif` at first), and outside Windows also files with an execute bit |
+| Ctrl+F11 | *Programs* | Programs only: the extensions of *Programs (Ctrl+F11)* (Settings, page *Folders*, tab *Search and filters*; `exe com bat cmd pif` at first), and outside Windows also files with an execute bit |
 | Ctrl+F12 | *User-defined filter...* | The files a mask matches, chosen in the *File filter* dialog |
 
 A file filter hides files only, never folders, stays when you change folders and shows in the
 path bar. Each tab keeps its own; off *Keep the file filter separately for each tab* (Settings,
-page *Folders*), the tabs of a panel share one. The tab keeps its filter across a restart.
+page *Folders*, tab *Start and tabs*), the tabs of a panel share one. The tab keeps its filter across a restart.
 
 The *File filter* dialog (Ctrl+F12) takes a mask - Up and Down bring back the masks you used
 before - and lists your saved filters below it: a click or the arrows load one into the fields, a
@@ -932,7 +929,7 @@ the chosen filter, *Delete* to remove it. *OK* shows the panel's files through t
 ### Ignore list
 
 The ignore list hides names and folders you never want to see - `Thumbs.db`, `*.bak`,
-`%USERPROFILE%\AppData` - everywhere at once. Settings, page *Folders*: *Use the ignore list*
+`%USERPROFILE%\AppData` - everywhere at once. Settings, page *Folders*, tab *Search and filters*: *Use the ignore list*
 (off) and *Ignore list*, one entry per line; *Add selected* below it adds the active panel's
 selected entries, or the one under the cursor (on this computer as a full path, elsewhere by
 name):
@@ -966,7 +963,7 @@ The search dialog's *Feed to listbox* shows its hits the same way; see [Tools](t
 Every row shows an icon before its name. On Windows these are the icons Explorer shows -
 per file type, and per file for programs, shortcuts and folders with their own icon. Generic file
 and folder symbols stand in until they are loaded, and inside archives and on other systems.
-Settings, page *Appearance*, *File icons*: *Native*, *Generic* or *Off*.
+Settings, page *File lists*, tab *Rows*, *File icons*: *Native*, *Generic* or *Off*.
 
 ## Context menu
 
@@ -1049,7 +1046,7 @@ works as on a local drive:
   during the transfer is never replaced: the copy says the target exists. A name too long for the
   added `.rcpart` gets a shortened temporary name. A move removes a source file
   only after its copy has the right size on the target. Two transfers per server run at once,
-  four in all; the rest wait in the [queue](#queue-window) (settings page *Transfers*). A broken
+  four in all; the rest wait in the [queue](#queue-window) (settings page *Transfers*, tab *Queue*). A broken
   connection is retried and the file continues from its `.rcpart` part
   ([resume](connections#transfers)). A target with a drive or a share (`D:\`, `\\nas\share`)
   typed or offered in the dialog of a server panel is a place on this machine.
