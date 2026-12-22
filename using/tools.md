@@ -424,7 +424,8 @@ side has.
   permanently* (otherwise into the recycle bin) and *Ask before replacing a file*. The jobs then
   run in the background queue with its progress window and questions.
 
-Links to folders and devices are not compared, so no loop can arise.
+Links to folders and devices are not compared, so no loop can arise. What stands under the same name
+on the other side is left alone too and counts as skipped: a mirror does not delete it.
 
 ## Checksums
 

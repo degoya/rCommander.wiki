@@ -70,13 +70,15 @@ with F8:
   format is fixed, the target is the folder the archive panel shows, and level, solid, *Include
   subfolders* and *Keep folder paths* are as for packing. **F6** opens it with *Delete the packed
   files (move to archive)* ticked. A name the archive has already asks *Overwrite*, *Skip* or
-  *Cancel*.
+  *Cancel*. Only the entry of exactly that name is replaced; one that differs in upper and lower
+  case stays.
 - **Deleting:** **F8** or **Delete** (Shift too) inside an archive asks *Permanently delete N entries
   from <archive>?* - there is no recycle bin inside an archive.
 
 **The old archive is never changed in place.** The job runs in the background queue: it writes
 the new archive beside the old one, reads it back, and only then puts it in the old one's place.
-A cancel, an error or a crash leaves the old archive exactly as it was; at most an unfinished
+The changed archive keeps the old one's rights, and an archive reached through a link is changed
+where it lies. A cancel, an error or a crash leaves the old archive exactly as it was; at most an unfinished
 `.rcpart` file stays beside it, and the next change of the same archive removes it. Entries that stay are copied as they are - a zip entry without
 unpacking it, a 7z block without decoding it unless an entry is deleted from it - so their
 checksums and dates stay. *Check a changed archive* (Settings, page *Folders*, tab *Advanced*, on) is the read

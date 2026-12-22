@@ -674,6 +674,8 @@ that name. *If a file exists at the target* presets the answer (*Ask*, *Overwrit
 all*, *Overwrite older*, *Rename all*), *Verify each file after copying* reads each copy back, and
 *Keep time stamps and permissions* (on) keeps each file's modification time, and its Unix rights
 between two Unix sides.
+A file or folder moved onto itself - the same place reached through a second connection, a link or
+another drive letter - stays where it is, and the job names it instead.
 **OK** runs the job at once in a small progress window with *Pause*, *Cancel* and *Background*
 (F2 or Esc) - also while queued jobs write to the same place; it never waits in the queue, but the
 [queue window](#queue-window) lists it as *Runs at once*. **F2** in the
@@ -759,7 +761,8 @@ passes a mask over MCP (`rename_mask` of `ops_copy` and `ops_move`).
 **When a target exists**, a dialog shows both files (*New*, *Existing*) and offers *Overwrite*,
 *Overwrite all*, *Skip*, *Skip all*, *Overwrite all older*, *Copy all larger*, *Copy all smaller*,
 *Rename*, *Rename all*, *Rename the existing one* and *Rename to* with an editable name. **When a
-file fails**, you choose *Retry*, *Skip*, *Skip all* or *Cancel*.
+file fails**, you choose *Retry*, *Skip*, *Skip all* or *Cancel*. In a window of its own the question
+opens with the keyboard on *Skip*, for a failing file on *Retry*; Tab goes through its answers.
 
 Afterwards both panels are read again and the copied files are unselected; F6 unselects what it
 moves as soon as it starts.

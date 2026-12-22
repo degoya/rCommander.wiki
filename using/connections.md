@@ -848,7 +848,8 @@ in a folder only you can read, and your editor or program opens the copy. rComma
   *Changed on the server*, *Failed* - and *Upload now* and *Done* for each. Up to 32 copies are
   open at once.
 - **Quitting** with changes not uploaded names them and keeps the copies; the next start offers
-  *Upload*, *Discard* or *Later* for each.
+  *Upload*, *Discard* or *Later* for each. The kept copies lie in rCommander's data folder, so a
+  logout or a restart does not take them; one whose record cannot be written is never deleted.
 - **Programs:** Enter refuses a server file that would run as a program (an extension of
   `PATHEXT` on Windows, an execute bit elsewhere) - copy it first with F5, or turn on *Enter
   opens programs on a server* (Settings, page *Programs*, tab *Server files*).

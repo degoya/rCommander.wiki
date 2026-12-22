@@ -568,13 +568,15 @@ associations; making a copy portable. They form their own class, **GUI only**: t
   desktop launchers and the session's environment (`environment.d`, `.pam_environment`, the X
   session files) - writing there is running: such a call is refused with
   `protected_target`, never asked. A copy, unpack, combine, split, link, rename or sync is judged
-  for every place it would write. Nothing is moved or renamed away from these places either: a
+  for every place it would write, also when the folder comes out of an archive or a link below the
+  target leads there. Nothing is moved or renamed away from these places either: a
   move (`ops_move`, a saved transfer list's moves) or a rename (`multi_rename_apply`,
   `multi_rename_undo`) of rCommander's program, a file of its data folder, an autostart entry
   or a shell's start-up file is refused the same way, and so is the folder above the program
   or the data folder. A move is also refused for a folder with such a place anywhere below it
   (a home folder with `.ssh` in it, a folder with a Git repository); renaming such a folder is
-  allowed, its content stays in it. Deleting always asks you, and the question names the entries; copying from these
+  allowed, its content stays in it - unless the new name itself would make that content protected
+  (a folder with `hooks` in it renamed to `.git`), which is refused, as is undoing such a rename. Deleting always asks you, and the question names the entries; copying from these
   places follows the rules for reading above. A restore file planted beside the database is never swapped in:
   only the one the window prepared, recognised by a digest kept inside the database.
 - **No network shares.** A path on another machine's share (`\\server\share` in any spelling) is
@@ -587,11 +589,15 @@ associations; making a copy portable. They form their own class, **GUI only**: t
   share (reason `network_path`) without looking whether it exists, so not even its preview makes
   Windows sign in there.
 - **Data leaves for a server only when you agree.** Even where your rights let writing run
-  unasked, two kinds of call ask first (without a window: a confirmation code): `connections_save`
-  for a host and port no saved connection has, and a copy, move, pack, unpack or synchronisation
-  into a folder on a server or a portable device (`sftp://`, `ftp://`, `ftps://`, `device://`, or
-  the other panel showing one). The question names the server and the number of entries, and
-  *Allow for this session* holds for that server only. Nothing connects to find this out. A copy
+  unasked, two kinds of call ask first (without a window: a confirmation code). One is saving a
+  connection to a host and port no saved connection has: `connections_save`, `connections_create`,
+  `connections_update` and the imports from an SSH config, Total Commander or Remote Desktop
+  Manager, whose question names the new servers. The other is writing into a folder on a server or
+  a portable device (`sftp://`, `ftp://`, `ftps://`, `device://`, or a panel showing one): a copy,
+  move, pack, unpack or synchronisation, adding to an archive there, a file's comment, and
+  splitting, combining or merging a file that does not already lie on that server. The question
+  names the server and the number of entries, and *Allow for this session* holds for that server
+  only. Nothing connects to find this out. A copy
   between local folders, or from a server to this machine, runs as before.
 - **The vault is not kept open.** A tool's use of a secret never defers the idle lock.
 - **An answer that cannot be checked is not sent.** A tool answer the masking layer cannot read

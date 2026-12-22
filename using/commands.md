@@ -65,7 +65,7 @@ The *Parameters* field takes these placeholders:
 | `%M` | The name under the cursor in the other panel |
 | `%O` | The name under the cursor without its extension |
 | `%E` | Its extension, without the dot |
-| `%S` | All marked names, each in quotes when it has a space; without marks the name under the cursor |
+| `%S` | All marked names, on Windows each in quotes when it has a space or one of `& , ; = ( ) ^`; without marks the name under the cursor |
 | `%R` | The marked names of the other panel |
 | `%Q` | Turns the quotes of `%S` and `%R` off |
 | `%Y` | Without marks, `%S` stays empty instead of taking the name under the cursor |
@@ -97,6 +97,9 @@ does not start and the status line says why.
   you look at is not the one that starts.
 - **Batch files** (`.bat`, `.cmd`) on Windows refuse a name with one of `% ^ & | < > "` and start
   nothing, because Windows would read those characters as commands.
+- **A command line you write yourself**, `cmd /c ...` or `sh -c ...`, is read by that shell, names
+  included. On Linux and macOS hand the names over behind the script instead of writing them into it:
+  `sh -c 'wc -l "$@"' sh %S` takes any name as it is.
 - A console program gets its console window.
 
 ## Keys and the palette

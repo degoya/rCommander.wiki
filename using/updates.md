@@ -54,7 +54,9 @@ browser, *Close* puts the line away.
   file is in use; the new files take its place.
 - **On Linux and macOS** the unpacked folder or `rCommander.app` is replaced the same way.
 - **If the new version does not start**, or ends before it has proven itself, the next start puts
-  the old version and the database copy back by itself.
+  the old version and the database copy back by itself. The copy is written in full before it takes the
+  database's place, so a full disk loses nothing, and a second start does not take the update back while the
+  first one is still starting.
 
 What runs while rCommander restarts ends with it: terminals and their programs, open SSH sessions.
 
