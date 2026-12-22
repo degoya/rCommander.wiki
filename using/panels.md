@@ -115,6 +115,8 @@ Besides the full and the brief view, a panel can show columns of your choosing.
   row *Column set: <name>* for each. Drag a column's edge to change its width; the set keeps it.
 - **Sorting** by *Created*, *Last access* and *Comment* works with a click on their title, as by
   the other columns; attributes, rights, owner, group and the packed size do not sort.
+- **Fields of plugins,** such as a picture's width, are offered beside these fields; see
+  [Columns from plugins](plugins#columns-from-plugins).
 - **Automatic column sets:** a set's *Folder masks* (separated by `;`, such as
   `D:\Photos\*;sftp://*`) are compared with the path as the path line shows it. A panel entering
   a folder that a mask matches shows that set; the first set in the list wins. Where no mask

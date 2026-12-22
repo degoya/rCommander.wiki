@@ -10,6 +10,7 @@
 | zip | yes | yes, add, delete | Including zip64. Names without the UTF-8 flag are read as code page 437 (the DOS default) unless another code page is set. |
 | 7z | yes | yes, add, delete | Solid or not. Solid archives are read as a stream: a large entry is never unpacked into memory, and unpacking many entries reads each block once, in the archive's order. |
 | tar | yes | yes; add, delete plain tar only | Plain, or compressed with gzip (`.tar.gz`, `.tgz`), xz, bzip2 or zstd. A compressed tar is not changed: unpack it and pack it anew. |
+| cpio | yes | yes, add, delete | Through the bundled plugin *cpio archives*, the newc format only. No compression, so the level has no effect. Files must be smaller than 4 GiB. An initial RAM disk with a second part behind the first opens but cannot be changed. |
 | `.gz`, `.xz`, `.bz2`, `.zst` | yes | no | A single compressed file shows as an archive with one entry. |
 | rar | yes, through an installed UnRAR | no | Read through an UnRAR program you install (see [RAR archives](#rar-archives)); rCommander includes no RAR decoder, because the available ones are under a licence GPL-3.0 does not allow. rar is never written. |
 
@@ -135,7 +136,8 @@ skips the encrypted files.
 **Alt+F5** packs the selection in the *Pack files* dialog; **Alt+Shift+F5** opens it with *Delete
 the packed files (move to archive)* already ticked.
 
-- **Format:** zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst.
+- **Format:** zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst, and those of installed
+  [packer plugins](plugins#packer-plugins) that can write.
 - **Level** 0 (store) to 9 (smallest). For tar.zst, 0 stores and 1 to 9 all use zstd's fastest
   level.
 - **Options:** *Include subfolders*, *Keep folder paths*, *Each entry into an archive of its own*,

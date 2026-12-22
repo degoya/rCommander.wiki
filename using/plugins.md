@@ -1,15 +1,16 @@
 # Plugins
 
 > **Pre-alpha.** Viewer plugins - the first kind - are in the current build, and rCommander ships
-> twenty-five - viewers for Word, Excel, PowerPoint and PDF documents, audio and video files, JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
+> twenty-seven plugins - viewers for Word, Excel, PowerPoint and PDF documents, audio and video files, JSON, XML, YAML, CSV, configuration files, shell scripts, batch files,
 > PowerShell, Python, diffs, logs, web code, SVG, Dockerfiles, SQL, Makefiles, server
 > configuration, C, C++, C#, Java, Kotlin, Go and Rust, Terraform/HCL, Protocol Buffers and
 > GraphQL, Ruby, Perl, Lua and VBScript, reStructuredText, LaTeX and BibTeX. Secret sources and
 > server inventories ([Connections](connections#server-inventories)) are plugins too. A packer
 > plugin adds an archive format: such an archive opens like a folder - view, copy out, unpack,
-> test; packing into it, adding and deleting come later. *Search archives* in Find files (Alt+F7) looks
+> test - and, where the plugin can write, is packed, added to and deleted from. *Search archives* in Find files (Alt+F7) looks
 > into such archives too, by name and by content. rCommander's own formats come first, and a plugin
-> that is switched off opens nothing. File systems, connection types, columns
+> that is switched off opens nothing. A content plugin fills columns with facts from inside your
+> files. File systems, connection types
 > and the other kinds come later, one stage at a time.
 
 A plugin adds a file format to rCommander. It is a signed package (`.rcplug`) that runs in a
@@ -131,6 +132,40 @@ A plugin's document can offer several **views** - coloured text, a tree, a pictu
 switches between them, as does the list in the Lister's title row; the first is shown first, the
 others are made the first time you switch to them. Text a plugin writes is the Lister's own
 text - wrap, search, selection, copy, hex and the text size all work on it.
+
+## Packer plugins
+
+A packer plugin adds an archive format. Archives of that format open like a folder and can be
+searched, tested and unpacked. If the plugin can write, its format is offered in the *Pack files*
+dialog (**Alt+F5**), and you can add files to such an archive or delete from it.
+
+- rCommander lists the new archive and compares it with what you asked for before it replaces the
+  old one. If the plugin fails, the old archive stays as it was.
+- An archive with encrypted entries is not changed.
+- Only one plugin per format can be installed; remove the first to install another.
+
+rCommander ships with **cpio archives**, which reads and writes `.cpio` files; see
+[Archives](archives#formats).
+
+## Columns from plugins
+
+A content plugin reads facts from your files and shows them as columns. rCommander ships with
+**Image facts**: width, height, colour depth and megapixels of PNG, JPEG, GIF, BMP and WebP
+pictures.
+
+1. Open Settings, page *File lists*, tab *Columns*, and choose a column set or make a new one.
+2. Add a column and pick a field such as *Image facts: Width*. A field with several units has one
+   entry per unit.
+3. Save, then right-click a panel's column header and choose the set.
+
+The values appear as they are read, for the rows on screen first. A click on the column's title
+sorts by it: rCommander reads every file in the folder, shows the progress in the title and sorts
+once at the end. Files without a value come last; sorting by another column stops it.
+
+Plugin columns work on local drives and in WSL. They stay empty on servers, network drives and
+devices, inside archives, and for files that OneDrive or another sync client keeps only in the
+cloud: a column never downloads a file. Key and credential files are never given to a plugin. If a
+plugin is switched off or removed, its column stays in the set, empty, and its title says why.
 
 ## Secret sources: passwords from a password manager
 

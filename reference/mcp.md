@@ -569,7 +569,8 @@ associations; making a copy portable. They form their own class, **GUI only**: t
   session files) - writing there is running: such a call is refused with
   `protected_target`, never asked. A copy, unpack, combine, split, link, rename or sync is judged
   for every place it would write, also when the folder comes out of an archive or a link below the
-  target leads there. Nothing is moved or renamed away from these places either: a
+  target leads there. A job checks each entry again right before it writes or renames it; a refused
+  one is listed with `protected_target`. Nothing is moved or renamed away from these places either: a
   move (`ops_move`, a saved transfer list's moves) or a rename (`multi_rename_apply`,
   `multi_rename_undo`) of rCommander's program, a file of its data folder, an autostart entry
   or a shell's start-up file is refused the same way, and so is the folder above the program
