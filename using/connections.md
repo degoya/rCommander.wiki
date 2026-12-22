@@ -93,6 +93,9 @@ took, or why it failed. While it runs a circle turns beside *Testing the connect
 waits for the answer; a server that does not answer takes as long as its timeouts. An SSH connection's form also shows its session - *No session open.*,
 *Connecting...* or *Connected, 2 channels open.* - with **Connect** or **Disconnect**.
 
+When the test succeeds over SSH or FTPS, a second line names the *Key exchange* the server agreed to:
+`mlkem768x25519-sha256` (SSH) and `X25519MLKEM768` (FTPS) are post-quantum. Plain FTP has no such line.
+
 **Colours per connection:** *Theme (light)* and *Theme (dark)* give a connection a
 [theme](themes) of its own for each mode (*Default*: the window's theme). The panel that shows the
 connection - its list, headers and tab - and its SSH terminal draw in that theme, so you tell
@@ -448,6 +451,11 @@ panel's connection (for FTP also the session it keeps for its panels). An assist
 disconnects and tests over MCP (`connections_connect`, `connections_disconnect`,
 `connections_test`).
 
+**Post-quantum key exchange.** rCommander offers `mlkem768x25519-sha256` first, so a recording of the
+traffic stays unreadable even to a later quantum computer. The server has to support it too; one that
+does not gets a classical key exchange (`curve25519-sha256`) and works as before. `sntrup761x25519` is
+not offered. There is nothing to set.
+
 **Logging in**, in this order unless a connection sets another:
 
 1. **ssh-agent or Pageant** - nothing is stored in rCommander.
@@ -747,6 +755,9 @@ vault, or anonymously. Each FTP connection keeps its data mode (passive by defau
 the encoding of file names (Latin-1 by default, or UTF-8); an assistant sets them today. Active
 mode accepts exactly one data connection, from the server's address. Certificates are checked
 against the system's authorities first; for one they do not vouch for, you decide (below).
+
+FTPS prefers the post-quantum group `X25519MLKEM768`. It needs a server with TLS 1.3 that supports the
+group; any other gets a classical one.
 
 An FTP server opens in a panel as an SSH server does; a large folder fills in while it arrives.
 Links show at once, as links: rCommander asks the server what one points to only when you enter,

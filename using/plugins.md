@@ -7,7 +7,9 @@
 > GraphQL, Ruby, Perl, Lua and VBScript, reStructuredText, LaTeX and BibTeX. Secret sources and
 > server inventories ([Connections](connections#server-inventories)) are plugins too. A packer
 > plugin adds an archive format: such an archive opens like a folder - view, copy out, unpack,
-> test; packing into it, adding and deleting come later. File systems, connection types, columns
+> test; packing into it, adding and deleting come later. *Search archives* in Find files (Alt+F7) looks
+> into such archives too, by name and by content. rCommander's own formats come first, and a plugin
+> that is switched off opens nothing. File systems, connection types, columns
 > and the other kinds come later, one stage at a time.
 
 A plugin adds a file format to rCommander. It is a signed package (`.rcplug`) that runs in a
@@ -98,7 +100,7 @@ The tabs *Settings* and *Advanced* hold what applies to every plugin:
 | *Development mode: accept unsigned plugins* | For plugin authors only; unsigned plugins stay marked as such. |
 
 These settings decide which code runs, so an AI assistant over MCP can read the list of plugins
-(`plugins_list`) but never install, switch or change one.
+(`plugins_list`, with a packer's format and features) but never install, switch or change one.
 
 ## Viewer plugins in the Lister and Quick View
 

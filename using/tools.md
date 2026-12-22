@@ -42,7 +42,7 @@ panel's folder.
   is not counted as a copy. The hits come in groups, a line before each; *Feed to listbox* hands
   the panel the files with their groups. Key and credential files are never read.
 - **Search archives** (General tab) enters zip, 7z and tar files (plain or compressed with gzip,
-  xz, bzip2 or zstd) as if they were folders, one level below the folder that holds them; masks,
+  xz, bzip2 or zstd) and the archives an installed packer [plugin](plugins) reads as if they were folders, one level below the folder that holds them; masks,
   text, filters and depth work inside them as outside. It searches archives on this computer's
   own drives and in WSL only - on a server or a device the box is off and its tooltip says why.
   An archive inside an archive is not opened; an encrypted entry, or an archive the archive

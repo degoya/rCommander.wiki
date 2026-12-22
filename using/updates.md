@@ -27,6 +27,9 @@ say so - or, if you choose, when you quit or while it is idle.
   program. An unsigned, re-signed, outdated or replayed description is refused.
 - Every archive is checked for its size and SHA-256 before it is unpacked.
 - The database is copied before the update.
+- The update check and the download prefer the post-quantum key exchange `X25519MLKEM768` when the
+  server offers it, and use a classical one otherwise. Whether an update is genuine does not depend on
+  it: the signature decides that.
 
 ## Installed through a package manager
 
