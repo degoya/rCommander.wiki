@@ -274,7 +274,7 @@ login needs a secret answers `vault_locked` and opens no dialog.
 | `queue_create` / `queue_rename` / `queue_delete` | write | Makes, renames or removes a list; a removed list's jobs go to the default list. |
 | `queue_start` / `queue_pause` | write | Starts or stops a list; a stopped list holds its waiting jobs and pauses its running ones. |
 | `queue_assign` | write | Puts a job into another list. |
-| `queue_save` / `queue_load` | write | Saves a list's copies and moves as a transfer list (paths and connection ids, no secrets) / loads one into a new, stopped list. A list saved again after the call was judged is not loaded (`queue_changed`). |
+| `queue_save` / `queue_load` | write | Saves a list's copies and moves as a transfer list (paths and connection ids, no secrets) / loads one into a new, stopped list. Saving a list that overwrites and is loaded at the start asks like a destructive call. A list an assistant saved keeps the limits for assistants, whoever loads it. A list saved again after the call was judged is not loaded (`queue_changed`). |
 | `queue_delete_saved` | destructive | Deletes a saved transfer list permanently. |
 
 A job started over MCP never stops to ask: it carries its answers as presets (`on_conflict`,

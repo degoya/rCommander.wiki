@@ -75,6 +75,7 @@ with F8:
   case stays.
 - **Deleting:** **F8** or **Delete** (Shift too) inside an archive asks *Permanently delete N entries
   from <archive>?* - there is no recycle bin inside an archive.
+  If the archive changed after you chose the entries, nothing is deleted; choose them again.
 
 **The old archive is never changed in place.** The job runs in the background queue: it writes
 the new archive beside the old one, reads it back, and only then puts it in the old one's place.
@@ -147,7 +148,9 @@ the packed files (move to archive)* already ticked.
 - The archive is written under a temporary name and gets its real name only when it is complete,
   so a cancel or an error never leaves a broken archive under the name you chose.
 - **Delete the packed files** deletes the sources only after the archive is complete, and asks
-  first.
+  first. A file that changed while it was being packed stays where it is and is listed as an error.
+  An FTP server that lists times without seconds hides one case: a change within the same minute (or,
+  for older files, the same day) that leaves the size as it was is not noticed.
 
 ## Safety
 

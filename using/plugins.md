@@ -40,8 +40,9 @@ own settings and its latest calls.
    the plugin claims and the views it offers, what it asks for, and how it is signed.
 3. *Install* puts it in place; *Cancel* leaves everything as it was.
 
-A first install runs at once. A newer version of an installed plugin runs from the next start;
-if it asks for more than the version before, the preview says what.
+A first install runs at once. A newer version of an installed plugin runs from the next start.
+*Asks for* lists every right of the package. If the new version may do or reach more than the one you
+have, or claims further files, *Asks for more than before* names just that.
 
 ### Trust a signing key
 
@@ -49,6 +50,8 @@ Every package is signed. A package signed by rCommander's own key, or by a key y
 before, says *Signed by a key you trust.* A package signed by a key you have not seen shows the
 key's **fingerprint**: compare it with the one the plugin's author publishes, and only then
 install - installing from that preview trusts the key for the author's plugins from then on.
+A package signed by a key you trust under another key id is refused; the preview names the id its
+author has to use.
 A package that names a key id you trusted for another key, a revoked key or a withdrawn version
 cannot be installed, and neither can a package for a plugin you have installed that is signed by
 another key than the installed one: remove the installed plugin first if you trust the new
@@ -81,7 +84,8 @@ window - an AI assistant cannot.
 - A plugin that crashes, hangs or runs out of memory three times within five minutes is
   *Suspended*: *Resume* lets it run again. *Failures before a plugin is suspended* sets the
   number (1-10).
-- *The plugin's settings* are the plugin's own choices, saved with *Save plugin settings*.
+- *The plugin's settings* are the plugin's own choices, with the plugin's own labels in your language
+  where it has them, saved with *Save plugin settings*.
 - *Calls* sums up the plugin's calls: how many, how many failed (with the last failure's code)
   and how long one took on average. *Latest calls* opens the list of the last ones - what the
   plugin was asked and how each call ended; it starts closed. *Latest calls listed per plugin*
@@ -189,7 +193,12 @@ something fails, the message shows the plugin's own words behind its name (*S3 s
 you can tell them from rCommander's.
 
 If a plugin is switched off, updated or removed, its trees close and panels in them go to your home
-folder. A panel that showed such a tree starts in your home folder after a restart.
+folder. After a restart, tabs on such trees come back; see
+[Tabs after a restart](panels#tabs-after-a-restart).
+
+An overwrite asks you again if the target has changed since you were asked. If a copy fails, a file
+may be left under the target's name, because rCommander does not remove a file there that could be
+somebody else's.
 
 ### S3 storage
 
@@ -223,7 +232,13 @@ behaves differently, please [report it](https://github.com/degoya/rCommander/iss
   program may vanish with its last file.
 - **Times** are the server's: an uploaded file has the time of its upload.
 - **A file that changes while it is read** ends the copy with a message, and a move keeps the original.
-  Only a file of the same size written within the same second can go unnoticed.
+  This also holds for a file of the same size written within the same second, as long as the storage
+  names versions (a strong `ETag`); without one, rCommander compares size and time. Moving removes
+  the original, and overwriting replaces the target, only while it is the version rCommander saw. If
+  a storage ignores that condition, as Garage does when it writes or removes, a change in the very
+  moment of the request can be lost.
+- **An upload that was not confirmed** is reported as such when the connection broke and another
+  version is there afterwards: look at the file before you copy it again.
 - **Buckets** are not made or removed here, and **archived** objects (cold storage) have to be
   restored in the storage's own console before they can be read.
 - The bucket stands in the path of the address, not in the host name (*path style*). A service that

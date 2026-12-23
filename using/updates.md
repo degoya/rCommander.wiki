@@ -70,7 +70,8 @@ What runs while rCommander restarts ends with it: terminals and their programs, 
 - **Off:** you install.
 - **When quitting** (default): a new version is downloaded in the background and installed as
   rCommander ends; the next start runs it. A download that is not finished when you quit never
-  holds quitting up - the next start downloads again, and the next quit installs.
+  holds quitting up - the next start downloads again, and the next quit installs. With unsaved
+  changes in the compare window you are asked first.
 - **When idle:** also restarts into it once nothing has happened for *Minutes without input
   before an idle update* (30): no input, no job in the queue, no terminal or SSH session, no open
   dialog.

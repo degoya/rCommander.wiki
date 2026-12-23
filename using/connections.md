@@ -83,7 +83,9 @@ the drive bar*. *Save* checks every field and
 shows a problem at the field; nothing is saved while one is wrong - a name, user or start folder
 with a line break or another control character included. A save is all or nothing: when a part
 is refused - a key file that cannot be read, a wrong passphrase, a locked vault - the connection
-stays as it was, and the reason shows at its field. The fields offered follow the
+stays as it was, and the reason shows at its field. A change of host, port, user or jump host
+applies from the next use: panels on the connection leave it and its port forwards end, while open terminals and running
+jobs finish on the server they began on. The fields offered follow the
 protocol: FTP logs in by password or anonymously, and opens as files only. *Credential* takes the
 user and secrets from a [shared credential](#shared-credentials) instead.
 

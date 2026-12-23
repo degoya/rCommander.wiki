@@ -612,6 +612,14 @@ path its tooltip.
   for all at once, so tabs on a share that does not answer hold the start up by 2 seconds at
   most.
 
+### Tabs after a restart
+
+- **On a plugin's drive** a tab opens in its folder again. A plugin that does not answer within
+  2 seconds leaves its tabs *Not connected yet*.
+- **On a connection** (SFTP, FTP or a plugin's) a tab keeps its name, lock, sort order and view and says
+  *Not connected yet*. Select the tab, press Enter or click in the panel to connect. Until then
+  rCommander contacts no server and asks for no password.
+
 ## Folder history
 
 Each tab remembers the last 50 folders it showed.

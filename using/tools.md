@@ -388,7 +388,8 @@ The compare window can change the files - line by line:
 Saving writes each file back in its own encoding, byte order mark and line endings; a local file
 is written under a temporary name beside it first and takes its name only when it is complete.
 If a file changed on disk since it was compared, *Overwrite*, *Reload* or *Cancel* is asked.
-Closing the window or comparing again with unsaved changes asks *Save*, *Discard* or *Cancel*.
+Closing the window, comparing again, quitting rCommander or installing an update with unsaved
+changes asks *Save*, *Discard* or *Cancel*; a line you are still typing counts as a change.
 
 A side stays read-only - with a note saying why - when it lies inside an archive, is larger than
 4 MiB, or would not be written back byte for byte as it was read. Free editing across several
