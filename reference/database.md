@@ -27,7 +27,7 @@ Only **durable state**: things you set up and expect to find again.
 | `vault_meta` | At most one row: how the vault key is derived from the master password, and a check value. Never the password or the key. |
 | `connection_root_files` | Which connections show their files as root, and the path of `sftp-server` if you entered one. |
 | `known_hosts` | The SSH host keys you trusted. |
-| `tls_certificates` | The FTPS server certificates you trusted, by host and port with their SHA-256 fingerprint. |
+| `tls_certificates` | The TLS certificates you trusted, by host and port with their SHA-256 fingerprint. |
 | `user_commands`, `start_menu_items` | Your user commands (`em_...`) and the Start menu, at most 512 rows each. |
 | `button_bars` | The button bars, "Default" among them, at most 64. |
 | `column_sets` | Your column sets, at most 64. |

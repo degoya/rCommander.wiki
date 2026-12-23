@@ -172,7 +172,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `checksum.verify` | Start in the verify dialog (Ctrl+Shift+F10) verifies as a queued job (checksum.queue) (`checksum.dialog`) | Check the files a checksum file lists: ok, mismatch, missing per line |
 | `cmdline.run` | Type a command line and press Enter (Shift+Enter keeps the console open) | Run a command line in a panel's folder: cd and a drive move the panel, any other line starts in the system's shell in a console window |
 | `compare.apply_blocks` | The diff window's edit mode (F6): Copy -> and Copy <- (Alt+Right, Alt+Left) copy a block, Ctrl+S saves (`compare.open_diff`) | Copy blocks of differing lines of two compared text files to the other side and save it |
-| `compare.dirs` | Compare in the synchronize-dirs dialog (Alt+Shift+F2) compares the two trees (`sync.open_dialog`) | Compare two directory trees and propose a synchronization, row by row |
+| `compare.dirs` | Compare in the synchronize-dirs dialog (Alt+Shift+F2) compares the two trees (`sync.open_dialog`) | Compare two directory trees, by a content plugin's field on request, and propose a synchronization, row by row |
 | `compare.files` | The diff window (Ctrl+Shift+F3) compares the two files by content (`compare.open_diff`) | Compare two files by content: first differing byte, line diff for text |
 | `compare.open_diff` | Command palette: *Compare two files by content* | Open the diff window for two files, picked as compare.files picks them |
 | `sync.apply` | Synchronize in the synchronize-dirs dialog (Alt+Shift+F2), which queues the same plan (`sync.open_dialog`) | Run a synchronization of two trees as copy and delete jobs of the queue |
@@ -255,7 +255,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `panel.change_drive` | A drive of the drive menu (Alt+F1, Alt+F2) (`panel.drive_menu`) | Show a drive in a panel, in the directory the panel last showed on it |
 | `panel.get_state` | Shown: the panel, its path bar and its status line | A panel's path, cursor, selection and entry count; which panel is active |
 | `panel.git_status` | Shown: the git letters and dots beside the names and the branch in the panel's status line, with panels.git_status on | The git marks and branch a panel knows of its folder; starts no process |
-| `panel.list_dir` | Shown: a panel lists a folder | The entries of a directory (a panel's by default), without moving a panel |
+| `panel.list_dir` | Shown: a panel lists a folder | The entries of a directory (a panel's by default), with content plugin fields on request, without moving a panel |
 | `panel.open_terminal_here` | Command palette: *Terminal in the panel's folder* | Start a shell of the default profile in a panel's folder, shown by that panel or the other one |
 | `panel.root_files` | Command palette: *Show the server's files as root, or as the login user* | Show the SSH server's files in a panel as root over sudo, or as the login again |
 | `panel.set_cursor` | The arrow keys and the quick search (Ctrl+Alt+letters) put the cursor (`panel.move_cursor`) | Put a panel's cursor on an entry, by index or name |
@@ -269,6 +269,10 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `file.set_attributes` | The properties dialog: change attributes (`file.properties`) | Change attributes, Unix mode and times of entries, optionally down their folders |
 | `files.disk_usage` | The disk-usage window (Ctrl+Shift+L) walks the folder and lists it by size (`files.disk_usage_dialog`) | What a folder holds by size: its subfolders to a depth, largest first, and its largest files |
 | `panel.cancel_dir_sizes` | Escape stops the count (`panel.count_dir_content`) | Stop counting folder sizes for a panel's size column |
+| `plugin_connections.delete` | Delete on a plugin's connection in the tree, or in its form (`connections.manager`) | Remove a plugin's connection with its stored secrets; its open tabs go home |
+| `plugin_connections.list` | The connections of plugins in the tree, and the plugins a new connection offers (`connections.manager`) | The connections of connection plugins: name, plugin, location and whether each can be opened; never what was entered |
+| `plugin_connections.save` | The form of a plugin's connection: Save (`connections.manager`) | Set up or change a plugin's connection: name, folder, address, fields and the secrets it uses |
+| `plugins.answer` | Asked: the question of a file-system or connection plugin in the window | Answer the question an installed file-system or connection plugin asks |
 | `plugins.disable` | Disable at a plugin on the settings' Plugins page | Switch an installed plugin off; it is listed but never runs |
 | `plugins.enable` | Enable at a plugin on the settings' Plugins page | Switch an installed plugin on again |
 | `plugins.install` | Install in the preview of the settings' Plugins page | Install a .rcplug package after its preview, confirming an unknown signing key by its fingerprint |
@@ -281,14 +285,18 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `plugins.revoke_key` | Revoke key... at a plugin signed by a confirmed key on the settings' Plugins page, after its question | Revoke a confirmed plugin signing key by its fingerprint; no document opens with a plugin signed by it again and none of them loads again (one already open keeps its session) |
 | `plugins.rollback` | Roll back at a plugin on the settings' Plugins page | Run the previous installed version of a plugin instead of the current one |
 | `files.find_duplicates` | The find-files dialog: Find duplicate files on its Advanced tab groups the files found (`files.find_dialog`) | Find duplicate files below start folders by size, name and contents, group by group |
-| `files.search` | The find-files dialog runs the search (`files.find_dialog`) | Find files and folders by name masks or regex, content, size, date and attributes, page by page |
+| `files.search` | The find-files dialog runs the search (`files.find_dialog`) | Find files and folders by name masks or regex, content, size, date, attributes and a content plugin's field, page by page |
 | `panel.feed_paths` | The find-files dialog: feed the hits to the panel (`files.find_dialog`) | Show given files and folders, such as search hits, flat in a panel |
 | `panel.select_duplicates` | Feed to listbox of a duplicate result, then Num+ in the panel opens Select duplicate files (`files.find_dialog`) | Select files of a duplicate search result in a panel by mask, date, size or folder, leaving one per group if asked |
 | `secrets.checkout_reason` | The connection's form: Secret source, Checkout reason, Set (`connections.manager`) | The reason a PAM system is given when the connection's next login checks out its secret |
 | `secrets.import_key` | The connection's form: a key file (`connections.manager`) | Take a private key file (OpenSSH, PEM, PKCS#8, PuTTY ppk) and its passphrase into the vault |
 | `secrets.provide_password` | Shown: the question for the password a login script needs, when a connection opens without it | The connection's password its login script needs, for the next shell or stored in the vault |
+| `secrets.source_access` | Under the tree: Secret sources, a source's address (`connections.manager`) | The address entered for a secret source, whether it is approved and which fields hold a value |
+| `secrets.source_access_delete` | Under the tree: Secret sources, Remove address (`connections.manager`) | Remove a secret source's address with its approval and the values stored for it |
+| `secrets.source_access_save` | Under the tree: Secret sources, the address, its approval and its access, Save (`connections.manager`) | Enter the address of a secret source, approve it and store the values it is opened with |
 | `secrets.source_map` | The connection's form: Secret source, an entry the search found (`connections.manager`) | Take a connection's password, key, passphrase or one-time code from an entry of a secret source instead of the vault |
 | `secrets.source_search` | The connection's form: Secret source, Search (`connections.manager`) | Search a secret source: entry ids, titles, users and addresses, never a value |
+| `secrets.source_test` | Under the tree: Secret sources, Test (`connections.manager`) | Ask a secret source at its address whether it answers |
 | `secrets.source_unmap` | The connection's form: Secret source, Vault (`connections.manager`) | Take a connection's secret from the vault again instead of a secret source |
 | `secrets.sources` | The connection's form: Secret source lists the sources and their state (`connections.manager`) | The installed secret sources and whether each answers; with a connection, its references |
 | `connections.connect` | The connection's Connect (`connections.manager`) | Open the SSH session of a connection: host key checked, login by agent, key or password from the vault |
@@ -432,7 +440,7 @@ reaches it - or why not (`crates/rcommander/src/app/palette/reach.json`).
 | `view.toggle_button_bar` | Command palette: the row Show/hide the button bar - also the View menu's Button bar, the bar's context menu, and Total Commander's cm_VisButtonBar in an own command or a button, which a key of the Shortcuts tab can run; Total Commander has no key for it either | Show or hide the button bar above the panels |
 | `view.toggle_vertical_button_bar` | Command palette: the row Show/hide the vertical button bar - also the View menu's Vertical button bar, the bar's context menu, and Total Commander's cm_VisButtonBar2 in an own command or a button; Total Commander has no key for it either | Show or hide the vertical button bar between the panels |
 
-340 commands: 64 with a key, 35 in the command palette, 179 in a dialog, 11 asked by the window, 41 shown by it, 10 without a way in, each for the reason it gives.
+348 commands: 64 with a key, 35 in the command palette, 186 in a dialog, 12 asked by the window, 41 shown by it, 10 without a way in, each for the reason it gives.
 
 ## Keys inside the window's parts
 

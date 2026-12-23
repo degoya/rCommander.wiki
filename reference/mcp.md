@@ -118,7 +118,7 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `list_dir` | read | Lists a folder in pages (name, kind, size, modified time, hidden, read-only, and the owner's user and group where the backend names them: SFTP, local folders on Linux and macOS) without moving a panel. A relative path or none starts from the panel's folder; `ftp://<connection name>/<path>` lists a folder on an FTP connection, `sftp://<connection name>/<path>` one on an SSH connection. |
+| `list_dir` | read | Lists a folder in pages (name, kind, size, modified time, hidden, read-only, and the owner's user and group where the backend names them: SFTP, local folders on Linux and macOS) without moving a panel. `fields` (at most 8, such as `image.width.px`) adds what content plugins read from the files of the page: `{"value": 800}`, or `{"value": null, "pending": true}` for a slow one. A relative path or none starts from the panel's folder; `ftp://<connection name>/<path>` lists a folder on an FTP connection, `sftp://<connection name>/<path>` one on an SSH connection. |
 | `get_panel_state` | read | A panel's folder, whether it is active, the cursor, the selection (the first 1000 names, with `selected_count` and `selection_truncated`) and the number of entries. |
 | `navigate` | read | Shows another folder in a panel: absolute, relative, `sftp://<connection name>/<path>` on an SSH server, or `..` (the cursor then stands on the folder you came from). The panel on screen moves. A very large server folder answers with `loading` while the rest still arrives; `get_panel_state` tells when it is complete. |
 | `set_cursor` | read | Puts a panel's cursor on an entry, by position or name. |
@@ -126,7 +126,7 @@ Every tool belongs to a **class** (see the policy below): **read**, **write**, *
 | `panel_select` | read | Changes the whole selection: all, none, invert, by the extension under the cursor, or restore the selection of the last file operation. |
 | `panel_select_by_mask` / `panel_deselect_by_mask` | read | Selects / unselects the files a mask matches (`*.txt;*.md|draft*`; a trailing `\` for folders), as Num `+` and Num `-` do. |
 | `panel_select_differences` | read | Compares the files of the two panels' folders as Shift+F2 does and selects in each panel the files the other side lacks, has older or has in another size; `by_content` compares the bytes too. |
-| `panel_sort` | read | Sorts by name, extension, size, date, created, accessed or comment (the `descript.ion` comment, by name until the panel shows comments); the same key again turns the order around. |
+| `panel_sort` | read | Sorts by name, extension, size, date, created, accessed or comment (the `descript.ion` comment, by name until the panel shows comments), or by a content plugin's field (key `plugin` with `field`; the panel's state says `sorting` until every file has answered); the same key again turns the order around. The panel's state answers the order as `sort` with `by` and `descending`. A protected file stands with the files without a value. |
 | `panel_set_view` | read | Full view (columns), brief view (names only), thumbnails, a column set of your own (`custom` with `set` from `column_sets_list`) or the comments view (name, extension, comment). |
 | `panel_show_tree` | read | Shows the folder tree of a panel's drive in its place (Ctrl+F8), or its files again; the other panel follows the tree's cursor. |
 | `panel_git_status` | read | The git marks and branch a panel knows of its folder, as the file list shows them; nothing when *Git status in the file lists* is off, the folder is in no repository or git has not answered yet. Starts no program. |
@@ -180,21 +180,21 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `drives_list` | read | The drive bar: drives with kind, volume name, state and free space, the WSL distributions, the portable devices on USB (MTP) and every saved server (`server:<connection id>`) with its folders in the connection tree, whether the bar shows it as a button and whether it opens as a terminal (`terminal`, an SSH connection's *Opens as*). A drive that does not answer within 2 seconds is *waiting*. |
+| `drives_list` | read | The drive bar: drives with kind, volume name, state and free space, the WSL distributions, the portable devices on USB (MTP) and every saved server (`server:<connection id>`) with its folders in the connection tree, whether the bar shows it as a button and whether it opens as a terminal (`terminal`, an SSH connection's *Opens as*). A drive that does not answer within 2 seconds is *waiting*. File-system plugins' trees and plugin connections stand there too. |
 | `panel_change_drive` | read | Shows a drive in a panel, as a click in the drive bar does: in the folder the panel last showed on it. An SSH server opens over SFTP, in its start or home folder the first time. |
 
 ### Files
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `files_search` | read | Finds files and folders below one or more folders, as Alt+F7 does: name masks or a regular expression, text or a regular expression inside files (with encoding), size, date, attributes, kind and depth. With `archives` it enters zip, 7z and tar files on local drives like folders, a hit inside one named by the path through the archive. Answers a page of hits (100 by default, 1000 at most) and a cursor for the next page; cancelling the call stops the search. |
+| `files_search` | read | Finds files and folders below one or more folders, as Alt+F7 does: name masks or a regular expression, text or a regular expression inside files (with encoding), size, date, attributes, kind and depth. `plugin_field` adds a condition on a content plugin's field, `{"field": "image.width.px", "compare": ">=", "value": "1920"}` (`search_field_unknown`, `search_field_compare`, `search_field_value`). With `archives` it enters zip, 7z and tar files on local drives like folders, a hit inside one named by the path through the archive. Answers a page of hits (100 by default, 1000 at most) and a cursor for the next page; cancelling the call stops the search. |
 | `files_find_duplicates` | read | Finds duplicate files below start folders as Find files' *Find duplicate files* does: same size, same contents and optionally the same name, group by group. Takes `files_search`'s filters; protected files are never read. |
 | `files_disk_usage` | read | What a folder holds by size, as the disk-usage window shows it: its subfolders largest first (to a depth of 1 to 3) and its largest files. |
 | `files_read_text` | read | A window of a file as text in its detected encoding (256 KiB by default, 4 MiB at most), and whether the file goes on. |
 | `files_read_hex` | read | A window of a file as hex rows, as `xxd` prints them (64 KiB at most). |
 | `files_compare` | read | Compares two files: identical or not, the first differing byte, and for text files up to 16 MiB (and a million lines) the changed lines (optionally ignoring white space, case and line endings) and a unified diff of limited size. With `mode = "structure"` an installed compare plugin that claims both files adds its list of changes. |
 | `files_compare_apply` | write | Copies blocks of differing lines of a `files_compare` answer to the other side and saves it; refused when a file's size or time is no longer the one the answer gave. |
-| `dirs_compare` | read | Compares two folder trees as *Synchronize dirs* does and proposes per row what to copy or delete; changes nothing. |
+| `dirs_compare` | read | Compares two folder trees as *Synchronize dirs* does and proposes per row what to copy or delete; changes nothing. `by_field` compares by a content plugin's field; a pair without a value says `not_comparable` (`plugin_field_unknown`). |
 | `dirs_sync_apply` | write | Runs a synchronization as copy and delete jobs of the queue. It compares again, starts from the proposal (or from nothing) and sets actions by row path (`sync_row_not_found`). Without `allow_deletes` nothing is deleted, without `overwrite` existing targets are skipped; either makes the call **destructive** (confirmation code). |
 | `files_checksum` | read | CRC32, MD5, SHA-1, SHA-256, SHA-512 or BLAKE3 of one or more files. |
 | `files_checksum_create` | write | Writes checksum files (`.md5`, `.sha`, `.sha256`, `.sha512`, `.blake3`, `.sfv`), one for all or one per file; `sha256sum -c` reads them. Never overwrites. |
@@ -207,8 +207,8 @@ Moving between tabs one step at a time (Ctrl+Tab) has no tool: `tab_select` name
 | `files_set_attributes` | write | Changes read-only, hidden, system, archive, the Unix mode (at most 775: no set-uid, set-gid, sticky or everyone-writable bit) and the times of entries, optionally down their folders. A mode the group may write (g+w) asks first. |
 | `files_create_link` | write | Creates a `.lnk` shortcut (Windows), a symbolic link, a hard link or a junction; never replaces an entry. |
 | `files_set_comment` | write | Sets or removes an entry's comment in its folder's `descript.ion`. Only that comment's line changes and the file keeps its encoding; a comment with a character the encoding lacks is refused with `comment_not_encodable`. |
-| `multi_rename_preview` | read | A multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, `[T2]`, `[B0]`, ...), case, search and replace, counter, a list of new names (`new_names`) and the clipboard's text for `[X]`; per entry the new name, the kind of change and any conflict. |
-| `multi_rename_apply` | write | Renames by the same rule as a background job, logged for undo. The plan is made again from the folder as it is; with any conflict nothing is renamed (`rename_plan_conflicts`). Swaps and rings go through temporary names; nothing is ever overwritten. |
+| `multi_rename_preview` | read | A multi-rename without renaming anything: masks (`[N]`, `[E]`, `[C]`, `[T2]`, `[B0]`, ...), case, search and replace, counter, a list of new names (`new_names`) and the clipboard's text for `[X]`, and content plugin fields (`[=image.width.px]`); per entry the new name, the kind of change and any conflict (`field_missing`, `field_pending`; an unknown field is `rename_mask_field_unknown`). |
+| `multi_rename_apply` | write | Renames by the same rule as a background job, logged for undo. The plan is made again from the folder as it is; with any conflict nothing is renamed (`rename_plan_conflicts`). Swaps and rings go through temporary names; nothing is ever overwritten. `expected_names` holds the run to the names you were shown (`rename_preview_outdated`). |
 | `multi_rename_undo` | write | Reverses the latest multi-rename as far as it got, also one cancelled or broken off by a crash; refused as a whole when an entry changed since (`rename_undo_mismatch`). |
 | `multi_rename_preset_list` | read | The saved multi-rename presets by name, each with its rule, and the rule last used. |
 | `multi_rename_preset_save` | write | Saves a rule as a preset under a name, replacing one of that name. |
@@ -226,7 +226,7 @@ the same rules and presets as these tools.
 | `archives_list` | read | A folder inside a zip, 7z or tar archive (plain, `.gz`, `.xz`, `.bz2`, `.zst`), in pages: name, kind, size, packed size, time, encrypted, and names that would climb out of the archive marked and shown cleaned. |
 | `archives_test` | read | Tests archives in the background: reads every entry and checks its checksums; damaged and encrypted entries are listed. Follow the job with `ops_list`. |
 | `archives_extract` | write | Unpacks archives into a folder as a queued job: each into its own folder, by mask, with or without paths. Entries that would land outside the target and stored links are never written; encrypted entries fail with `password_required` - no tool takes a password. Each file keeps the archive's download mark (`zone_not_kept`, listed once, where the target cannot hold it). More than 64 GiB unpacked or a ratio past 500:1 is `archive_limit`; files that would not fit the target drive's free space are `not_enough_space`, before anything is written. Overwriting needs a confirmation code. |
-| `archives_pack` | write | Packs files and folders into a new zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst archive at level 0 to 9, as a queued job; the archive appears only when complete. Overwriting and deleting the packed files need a confirmation code; sources that are or hold protected files are refused. A packer plugin's format is answered with `unsupported`. |
+| `archives_pack` | write | Packs files and folders into a new zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst archive at level 0 to 9, as a queued job; the archive appears only when complete. Overwriting and deleting the packed files need a confirmation code; sources that are or hold protected files are refused. A packer plugin's format works where the plugin can write; a level it does not know is refused (`packer_feature_missing`). |
 | `archives_add` | write | Adds files and folders to an existing zip, 7z or plain tar archive (into a folder inside it) as a queued job, as F5 into an opened archive does; the archive is written anew beside itself and replaces it when complete. Deleting the sources or overwriting needs a confirmation code. |
 | `archives_delete` | destructive | Removes entries from a zip, 7z or plain tar archive permanently, as F8 inside an opened archive does, the same way. Always needs a confirmation code. |
 
@@ -301,6 +301,7 @@ portable device asks you first, naming the server and the number of entries; see
 | `import_total_commander` | read / write | Imports Total Commander's directory hotlist, folder tabs, list colours, colours by file type and list font (`wincmd.ini`, parameter `look`) and its FTP, FTPS and SFTP connections (`wcx_ftp.ini`). With `dry_run` (the default) it is a **read** and answers the preview; an import is a **write**. Only files named `wincmd.ini` and `wcx_ftp.ini` are read, and a connection's password only shows as `password_state` - passwords go into the vault only from the window. |
 | `connections_set_favourite` | write | Shows a connection as a button of its own in the drive bar, or takes the button away; by default the connections at the tree's root have one. The drive menu and the folder buttons reach every server either way. |
 | `ssh_agent_identities` | read | The keys the running SSH agents hold (OpenSSH agent service, Pageant, `SSH_AUTH_SOCK`): agent, type, comment and SHA256 fingerprint, never key bytes. |
+| `plugin_connections_list` | read | The connections of connection plugins (S3 storage, for example): name, folder, plugin, location (`s3://<id>/`) and whether it is ready or why not. Never its address, its fields or which credentials are stored. |
 
 No connection tool takes or returns a password, key or passphrase: a call that names one is
 refused with `secret_not_accepted`. The host, port, kind and user of a connection that has a
@@ -407,7 +408,7 @@ forgetting one is the window's alone, as trusting is.
 
 | Tool | Class | What it does |
 | --- | --- | --- |
-| `certificates_list` | read | The FTPS server certificates you trusted: host, port, SHA-256 fingerprint, subject, issuer, expiry, when trusted and last seen; filtered by host, subject, issuer or fingerprint. |
+| `certificates_list` | read | The certificates you trusted for saved FTP and FTPS connections and inventories, and for nothing else: host, port, SHA-256 fingerprint, subject, issuer, expiry, when trusted and last seen; filtered by host, subject, issuer or fingerprint. |
 
 There is no tool that accepts, trusts or forgets a certificate. A connection to a server with an
 untrusted, changed or expired certificate answers `certificate_unknown`, `certificate_changed`
@@ -429,13 +430,18 @@ unlock it in rCommander's window.
 | Tool | Class | What it does |
 | --- | --- | --- |
 | `credential_sources_list` | read | The password-manager plugins (and, on Windows, the Credential Manager) a connection's secret can come from, each with its state and whether it lends a secret for a session (a PAM system); with `connection_id`, that connection's mappings (source, entry id, label). Never a value. |
-| `credential_sources_search` | read | At most 50 entries of one source matching a text: id, title, user, address. Never a password, key or code. |
+| `credential_sources_search` | read | At most 50 entries of one source matching a text: id, title, user, address. Never a password, key or code. A source with an address is refused with `secret_source_search_gui_only`. |
 
 There is no tool that maps a connection's secret to a source or removes the mapping: the person
 decides that in the window. A failing source answers `secret_source_locked`,
 `secret_source_unreachable`, `secret_source_unlicensed`, `secret_source_failed` or
 `secret_source_missing`. A PAM system that wants a reason for its checkout answers
-`secret_source_reason_needed`; only the person gives the reason, in the connection manager.
+`secret_source_reason_needed`; only the person gives the reason, in the connection manager. A source that
+is a server and has no address yet answers `secret_source_not_set_up`; one that has is listed with the
+state `not_asked`, for listing asks it nothing. A lent account that ended during a session answers
+`secret_source_lease_ended`. Words of a plugin's own stand
+in an answer as `the plugin "..." says: "..."`, beside the stable code: they come from the plugin, not
+from rCommander.
 
 ### Column sets
 
@@ -532,7 +538,8 @@ backup; answering an MCP question in the window; typing an archive's password; s
 script's secret and its secret-sending steps; answering the question about an FTPS certificate
 and forgetting a trusted one; a quick connection (Ctrl+N); taking the passwords of a Total
 Commander import into the vault; adding and starting a port forward; giving a PAM system the
-reason for a checkout; uploading or discarding a server file being edited; editing the internal
+reason for a checkout; making, changing or deleting a plugin's connection; giving a secret source its
+address and access; uploading or discarding a server file being edited; editing the internal
 associations; making a copy portable. They form their own class, **GUI only**: the MCP server refuses them with
 `gui_only` whatever the policy says, and they have no tool.
 

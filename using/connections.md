@@ -266,6 +266,29 @@ until rCommander ends; off, every checkout asks again. Only you can give a reaso
 assistant's connect that needs one fails. No PAM plugin is available yet; the plugins for
 particular systems will be paid plugins.
 
+### Secret sources with an address
+
+Some secret sources are servers. **Secret sources** in the connection manager lists the installed ones
+that need an address:
+
+1. Enter the **address** (`https://...`, or `http://` for this computer) and what the source asks for,
+   such as an access token. It goes into the vault and is sent only to this address; the plugin
+   never sees it. Spaces around it are cut off, and one with a line break in it is refused.
+2. Tick **Allow the plugin to ask this address** and save. Until then the plugin reaches nothing.
+3. **Test** says whether the source answers.
+
+Each source has one address. Changing it removes the approval and the stored access. When a source
+fails, the message shows the plugin's own words behind its name; what the plugin adds from the
+server's answer is left out as an ellipsis. An assistant sees that such a source is set up, but only you
+search it.
+
+**A lent account.** A source can lend a user name together with the password. Then the connection
+logs in with that account, over SSH or FTP, and the status bar names it. The account is used for this one
+session, stored nowhere, and given back when the session ends, also what was lent for a jump host. If
+the source does not take it back, the window says so once and rCommander tries again later and when
+you quit. When a lent account ends during a session, disconnect and connect again: a running session
+is never given another account.
+
 ### A password from the Windows Credential Manager
 
 On Windows, **Secret source** also offers the **Windows Credential Manager**, free and without a
@@ -639,8 +662,8 @@ rCommander keeps the SSH host keys you trusted with their SHA256 fingerprint, th
 
 ### Managing trusted keys and certificates
 
-Settings, page **Host keys**, lists every SSH host key and FTPS certificate you trusted in one
-table: *Server*, *Port*, *Type* (the key type, or *FTPS certificate*), *Fingerprint (SHA-256)*
+Settings, page **Host keys**, lists every SSH host key and TLS certificate you trusted in one
+table: *Server*, *Port*, *Type* (the key type, or *TLS certificate*), *Fingerprint (SHA-256)*
 and *Trusted since* (UTC). A key imported from a hashed `known_hosts` shows as *(hashed name)*
 without a port.
 
@@ -795,7 +818,7 @@ Many FTPS servers - NAS devices, routers, small hosters - sign their own certifi
 never switches the check off; it asks you once, as for an SSH host key.
 
 - **An untrusted certificate** (self-signed, from an unknown authority, or for another name)
-  opens *Untrusted FTPS certificate*: *Server*, *Fingerprint (SHA-256)*, *Subject*, *Issuer*,
+  opens *Untrusted TLS certificate*: *Server*, *Fingerprint (SHA-256)*, *Subject*, *Issuer*,
   *Valid from*, *Valid until* (in local time, as your system writes dates) and the reason it was
   refused. Compare the fingerprint with the one
   the server's administrator gave you, then choose **Accept once** (the next connection to that
@@ -812,6 +835,29 @@ never switches the check off; it asks you once, as for an SSH host key.
   ([Managing trusted keys and certificates](#managing-trusted-keys-and-certificates)).
 - These are your decisions only: an assistant can list the trusted certificates
   (`certificates_list`) but never accept, trust or forget one.
+
+## Connections of a plugin
+
+A **connection plugin** (see [Plugins](plugins#file-systems-and-connections-from-plugins)) adds a kind of
+server, such as S3 storage. Its connections stand in the same tree as your SSH and FTP servers.
+
+1. Make a new connection and choose the plugin under **Connection to**.
+2. Enter a name, a folder and the **address**: `https://...`, or `http://` for a server on this
+   computer. No user or password belongs in it.
+3. Fill in the plugin's fields, and the credentials. They go into the vault; afterwards the form says
+   only that one is stored. An empty field changes nothing, **Remove** takes a stored one away.
+4. Tick **Allow the plugin to reach ... and nothing else**, read the address in it once more, and save.
+   The plugin never sees the credentials: rCommander adds them to its requests.
+5. Open it with **Enter**, a double click or **Open in panel**. The path bar shows the connection by its
+   name.
+
+A connection at the top level is always in the drive bar; one in a folder is there while a tab shows
+it. The tree says why a connection is not ready: the plugin is missing or switched off, the address is
+not allowed yet, credentials are missing.
+
+**Another address drops the approval and the stored credentials**, so that they never go to a server you
+did not enter them for. The same holds when the plugin is signed by another key than before. Transfers
+still running when you quit are stopped, and the plugin gets a few seconds to clean up at the server.
 
 ## Transfers
 

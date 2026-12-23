@@ -10,12 +10,14 @@
 > test - and, where the plugin can write, is packed, added to and deleted from. *Search archives* in Find files (Alt+F7) looks
 > into such archives too, by name and by content. rCommander's own formats come first, and a plugin
 > that is switched off opens nothing. A content plugin fills columns with facts from inside your
-> files. File systems, connection types
-> and the other kinds come later, one stage at a time.
+> files. A file-system plugin adds a tree of its own to the drive bar, and a connection plugin a kind of
+> server to the connection manager; **S3 storage** is the one rCommander brings.
 
 A plugin adds a file format to rCommander. It is a signed package (`.rcplug`) that runs in a
-sandbox: it has no file system, no network and no access to your passwords or keys - it sees
-only the file it is asked to show, and rCommander draws whatever it returns. Writing one is
+sandbox: it cannot open your files or the network by itself and never sees your passwords or keys. A
+viewer sees only the file it is asked to show, and rCommander draws whatever it returns. A plugin
+that works with a server reaches the one address you entered and allowed, and nothing else;
+rCommander makes the requests and adds the credentials itself. Writing one is
 [Plugin development](plugin-development).
 
 ## The Plugins page
@@ -97,7 +99,7 @@ The tabs *Settings* and *Advanced* hold what applies to every plugin:
 | *Failures before a plugin is suspended* | 3 by default, 1-10. |
 | *Largest text a viewer plugin may write (MiB)* | 256 by default; the viewer shows what came up to it. |
 | *Show a viewer plugin's text in colour* | Off shows a plugin's coloured text plain. |
-| *Extensions given to a plugin* | Pairs such as `csv=<plugin id>`: that plugin shows the extension, ahead of what the plugins claim. |
+| *Extensions given to a plugin* | Pairs such as `csv=<plugin id>`: that plugin shows the extension, or opens it as an archive when it is a packer plugin, ahead of what the plugins claim. `cpio=no-packer` leaves an extension to no packer plugin. One entry per extension; archive formats rCommander has built in stay built in. |
 | *Development mode: accept unsigned plugins* | For plugin authors only; unsigned plugins stay marked as such. |
 
 These settings decide which code runs, so an AI assistant over MCP can read the list of plugins
@@ -142,6 +144,9 @@ dialog (**Alt+F5**), and you can add files to such an archive or delete from it.
 - rCommander lists the new archive and compares it with what you asked for before it replaces the
   old one. If the plugin fails, the old archive stays as it was.
 - An archive with encrypted entries is not changed.
+- The *Pack files* dialog shows a compression level only for a plugin whose format has one.
+- *Extensions given to a plugin* (Settings, page *Plugins*) gives an extension to a packer plugin or
+  takes it away: `dat=<plugin id>`, `cpio=no-packer`.
 - Only one plugin per format can be installed; remove the first to install another.
 
 rCommander ships with **cpio archives**, which reads and writes `.cpio` files; see
@@ -162,10 +167,68 @@ The values appear as they are read, for the rows on screen first. A click on the
 sorts by it: rCommander reads every file in the folder, shows the progress in the title and sorts
 once at the end. Files without a value come last; sorting by another column stops it.
 
+The same fields work in [Find files](tools#find-files), in [multi-rename](tools#multi-rename) and when you
+[synchronize directories](tools#synchronize-directories).
+
 Plugin columns work on local drives and in WSL. They stay empty on servers, network drives and
 devices, inside archives, and for files that OneDrive or another sync client keeps only in the
 cloud: a column never downloads a file. Key and credential files are never given to a plugin. If a
 plugin is switched off or removed, its column stays in the set, empty, and its title says why.
+
+## File systems and connections from plugins
+
+- A **file-system plugin** shows something as folders and files: its tree is an entry in the drive bar
+  and opens in a panel, with paths such as `memory:///notes/today.txt`. The preview before you install
+  it names the start of its paths and what the plugin may do.
+- A **connection plugin** needs a server. You make its connections in the connection manager, and each
+  one is a drive of its own - see [Connections of a plugin](connections#connections-of-a-plugin).
+
+Copy, move, rename, delete, view, search and compare work there as elsewhere, as far as the plugin
+and its server can. What a plugin cannot do is refused with a message, never done halfway. When
+something fails, the message shows the plugin's own words behind its name (*S3 storage says: ...*), so
+you can tell them from rCommander's.
+
+If a plugin is switched off, updated or removed, its trees close and panels in them go to your home
+folder. A panel that showed such a tree starts in your home folder after a restart.
+
+### S3 storage
+
+Opens the buckets of S3-compatible object storage as a drive. Make the connection as described under
+[Connections of a plugin](connections#connections-of-a-plugin) with:
+
+| Field | What to enter |
+| --- | --- |
+| Address | The storage's S3 address, such as `https://s3.example.net/`, without the bucket |
+| Region | The region of your buckets; `us-east-1` if your provider names none |
+| Bucket | One bucket, or empty to see all buckets the key may list |
+| Access key ID, Secret access key | A key pair from your provider. Make one for rCommander alone, limited to the buckets you need |
+| Session token | Only with temporary keys |
+
+![The connection manager with a new S3 connection: name, folder, address, region, bucket, the fields for the key pair and, below them, the approval of the address](images/screenshots/s3-connection.png)
+
+**What it was tested with:** rCommander's tests run against [Garage](https://garagehq.deuxfleurs.fr/), an
+open-source S3 server. It has not been tried against Amazon S3 itself or another provider's service. If yours
+behaves differently, please [report it](https://github.com/degoya/rCommander/issues).
+
+- **Large files** go up in parts, up to 625 GiB a file. An upload you stop, or that breaks off, takes
+  its parts back. Only when rCommander is killed or the machine loses power can parts stay at the
+  server, where they cost storage: a lifecycle rule that ends incomplete multipart uploads
+  (*AbortIncompleteMultipartUpload*) clears them up.
+- **A new file never replaces one silently.** rCommander asks the server to refuse the upload when
+  the name is taken. Some servers do not know that request; there rCommander looks before it writes,
+  so a file somebody else puts there in the same moment can still be replaced.
+- **Rename** copies on the server and then removes the original. A single file can have up to 5 GB; a
+  folder is moved file by file. Access rights set on a single object are not kept.
+- **Folders** are only the beginning of names. One made in rCommander stays; one made by another
+  program may vanish with its last file.
+- **Times** are the server's: an uploaded file has the time of its upload.
+- **A file that changes while it is read** ends the copy with a message, and a move keeps the original.
+  Only a file of the same size written within the same second can go unnoticed.
+- **Buckets** are not made or removed here, and **archived** objects (cold storage) have to be
+  restored in the storage's own console before they can be read.
+- The bucket stands in the path of the address, not in the host name (*path style*). A service that
+  takes only the other way does not work.
+- *The clock of this computer differs too much* means just that: set the clock and try again.
 
 ## Secret sources: passwords from a password manager
 

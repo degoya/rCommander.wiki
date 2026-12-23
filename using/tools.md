@@ -36,6 +36,13 @@ panel's folder.
   so many days, or *Modified from* ... *to* as YYYY-MM-DD), *Find* files, folders or both, the
   attributes *Hidden*, *Read-only*, *System* and *Archive* (*Either*, *Set*, *Not set*), *Follow
   links to folders*, *Skip hidden files and folders*.
+- **Plugin field** (Advanced tab): a field of an enabled [content plugin](plugins#columns-from-plugins), a
+  comparison and a value, such as *Image facts: Width* `>=` 1920. Numbers, dates and times take `=`,
+  `!=`, `<`, `<=`, `>` and `>=`; texts `=`, `!=` and *contains*, upper and lower case alike; yes/no and
+  choices `=` and `!=`. Write a date as YYYY-MM-DD and a time as HH:MM or HH:MM:SS; for a date with a
+  time, a day alone means the whole day. Only files on this computer's drives and in WSL are read,
+  never ones kept only in the cloud, and a file without a value is never found. Name, size and date
+  are checked first, so set them to make the search faster.
 - **Find duplicate files** (Advanced tab) finds files that exist more than once below the
   folders searched, by *Same name*, *Same size* and *Same contents* in any combination. Contents
   are compared only among files of one size, first by their first 64 KiB, then whole; a hard link
@@ -306,12 +313,19 @@ Placeholders (upper and lower case matter):
 | `[I]` or `[I1]`, `[I0]` | From here on a folder's name has no extension (`[N]` is the whole name, `[E]` empty); `[I0]` ends it |
 | `[U]`, `[L]`, `[F]`, `[n]` | From here on upper case, lower case, each word capitalised, unchanged |
 | `[f]` | From here on each word capitalised, but English title words (`a`, `of`, `the`, ...) lower case except at the start and the end |
+| `[=image.width.px]` | What an enabled content plugin reads from the file, see below |
 | `[[]`, `[]]` | A literal `[` or `]` |
 
 The ranges work on `[E]`, `[A]`, `[P]` and `[G]` too, and after `_` on `[B...]`. `[T...]` and
 `[I]` carry from the name mask into the extension mask. Anything else in brackets is an error that
-names its position - also `[T4]` (EXIF time) and plugin fields, which rCommander
-does not have.
+names its position - also `[T4]` (EXIF time), which rCommander does not have.
+
+**Plugin fields:** with a [content plugin](plugins#columns-from-plugins) enabled, *Plugin fields* lists what
+it can read from the files; `[=image.width.px]` puts a picture's width into the name. The unit (`px`) may be
+left out, and `[=image.width.px:1-2]` takes the first two characters. The preview fills in while the
+files are read. Characters a name cannot hold become `_`. A file without a value, or whose value is
+still being read, is a conflict, so nothing is renamed until that is resolved. *Start* renames
+exactly to the names you saw; if a file changed since, nothing is renamed and the preview is made anew.
 
 - **Preview first:** every new name, and every conflict - two entries getting the same name, a
   name already taken, a name Windows refuses. A plan with a conflict renames nothing.
@@ -416,6 +430,10 @@ side has.
 - **Options:** *Subdirectories*, *By content*, *Ignore date*, *Ignore 1 hour (daylight saving)*,
   a time tolerance in seconds (2 by default, for FAT), and *Files* masks such as
   `*.rs *.toml | *.bak target\`.
+- **By plugin field** (only with a [content plugin](plugins#columns-from-plugins) enabled, off for every new
+  run): files with the same value count as equal, even when size or date differ. A pair that differs
+  only in the value is shown as different, but nothing is proposed for it in any mode. A pair without
+  a value on one side is compared as before and marked `*`; the status line counts both kinds.
 - **Compare** (Enter) runs in the background; *Stop* or Escape cancels it. The list shows each
   row with its action (→, ←, delete, = or ≠) and filters *Differences*, *All*, *Equal*, *Left
   only*, *Right only*. A click on the action, or Space, changes it; F3 or a double click compares

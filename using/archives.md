@@ -138,7 +138,7 @@ the packed files (move to archive)* already ticked.
 
 - **Format:** zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst, and those of installed
   [packer plugins](plugins#packer-plugins) that can write.
-- **Level** 0 (store) to 9 (smallest). For tar.zst, 0 stores and 1 to 9 all use zstd's fastest
+- **Level** 0 (store) to 9 (smallest); shown only for a format where it changes something. For tar.zst, 0 stores and 1 to 9 all use zstd's fastest
   level.
 - **Options:** *Include subfolders*, *Keep folder paths*, *Each entry into an archive of its own*,
   *Solid archive (7z)*, *Store links as links (tar, zip)* - otherwise a link is packed as the file
