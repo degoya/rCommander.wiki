@@ -1,91 +1,122 @@
 # Accessibility
 
-What rCommander offers people who work without a mouse or with assistive technology, and where
-it stops. rCommander is built for the keyboard; it follows Windows' high
-contrast and text size; it does **not** work with a screen reader yet.
+You can use all of rCommander with the keyboard. On Windows it also follows the system's high contrast and text size.
 
-## Keyboard
-
-- **Every action has a key or a way in.** Every command either has a key of its own or is
-  reached from the keyboard another way: the command palette (Ctrl+Shift+P) finds any action by
-  its name or its key, a dialog another key opens, or a question rCommander asks by itself. The
-  few commands the window cannot reach yet - the error log, a connection's session settings,
-  the saved file filters and changing the master password - are listed with their reason on
-  [Keyboard shortcuts](keyboard-shortcuts#commands-without-a-key); most of them
-  work through the [MCP server](mcp).
-- **Dialogs work like Windows dialogs.** Tab and Shift+Tab go round every control in reading
-  order, Enter presses the focused or the default button, Space presses a button or toggles a
-  checkbox, the arrows choose in a list or a group, Escape cancels. Every control shows a focus
-  ring when it has the keyboard.
-- **Access keys.** Hold Alt and the dialogs underline one letter per button, checkbox and caption;
-  Alt with the letter presses it. **Settings > Keyboard > Keys > Always underline access keys** shows
-  the letters without Alt.
-- **The menu bar.** Alt with a menu's underlined letter opens it; the arrows, Enter and Escape
-  work in it.
-- **An AI agent's question.** When an agent's call waits for your answer, *Allow* and *Allow for
-  this session* join the focus ring about a second after the question appears: Tab from *Deny*
-  reaches them, Enter or Space presses them. In that first second only Escape answers (it
-  denies), so a key you were typing as the question popped up decides nothing. See
-  [MCP server](mcp#the-question-in-the-window).
-
-## Seeing the window
-
-- **Visible focus.** The active panel's cursor row is filled in the accent colour with a bar on
-  its left; the other panel's cursor row is tinted more quietly. Turn on **Outline the inactive
-  panel's cursor** (Settings, File lists, tab *Rows*) when that tint is too faint for you: the other panel's cursor
-  row then gets a thin frame, in the colour your theme sets for *Outline of the inactive cursor*
-  (theme editor). Text fields, lists and checkboxes have a border you can see without focus.
-- **Captions on fields.** Every text field has a caption beside or above it that stays while you
-  type; the pale text inside an empty field is only an example or a hint.
-- **Contrast.** Every built-in theme keeps its text, marked names, errors and warnings at 4.5:1
-  or more against its backgrounds (WCAG AA). The theme editor warns when one of your themes falls below
-  that. The built-in theme **High contrast** draws black on white and white on black; see
-  [Themes](themes).
-- **Windows' high contrast** (Windows). When you turn on a contrast theme in Windows (Settings >
-  Accessibility > Contrast themes, for example *Aquatic*, *Desert*, *Dusk* or *Night sky*),
-  rCommander draws the whole window in that theme's colours: backgrounds, text, the cursor row
-  in the highlight colour, marked names and links in the link colour. A colour of the contrast
-  theme that would be too weak is darkened or lightened until it reads. Turning it on or off
-  takes effect within two seconds, without a restart; your chosen themes come back when it is
-  off. While it is on, the theme editor's preview does not show.
-- **Windows' text size** (Windows). The text size of Settings > Accessibility > Text size (100 to
-  225 %) makes the whole interface larger - text, rows, buttons and dialogs together, so nothing
-  is cut off. A change takes effect while rCommander runs. On Linux and macOS rCommander follows
-  the display's scaling.
-
-## Marked files: colour only
-
-A marked file or folder is shown by the colour of its name alone, with no check box or sign
-beside it. This is a deliberate choice, and it departs from the WCAG guideline that colour should
-not be the only cue. To keep marks easy to see:
-
-- every built-in theme keeps marked names at 4.5:1 or more against the list;
-- you can choose the colour of marked names in your own theme
-  (**Settings > Appearance > Themes**, *Marked names*);
-- the panel's status line says in words how many files and folders are marked, and their size.
-
-## Screen readers
-
-rCommander does **not** work with a screen reader today. The interface toolkit it is built on
-(iced) has no accessibility tree yet: it tells Windows nothing about the lists, rows, buttons,
-fields and dialogs inside the window, so a screen reader such as Narrator, NVDA or JAWS sees one
-window with a title and nothing inside it.
-
-The one part a screen reader can read is the **Windows menu bar**. On Windows rCommander normally
-draws its own menu bar in the theme's colours, which a screen reader cannot read. When a screen
-reader is running at start, rCommander uses the Windows menu instead - unless you chose a menu
-bar style yourself in **Settings > Appearance > Bars > Menu bar style**. You can pick
-*Windows menu* there at any time.
-
-rCommander will take screen-reader support as soon as a released version of iced offers it.
+> **rCommander does not work with a screen reader today.** Narrator, NVDA or JAWS can read only the
+> [Windows menu bar](#screen-readers).
 
 ## Limits at a glance
 
-| What | State |
+| What | Works? |
 | --- | --- |
-| Keyboard for every action | Yes, except the few commands listed on [Keyboard shortcuts](keyboard-shortcuts) |
-| Focus ring in dialogs | Yes |
-| Windows' high contrast | Yes, followed while rCommander runs |
-| Windows' text size | Yes, the whole interface scales |
-| Marks beyond colour | No, colour only |
-| Screen readers | Only the Windows menu bar; no accessibility tree |
+| Keyboard for every action | Yes, with [few exceptions](#keyboard) |
+| A visible frame on the control you are using | Yes |
+| High contrast of Windows | Yes, also when you switch it on later |
+| Text size of Windows | Yes, everything grows together |
+| Selected files marked by more than colour | [No](#marked-files-colour-only) |
+| Screen readers | [No](#screen-readers), only the Windows menu bar |
+
+## Keyboard
+
+Every command has a key, a row in the command palette or a place in a dialog. To find one, press **Ctrl+Shift+P** and
+type part of its name. All keys are in [Keyboard shortcuts](keyboard-shortcuts).
+
+Two things are missing in the window: a view of the error log, and the session settings of a connection (login order,
+keep-alive, closing when idle). They are reachable only through the [MCP server](mcp). The full list is under
+[Commands without a key](keyboard-shortcuts#commands-without-a-key).
+
+### Keys in dialogs
+
+| Key | What it does |
+| --- | --- |
+| **Tab**, **Shift+Tab** | Next or previous control. A frame shows where you are |
+| **Enter** | Presses the framed button, or else the main button |
+| **Space** | Presses a button or ticks a checkbox |
+| Arrow keys | Choose in a list or a group |
+| **Escape**, **F10** | Cancel |
+| **Alt** with an underlined letter | Presses that button, ticks that checkbox or goes to that field |
+
+### Access keys
+
+Access keys are the underlined letters in dialogs. Hold **Alt** to see them. While a button or a checkbox has the frame,
+the letter alone is enough.
+
+To see the letters all the time, switch on **Settings > Keyboard > Keys > Always underline access keys**.
+
+### The menu bar
+
+**Alt** with the underlined letter opens a menu, for example **Alt+F** for *File*. The arrow keys, **Enter** and **Escape**
+work in it. **Alt** alone and **F10** do not open the menu bar.
+
+In a terminal, Alt with a letter goes to the shell. If you set the
+[quick search](settings#folders--search-and-filters) to *Alt with letters*, it takes these keys in the file
+list. The command palette works everywhere.
+
+### F10
+
+**F10** closes a dialog like Escape. **Without a dialog, it quits rCommander.** You are asked
+first only if jobs are still in the queue or changes are not saved. In a terminal, F10 goes to the shell.
+
+If you press it by accident, change **Settings > Keyboard > Keys > F10** to *Closes dialogs only* or *Does nothing*.
+
+### The question of an AI assistant
+
+When an [AI assistant](mcp#the-question-in-the-window) wants to do something, a question comes to the front.
+It protects you from a key you were just typing:
+
+1. **In the first second, only Escape works.** It means **Deny**. The mouse works at once.
+2. After that, press **Tab** to go from **Deny** to **Allow** and the other buttons.
+3. Press **Enter** or **Space** on the button you want.
+
+Each new question waits for a second again. Without an answer, the call is declined after two minutes.
+
+## Seeing the window
+
+- **The cursor:** in the active panel, its row is filled with the accent colour and has a bar on the left. In the other
+  panel it is paler. If that is too faint, switch on **Settings > File lists > Rows > Outline the inactive panel's cursor**.
+  The [theme editor](themes#the-editor) sets the colour of this frame as *Outline of the inactive cursor*.
+- **Fields:** text fields, lists and checkboxes always have a visible border. Each text field has a caption that stays while
+  you type. The pale text in an empty field is only an example.
+- **Contrast:** in every built-in theme, text, selected names, errors and warnings have a contrast of at least 4.5:1 (WCAG
+  AA). The theme editor warns you if your own theme has less. The theme **High contrast** uses black and white. See
+  [Themes](themes).
+
+### High contrast of Windows
+
+Switch on a contrast theme in the Windows settings under *Accessibility > Contrast themes*, for example *Aquatic*,
+*Desert*, *Dusk* or *Night sky*. Within two seconds, all of rCommander uses its colours:
+
+- The cursor row has the highlight colour. Selected names and links have the link colour.
+- A colour that would be too weak is made darker or lighter.
+- When you switch it off, your own themes come back.
+
+While it is on, the theme editor cannot show you a preview.
+
+### Text size of Windows
+
+The text size in the Windows settings under *Accessibility > Text size* (100 to 225 %) makes everything larger: text, rows,
+buttons and dialogs. Nothing is cut off, and you do not have to restart.
+
+On Linux and macOS, rCommander follows the scaling of the display.
+
+## Marked files: colour only
+
+**Only the colour of the name shows that a file is selected.** There is no checkbox or sign beside it. We chose this on
+purpose, although the WCAG guideline advises against colour as the only cue.
+
+If you find it hard to see:
+
+- Read the panel's status line. It says how many files and folders are selected, and their size.
+- Choose a stronger colour for *Marked names* in [your own theme](themes#own-themes).
+
+## Screen readers
+
+rCommander does **not** work with a screen reader today. It tells the system nothing about its lists, buttons and dialogs. A
+screen reader finds one window with a title and nothing in it.
+
+The only exception is the **Windows menu bar**. rCommander normally draws its own menu bar, which a screen reader cannot
+read. If a screen reader is running when rCommander starts, it uses the Windows menu instead. This does not happen if you
+have already chosen a style yourself. To choose it, set **Settings > Appearance > Bars > Menu bar style** to *Windows menu*.
+
+The toolkit that draws rCommander's window does not support screen readers yet. rCommander will follow as soon as a
+released version of it does.

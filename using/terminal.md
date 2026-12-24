@@ -1,110 +1,257 @@
 # Terminal
 
-> **Pre-alpha.** Everything on this page is in the current build except the section *Planned*.
+A terminal is a window for typing commands. In rCommander it opens inside a panel, in the folder you are looking at.
+One key switches between the files and the terminal, and your shell (the program that reads your commands) keeps
+running meanwhile.
 
-Each panel - each of its folder tabs - shows **either** its files **or** one of its terminals. Switching is one key, Ctrl+Ö
-(as in VS Code on a German keyboard), and switching back keeps the terminal running.
+![The left panel shows files, the right one a PowerShell terminal in its own folder, with a bar for its sessions above it](images/screenshots/terminal.png)
 
-The terminal keys sit on a **physical key**, not on a character: Ctrl+Ö is the key right of L.
-On a US keyboard the same key is **Ctrl+;**, on a Spanish one **Ctrl+Ñ**; Ctrl+Ä is the key next
-to it (Ctrl+' on US, Ctrl+´ on Spanish). The toggle and the new terminal also sit on the key
-left of 1: **Ctrl+`** on US, Ctrl+^ on German, **Ctrl+²** on a French keyboard (where the key right
-of L is M, and Ctrl+M stays Multi-Rename). They stay on that key when you switch the keyboard
-layout, and the menus and the command palette show what your layout prints on it.
+## Open a terminal in three steps
+
+1. Go to a folder in the panel and press **Ctrl+Ö**. On a US keyboard this is **Ctrl+;**, also
+   wherever this page says Ctrl+Ö.
+2. Type your commands. If you change the folder with `cd`, the panel remembers it.
+3. Press the same key again. The files are back, in the folder the shell was in last.
+
+> **Closing a tab ends its terminals without asking, and so does quitting rCommander.** What still runs in them
+> normally [ends too](#when-a-terminal-closes).
 
 ## Switching
 
-- **Ctrl+Ö** switches the active panel to a terminal in the folder the panel shows, and back to
-  its files. The first time it starts your default shell - in a WSL folder
-  (`\\wsl.localhost\<distribution>\...`) that distribution's shell; after that it returns to the
-  same running shell while the panel stays on that shell's system. When the panel has moved to
-  another system (from `C:` into a WSL share, or into another distribution), it opens a fitting
-  shell beside the first one. On a US keyboard it is **Ctrl+;**; the key left of 1 (Ctrl+`, Ctrl+^, Ctrl+²) works too.
-- **Ctrl+Shift+Ö** (Ctrl+Shift+; or Ctrl+Shift+` on a US keyboard) starts a new terminal and lets you choose the shell: a numbered
-  list where 1-9 or Enter starts one and Esc cancels. It works from the file list; with only one
-  shell installed it starts that one. On a server panel there is nothing to choose: the new
-  terminal is a shell on that server.
-- **Ctrl+Ä** (Ctrl+' on a US keyboard) lays the active terminal over both panels, the whole
-  window width; the same key brings both panels back. On a panel showing files it first opens the
-  terminal as Ctrl+Ö does. The other panel is only hidden; both come back when you switch to the
-  files (Ctrl+Ö), close the last terminal, or another panel becomes active. Not kept across a
-  restart; the bars stay.
-- The other panel keeps showing its files.
+| German | US | What it does |
+| --- | --- | --- |
+| Ctrl+Ö or Ctrl+^ | Ctrl+; or Ctrl+\` | Switches between files and terminal |
+| Ctrl+Shift+Ö or Ctrl+Shift+^ | Ctrl+Shift+; or Ctrl+Shift+\` | Opens another terminal and lets you choose the shell |
+| Ctrl+Ä | Ctrl+' | Lays the terminal over both panels, and back |
+
+The second row works from the file list only; in a terminal, click **+** in the bar above it. The keys belong to a place
+on the keyboard, not to a letter. For other keyboards, see [Keys on other keyboards](#keys-on-other-keyboards).
+
+- **The first time**, the key starts your [default shell](#shells). In a WSL folder it starts the shell of that Linux
+  distribution. After that you return to the same running shell.
+- **In a folder of another system**, a matching shell opens beside the first one. This happens, for example, when you
+  go from `C:` to a WSL folder.
+- **To choose a shell**, press **1** to **9**, or use the arrows and **Enter**. **Esc** cancels. If only one shell is
+  installed, it starts at once. On a server panel you get a shell on that server.
+- **Over both panels**, the terminal opens first if the panel shows files. The other panel is only hidden. It comes
+  back when you switch to the files, close the last terminal or make the other panel active. After a restart you see
+  two panels again.
 
 ## Inside the terminal
 
-- **Every key goes to the shell** - Tab, the F-keys, Ctrl+C, Ctrl+Tab, the arrows - except
-  Ctrl+Ö and Ctrl+Ä, the keys rCommander keeps to get back to the files and to widen the terminal,
-  and Ctrl+Shift+A, the list of the panel's terminal sessions. Full-screen programs such as
-  `vim` or `htop` get the keys they need.
-- **Wide and combined characters** (Chinese, Japanese, emoji, accents typed as two code points)
-  take two cells or stay on their letter, as in Windows Terminal.
-- **Copy and paste** as in Windows Terminal: select text with the mouse (a double click selects a
-  word, a triple click a line), then Ctrl+C or a right click copies it and clears the selection.
-  With nothing selected Ctrl+C interrupts the running program as always and a right click pastes
-  (Windows; *Right click pastes* in Settings > Terminal > Copy and paste switches that off). Ctrl+V pastes the text on the clipboard; with no text on it - a screenshot, say -
-  Ctrl+V goes to the running program, so Claude Code can paste the image. When a program takes
-  the mouse - Claude Code, `vim` with the mouse on - hold **Shift** while you select to select in
-  the terminal instead; a program that copies by itself (Claude Code does) puts its text on the
-  Windows clipboard - a program on an SSH server only once you switch on *Programs on a server
-  may copy to the clipboard* (off by default) -, only from the terminal a panel shows, at most
-  1 MiB of text,
-  and the status line names the terminal that did (*Clipboard set by terminal ...*); a copy from a
-  terminal in the background is dropped. Ctrl+Shift+C and
-  Ctrl+Shift+V copy and paste either way. *Copy text as soon as it is
-  selected* (off by default) copies when you let go of the mouse. Text with a line break asks
-  first (*Paste 3 lines?*), because each line break runs what comes before it: Enter pastes, Esc
-  cancels. So does text with a control character other than a tab - Ctrl+C, Ctrl+U, Ctrl+W, a
-  backspace or an escape -, which the program would take as a key.
-- **Paste a screenshot as a file path** with **Ctrl+Alt+V**: rCommander saves the clipboard's
-  image as a PNG file where the terminal's program can read it and pastes its path - for Claude
-  Code and other programs that read an image from a path. In PowerShell or cmd the file is in
-  your temp folder, in WSL the same file under `/mnt/c/...`, in an SSH terminal it is uploaded to
-  `/tmp` on the server (without asking). The files are removed when the terminal closes. Windows
-  only for now; the key can be changed in Settings > Keyboard > Shortcuts, and the feature
-  switched off in Settings > Terminal > Copy and paste > *Ctrl+Alt+V pastes an image as a file
-  path*.
-- **Scroll back** with Shift+Page Up / Page Down or the mouse wheel.
-- **Programs that take the mouse** get all of it: in tmux with `mouse on` the wheel scrolls the
-  pane under the pointer, htop and Midnight Commander scroll their lists, and the middle and the
-  right button reach the program as the left one does. Hold **Shift** to keep the mouse for the
-  terminal - select text, scroll back through its history, copy or paste with a right click.
-- Colours follow the [theme](themes) of the light or dark mode: its text, background and sixteen
-  colours; a change of theme recolours open terminals. A WSL terminal takes the theme of its
-  distribution and an SSH terminal that of its connection, when they have one (see
-  [Themes](themes#a-theme-per-wsl-distribution)).
+**Every key goes to the shell**, also Tab, the F keys and Ctrl+Tab. Programs such as `vim` and `htop` get the keys
+they need. rCommander keeps only the key for the files, the key for both panels, **Ctrl+Shift+A** for the [list of
+sessions](#terminals-in-folder-tabs) and **Ctrl+Alt+V** for [pictures](#paste-a-screenshot).
+
+**Shift+Page Up**, **Shift+Page Down** and the mouse wheel scroll back through the output.
+
+### Copy and paste
+
+**Some text asks before it is pasted.** Each line break runs what comes before it. So with a line break the terminal
+asks first, for example *Paste 3 lines?*. **Enter** pastes, **Esc** cancels. Control characters except Tab are asked
+about too, because they act like keys such as Ctrl+C.
+
+- **Select** with the mouse. A double-click selects a word, a triple-click a line.
+- **Copy** with **Ctrl+C** or a right click. This also clears the selection.
+- **Paste** with **Ctrl+V**. On Windows a right click pastes too when nothing is selected.
+- **Stop a program** with **Ctrl+C** while nothing is selected.
+
+**Ctrl+Shift+C** and **Ctrl+Shift+V** always copy and paste; on a Mac these are **Cmd+C** and **Cmd+V**. You can
+switch each of the other ways off, or have text copied as soon as you select it. See [Settings](#settings).
+
+### Paste a screenshot
+
+> **In an SSH terminal the picture is uploaded to `/tmp` on the server without asking.**
+
+Press **Ctrl+Alt+V** to give a picture on the clipboard to a program such as Claude Code. rCommander saves it as a PNG
+file and pastes the path of the file. This works on Windows only.
+
+In other terminals the file goes into your temporary folder. In WSL you get its path under `/mnt`. The file is removed
+when the terminal closes.
+
+If there is no text on the clipboard, Ctrl+V goes to the program. Programs that can paste a picture themselves then do
+so.
+
+### Programs that use the mouse
+
+Some programs take the mouse for themselves, such as `htop`, Midnight Commander, or tmux with `mouse on`. They get the
+clicks and the wheel. **Hold Shift** to use the mouse for the terminal: to select, copy, paste or scroll back.
+
+### Programs that copy by themselves
+
+A program in a terminal can put text on your clipboard. The status line then says *Clipboard set by terminal ...*.
+There are limits:
+
+- No program can read the clipboard this way.
+- The terminal must be visible in a panel. Copies from others are dropped.
+- The text can have up to 1 MiB.
+- **Programs on a server may not do it**, so that no server fills your clipboard unasked. To allow it, turn on
+  *Programs on a server may copy to the clipboard*.
+
+### Colours and font
+
+The colours come from your [theme](themes) and change with it, also in open terminals. A [WSL
+distribution](themes#a-theme-per-wsl-distribution) and a [connection](themes#a-theme-per-connection) can have a theme
+of their own. Font and size are under **Settings > Appearance > Fonts**.
 
 ## Panel and terminal in the same folder
 
-The file view and its terminal keep to one folder, in both directions:
+- **The terminal follows the panel.** When you switch to the terminal, the shell changes to the panel's folder. It
+  also does so when you change the panel's folder while the terminal is shown.
+- **The panel follows the terminal.** When you switch back, you see the folder the shell was in last.
 
-- **The terminal follows the panel.** Turning a panel to its terminal, or changing the panel's
-  folder while it shows the terminal, sends the shell to the panel's folder.
-- **The panel follows the terminal.** Turning back to the files shows the folder the shell was
-  last in, after you `cd`-ed around in it.
-- **Nothing is typed into a running program.** rCommander changes the shell's folder only while
-  the shell waits at an empty prompt. When a program runs or you have half typed a line, it waits
-  for the next prompt, and the panel's status line says why (*A program runs in the shell; it
-  changes to the panel's folder at the next prompt.*).
-- **A shell stays on its own system.** A local shell is never sent into a WSL share, a WSL shell
-  never out of its distribution's share; the status line says why the shell stayed.
-- **An SSH terminal's files are its server's** (see [SSH terminals](#ssh-terminals)); the folder it
-  reports is never looked up on your own machine, and a folder any shell reports on a network share (`\\server\share`) is ignored; WSL
-  shares are fine. A program on a server cannot make Windows sign in to a share of its choosing.
-- Folder names are quoted for the shell, so nothing in a name can run as a command.
-- This needs the shell to report its folder and prompt. rCommander sets that up by itself for the
-  shells it starts - PowerShell, Windows PowerShell, bash (also in WSL), zsh and cmd - without
-  touching your profile files. Other shells keep their folder, and the status line says so.
+Each direction has [a switch](#settings).
 
-### Adding the integration yourself
+**rCommander types nothing into a running program.** It changes the folder only at an empty prompt. The prompt is the
+line where the shell waits for you. If a program is running, or you have begun a line, it waits for the next prompt.
+The panel's status line says so.
 
-rCommander hands its shells these lines at their start, so you need them only for a shell it does
-not start itself - a nested shell, or one started while *Shell integration* is switched off. Each prints the folder and marks the prompt before every prompt;
-it types nothing and changes nothing else. In a shell rCommander starts, every mark ends in the
-session's own random code (`RC_SHELL_NONCE`), so a mark that a program or a file prints moves
-no panel and types nothing; added by hand, without that code, the marks count as before.
+**A shell stays on its own system.** A Windows shell does not go into a WSL folder. A WSL shell does not leave its
+distribution's folders. An SSH terminal never follows the panel.
 
-**PowerShell 7 and Windows PowerShell** - put this at the end of your `$PROFILE`:
+This works with PowerShell, Windows PowerShell, cmd, bash and zsh, and in WSL with bash. Other shells stay in their
+folder, and the status line says so. You do not have to set anything up. For shells that rCommander does not start
+itself, see [Adding the integration yourself](#adding-the-integration-yourself).
+
+### New files show at once
+
+When a command in a local or WSL terminal ends, the panels with local folders are read again. A file the command made
+appears at once. To switch this off, use *Read the panels again when a terminal command ends* under **Settings >
+Folders > Refresh**. SSH terminals do not do this.
+
+## Terminals in folder tabs
+
+Each folder tab has its own terminals, and you can open several in one tab. The bar above the terminal lists them. A
+click shows one, its **x** closes it, and **+** opens another.
+
+If you click another folder tab, you see that tab's files or its terminal. When you come back, the same shell is still
+running. New tabs start with their files, and so do tabs you copy to the other panel.
+
+**With the keyboard**, press **Ctrl+Shift+A** in the terminal for the list of its sessions:
+
+- Choose one with the arrows or its first letter. **Enter** shows it.
+- **Delete** closes the chosen one.
+- **Esc** returns to the terminal.
+
+**When a shell ends**, for example after `exit`, you see the tab's newest other terminal, or its files if there is
+none. The status line shows the exit code. In a tab you are not looking at, this happens without a message.
+
+## Shells
+
+| Shell | Where |
+| --- | --- |
+| PowerShell 7, Windows PowerShell, Command Prompt (cmd) | Windows |
+| One entry for each installed WSL distribution, such as *WSL: Ubuntu* | Windows |
+| Your login shell (fish, for example), bash, zsh and sh | Linux and macOS |
+
+You see the shells that are installed. Choose the one Ctrl+Ö starts at *Default shell* under **Settings > Terminal >
+Shell**. If it is missing, rCommander takes the first shell it finds.
+
+cmd and Windows PowerShell come from the Windows system folder (`%SystemRoot%\System32`). A program of the same name
+elsewhere is not started in their place.
+
+### WSL
+
+A WSL shell starts in the Linux folder that matches the panel's:
+
+| Panel shows | The WSL shell starts in |
+| --- | --- |
+| `C:\Users\you\Documents` | `/mnt/c/Users/you/Documents` |
+| `\\wsl.localhost\Ubuntu\home\you\src` (in *WSL: Ubuntu*) | `/home/you/src` |
+| A folder of another distribution, or on a network share | Your home folder (`~`) |
+
+A stopped distribution starts when you open its shell. You see its start-up messages in the terminal.
+
+## SSH terminals
+
+An SSH terminal runs a shell on a server. It uses the same connection as the server's panel. You need a [saved
+connection](connections#create-and-open-a-connection).
+
+- **From a [server panel](panels#server-panels)**, press Ctrl+Ö. The shell starts in the panel's folder.
+- **From the connection manager**, click **Terminal**. The shell opens in the active panel. It starts in the
+  connection's *Start folder*, or in your home folder there.
+
+**Ctrl+Ö in an SSH terminal shows the files of that server**, in the folder the shell is in. Not every server's shell
+reports its folder, and *Panel follows the terminal* may be off. You then see the folder the panel last showed on this
+server, or else the *Start folder* or your home folder. Press the key again to return to the same shell.
+
+**After `sudo -i`** the files are still read as the user you logged in with. If that user may not open the shell's
+folder, you see the nearest folder above it. The status line says so and offers *Open as root*. A connection with
+[files as root](connections#files-as-root) shows the folder itself.
+
+**Another server gets a tab of its own**, named after its connection. The first shell keeps running in its tab. If you
+choose its server again, you return to that shell.
+
+When the shell ends or the connection is lost, the terminal closes. The server sees it as a terminal of the type
+`xterm-256color`.
+
+### The login script
+
+If the connection has a [login script](connections#login-scripts), it runs before you can type. The status line shows
+its steps. Keys you press meanwhile do nothing, except **Ctrl+C**, which stops the script. If the script fails or
+takes too long, the terminal and the status line say so, and you can use the shell.
+
+Passwords come from the vault, the encrypted store in rCommander. They are never shown or logged. If the vault is
+locked, rCommander asks for the master password when the connection needs it. A secret stored with the script is
+different: the terminal does not open until you unlock the vault.
+
+## Assistants and terminals
+
+An AI assistant can open, read and use terminals if you allow it. You confirm each start and each input; see [MCP
+server](mcp).
+
+## When a terminal closes
+
+At first, everything that was started in a terminal ends with it: a build, an `ssh`, or a window you opened from it.
+Otherwise it would run on unseen. To let programs run on, turn off *End programs started in a terminal with it*. Then
+only the shell ends.
+
+**On Linux and macOS** the programs are told to end. Those that do not are stopped after 2 seconds, and by force after
+2 more. With the setting off, this holds for the shell only. A program you started with `setsid` always runs on.
+
+**When rCommander quits** or crashes, or you end it in the task manager, its terminals end too. Usually this takes a
+moment. If something does not answer, such as a network drive, it can take about ten seconds. After that you can
+replace the program file. Only an `rcommander mcp` process may stay. It belongs to the assistant that started it.
+
+## Settings
+
+The switches are under **Settings > Terminal > Shell** and **Settings > Terminal > Copy and paste**. Each one is
+explained in [Settings](settings#terminal). *Shell integration* and *End programs started in a terminal
+with it* hold for terminals you open after the change.
+
+## Keys on other keyboards
+
+| Place on the keyboard | German | US | Spanish | French |
+| --- | --- | --- | --- | --- |
+| Right of L: files and terminal | Ctrl+Ö | Ctrl+; | Ctrl+Ñ | use the key left of 1 |
+| Left of 1: the same | Ctrl+^ | Ctrl+\` | Ctrl+º | Ctrl+² |
+| Second to the right of L: both panels | Ctrl+Ä | Ctrl+' | Ctrl+´ | Ctrl+ù |
+
+With Shift, the first two open another terminal. On a French keyboard the key right of L is M, and Ctrl+M opens
+[Multi-rename](tools#multi-rename). If you change the keyboard layout, the keys stay in their place. The menus show
+what your layout prints on them.
+
+## Adding the integration yourself
+
+The *shell integration* is a few lines that tell rCommander the shell's folder and where its prompt is. rCommander
+hands them to the shells it starts and does not touch your profile files. They print only these two things and type
+nothing.
+
+You need the lines below only for a shell that rCommander does not start itself, or if *Shell integration* is off.
+
+**For your safety:**
+
+- With the integration on, each terminal has a random code of its own (`RC_SHELL_NONCE`). A program or a file that
+  imitates the marks does not know it and is ignored. **Without the code, for example with *Shell integration* off,
+  such imitations count.**
+- Folder names are quoted, so that nothing in a name runs as a command.
+- A folder on a network share (`\\server\share`) is ignored when a shell reports it, so the panel does not follow
+  there. This way no program can make Windows sign in to a foreign share. WSL folders are fine.
+- A folder that a server reports is only looked up on that server.
+- On an SSH server, a start folder is refused if its name holds a control character or one of `& | < > ^ %`. The
+  terminal then does not open. Start it from another folder.
+
+**PowerShell 7 and Windows PowerShell:** put this at the end of your `$PROFILE`.
 
 ```powershell
 # rCommander shell integration for PowerShell 7 and Windows PowerShell 5.1: at every prompt the
@@ -134,8 +281,8 @@ if (-not $global:__rcPromptWrapped) {
 }
 ```
 
-**bash** - save this as `~/.rcommander.bash` and add
-`PROMPT_COMMAND="source ~/.rcommander.bash${PROMPT_COMMAND:+;$PROMPT_COMMAND}"` to `~/.bashrc`:
+**bash:** save this as `~/.rcommander.bash`. Then add `PROMPT_COMMAND="source
+~/.rcommander.bash${PROMPT_COMMAND:+;$PROMPT_COMMAND}"` to `~/.bashrc`.
 
 ```bash
 # rCommander shell integration for bash: before every prompt the folder (OSC 7) and the prompt
@@ -177,7 +324,7 @@ __rc_precmd "$__rc_status"
 __rc_return "$__rc_status"
 ```
 
-**zsh** - put this into `~/.zshrc`:
+**zsh:** put this into `~/.zshrc`.
 
 ```zsh
 __rc_mark=${RC_SHELL_NONCE:+;rc=$RC_SHELL_NONCE}
@@ -209,137 +356,15 @@ autoload -Uz add-zsh-hook
 add-zsh-hook precmd __rc_precmd
 ```
 
-**cmd** has no profile; rCommander sets its `PROMPT` variable for the shells it starts.
-
-## Terminals in folder tabs
-
-Each folder tab has its own terminals. A click on another tab shows that tab's files or its own
-terminal; clicking back shows the same shell again, still running. A new tab (Ctrl+T) and a tab
-copied to the other panel start on their files. Closing a tab ends its terminals without asking.
-
-A bar above the terminal lists the sessions of the tab the panel shows. Click one to show it, its
-`x` to close it, and `+` to start another with a shell choice. Ctrl+Ö always returns to the
-session the tab showed last.
-
-From the keyboard, Ctrl+Shift+A - also inside the terminal - lists the tab's sessions: the
-arrows or a session's first letter choose, Enter shows it, Delete closes it, Escape goes back to
-the terminal. Ctrl+Shift+Ö starts another session. Ctrl+Tab stays with the shell; switch tabs
-with the mouse or from the list of tabs.
-
-When a shell ends (`exit`), the tab shows its newest other session, or its files if none is
-left; the status line shows the exit code. A shell that ends in a tab you are not looking at
-only turns that tab back to its files.
-
-## Shells
-
-| Shell | Where |
-| --- | --- |
-| PowerShell 7 (`pwsh`), Windows PowerShell, Command Prompt (`cmd`) | Windows, those installed |
-| **WSL: \<distribution\>** | Windows, one entry per installed WSL distribution |
-| bash, zsh, fish, sh and your login shell | Linux and macOS (after the beta) |
-
-The **default shell** - the one Ctrl+Ö starts - is set in Settings, page *Terminal*, tab *Shell*. When it is
-not installed, the first shell found is used. `cmd` and Windows PowerShell always come from
-Windows itself (`%SystemRoot%\System32`); a program of the same name earlier in `PATH`, or in a
-relative `PATH` entry, is never started in their place.
-
-### WSL
-
-A WSL shell starts in the matching Linux folder of the panel's folder:
-
-| Panel shows | The WSL shell starts in |
-| --- | --- |
-| `C:\Users\you\Documents` | `/mnt/c/Users/you/Documents` |
-| `\\wsl.localhost\Ubuntu\home\you\src` (in *WSL: Ubuntu*) | `/home/you/src` |
-| A folder of another distribution, a network share | the distribution's home folder (`~`) |
-
-The distributions are the same ones the drive bar shows. A stopped distribution starts when you
-open its shell; its start-up messages appear in the terminal. Without WSL there are no WSL
-entries.
-
-## SSH terminals
-
-A terminal can run a shell on an SSH server, over the same connection as the server's panel (one
-TCP connection for both).
-
-- **Open it** with Ctrl+Ö on a [server panel](panels#server-panels) - it starts in the panel's
-  folder - or with **Terminal** in the connection manager, which shows it in the active panel and
-  starts in the connection's *Start folder* (else the server's home folder).
-- **The login script runs first.** If the connection has a [login script](connections#login-scripts),
-  for example *sudo -i with password*, it plays on the new shell before you can type; the status
-  line shows its step (*Login script root: step 2 of 4 - Ctrl+C stops it.*) and keys you press
-  meanwhile wait, except **Ctrl+C**, which stops the script. A script that times out or fails
-  says so in the terminal and the status line, and the shell is yours. Secrets come from the
-  vault and are never shown or logged. With the vault locked, the connection's password asks for
-  the master password first; a secret stored with the script stops the terminal from opening
-  (*vault locked*) until you unlock the vault.
-- **The folder** is changed to after the login script, quoted for the server's shell, so spaces
-  and quotes in a name are safe; a folder with a line break or another control character is
-  refused before anything reaches the server.
-- **Ctrl+Ö in an SSH terminal shows the files of the same server**: the folder the shell reports if
-  it does (the OSC 7 report many Linux distributions set up), else the connection's *Start folder*
-  or the home folder. The files are read as the user you log in with, so after `sudo -i` a folder
-  only root may open gives the nearest one above it, and the status line says so and offers *Open as
-  root*; a connection with [files as root](connections#files-as-root) shows the folder itself. Ctrl+Ö again
-  goes back to the same running shell. With *Panel follows the terminal* off the folder the shell
-  reports is left aside; the server stays the same.
-- **Another server gets a tab of its own.** Open a second connection while the tab shows a running
-  SSH terminal, and it comes up in a new tab of the same panel; the first session runs on. The same
-  server goes back to its running shell. A tab that shows an SSH terminal is named after its
-  connection.
-- **Full-screen programs** such as `htop` and `vim` get a real terminal (`xterm-256color`); a new
-  window size is passed on to the server.
-- **When the shell ends** (`exit`) or the connection drops, the terminal ends; the status line
-  shows the exit code when the server sent one.
-- An SSH terminal does not follow the panel's folder afterwards, unless its shell marks its prompts
-  itself.
-
-## Assistants and terminals
-
-An AI assistant can open terminals over MCP (`terminal_open`, also a WSL shell by distribution or
-an SSH shell by connection), type into them and read the screen back as text; each start and
-each input needs your confirmation. A password the login script typed is masked in what the
-assistant reads, and with the vault locked its call is refused instead of asking you. A terminal an assistant opens appears in its panel, so you see what it does. See
-[MCP server](mcp).
-
-## Settings
-
-Settings, page *Terminal*: the first five rows are on the tab *Shell*, the others on *Copy and
-paste*.
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| *Default shell* | the first shell found | The shell Ctrl+Ö and new terminals start |
-| *Terminal follows the panel* | on | The shell changes to the panel's folder |
-| *Panel follows the terminal* | on | The files show the shell's last folder when you turn back |
-| *Shell integration* | on | New shells report their folder and prompt; without it neither direction follows. Applies to shells started from then on |
-| *End programs started in a terminal with it* | on | Closing a terminal, or rCommander, also ends what its shell started - `ssh`, a build, a window opened from it - so nothing keeps running unseen; off, only the shell ends. Windows; on Linux and macOS closing the terminal hangs its programs up, and one that ignores the hang-up is ended 2 seconds later, by force after 2 more - with this setting off only the shell's own program. A program you detached with `setsid` keeps running. Applies to terminals opened from then on |
-| *Ctrl+C copies selected text* | on | Ctrl+C copies the selection and clears it; with nothing selected it interrupts. Off, Ctrl+C always interrupts |
-| *Right click copies selected text* | on | A right click copies the selection and clears it; with nothing selected it pastes (Windows). Off, a right click always pastes |
-| *Copy text as soon as it is selected* | off | Letting go of the mouse after selecting copies the text at once |
-| *Right click pastes* | on | A right click that copies nothing pastes the clipboard (Windows). Off, a right click never pastes; Ctrl+V and Ctrl+Shift+V still do. A program that takes the mouse gets the right click either way unless you hold Shift |
-| *Shift with the mouse selects text* | on | Shift while selecting selects in the terminal even when a program takes the mouse. Off, the mouse always goes to such a program |
-| *Programs may copy to the clipboard* | on | A program may put text on the clipboard (OSC 52), as Claude Code does; programs can never read it this way. Only the terminal a panel shows sets it, with at most 1 MiB of text. Off, such copies are dropped |
-| *Programs on a server may copy to the clipboard* | off | Off, only the programs of local and WSL terminals may copy; a copy from an SSH terminal is dropped, so a server cannot fill your clipboard unasked. On, as in Windows Terminal. A value you set before stays |
-| *Ctrl+Alt+V pastes an image as a file path* | on | The clipboard's image is saved as a PNG where the terminal's program reads it (temp folder, `/mnt/...` in WSL, `/tmp` on an SSH server, uploaded without asking) and its path pasted; removed when the terminal closes. Off, the key does nothing |
-| *Ctrl+V pastes text* | on | Ctrl+V pastes the clipboard's text; with no text on it the key goes to the program. Off, Ctrl+V always goes to the program |
-
-**Panels read again after a command.** When the shell of a local or WSL terminal is back at its
-prompt after a command you entered, the panels that show local folders are read again, so a file
-the command made appears at once - also with the [file watcher](panels#file-watcher) off. It needs
-the shell integration and never applies to SSH terminals. *Read the panels again when a terminal
-command ends* (Settings, page *Folders*, tab *Refresh*, on) switches it off.
-
-When rCommander ends - closed, after a crash or from the task manager - its terminals end with
-it; nothing stays behind in the process list. Closing takes at most about three seconds, also
-while a network share does not answer or an assistant's MCP request is still open; after that
-the program file can be replaced. The one process that may stay is an `rcommander mcp` that an
-MCP client started on its own: it belongs to that client and ends with it.
-
-Font and size: Settings, page *Appearance*, tab *Fonts* (*Terminal font*, *Terminal font size*).
+**cmd** has no profile. rCommander sets its `PROMPT` variable for the shells it starts.
 
 ## Planned
 
-- **SSH terminals for quick connections** (Ctrl+N); today a terminal opens on a saved connection
-  only.
-- **An SSH terminal that follows the panel's folder**, as local shells do.
+- SSH terminals for quick connections (Ctrl+N). Today you need a saved connection.
+- SSH terminals that follow the panel's folder.
+
+## Related pages
+
+- [Panels](panels) and [Connections](connections)
+- [Keyboard shortcuts](keyboard-shortcuts)
+- [Workspaces](workspaces): bring back panels and terminals together

@@ -1,139 +1,128 @@
 # Themes
 
-A theme is a complete set of rCommander's colours: the window, panels and dialogs, headers,
-lines, text, the accent, cursor and marked rows, the lists, the function-key buttons, the
-coloured text of the viewer plugins, and the terminal's sixteen colours with its text and
-background. Every theme is either light or dark.
+A theme sets all colours of rCommander: the window, the file lists, the buttons, coloured text and the terminal. Each
+theme is either light or dark. rCommander uses one for its light mode and one for its dark mode.
 
 ## Choosing a theme
 
+1. Open **Settings > Appearance > Themes**.
+2. Choose a theme for the light mode and one for the dark mode.
+3. Click **OK**. Open terminals change too, and their text stays.
+
 ![The Themes tab of the settings with the theme of the light and the dark mode and the list of built-in and own themes](images/screenshots/settings-themes.png)
 
-**Settings > Appearance > Themes** names one theme for the light mode and one for the dark mode.
-**Settings > Appearance > Window > Theme** (System, Light, Dark) still decides which mode is in use:
-*System* follows Windows (or macOS) when it switches between light and dark, also while
-rCommander runs. A change takes effect at once, open terminals included; their text stays.
+**Settings > Appearance > Window > Theme** decides which mode is in use: *System*, *Light* or *Dark*. *System* follows
+Windows or macOS, also while rCommander runs.
 
-Faster still: the command palette (Ctrl+Shift+P) has a row per theme and mode, such as
-*Theme (dark): Nord*, your own themes included; the themes in use are marked, and choosing a row
-switches at once. **Settings > Keyboard > Shortcuts > Add key for a theme...** puts a theme on a
-key of its own: choose the theme (each named with its mode), *Record key*, then press the key. Such a key is changed, removed and
-reset like any other and works in the file list. When its theme is deleted, the row stays,
-marked *Theme deleted*, and the key says so instead of switching.
+**Faster ways:**
 
-Built-in themes, each in a light and a dark version:
+- **Command palette:** press **Ctrl+Shift+P** and type *theme*. Each theme has a row such as *Theme (dark): Nord*,
+  and the ones in use are marked.
+- **A key of its own:** go to **Settings > Keyboard > Shortcuts** and click **Add key for a theme...**. Choose the theme,
+  click **Record key** and press the key. It works in the file list. If you delete the theme, the row says *Theme deleted*
+  and the key only tells you so.
+
+### The built-in themes
+
+Each theme has a light and a dark version.
 
 | Theme | Look |
 | --- | --- |
-| **Fluent** | The default: the Windows 11 look, with your system's accent colour. |
-| **Mac** | macOS only: the Mac's greys and your accent colour (chosen by itself while the Mac look is on). |
-| **Classic** | The classic look: a white list and a blue cursor. |
-| **High contrast** | Black and white with strong colours, for reading at a glance. |
-| **Solarized** | Ethan Schoonover's Solarized palette. |
-| **Nord** | Arctic Ice Studio's Nord palette. |
-| **Gruvbox** | Warm and earthy: browns, orange and ochre. |
-| **Dracula** | Dark violet with pink and cyan; the light version is Alucard. |
-| **Catppuccin** | Soft pastels: Latte for light, Mocha for dark. |
-| **Tokyo Night** | Deep indigo with neon blue and violet. |
-| **Everforest** | Muted forest greens and beige, easy on the eyes. |
-| **Rosé Pine** | Dusty rose and plum; the light version is Dawn. |
-| **Kanagawa** | Japanese ink: indigo, autumn red and gold; the light version is Lotus. |
-| **Ayu** | Clear, with orange and yellow accents; the dark version is almost black. |
-| **Slate** | rCommander's own: mid-grey lists on a darker window, or white lists on pale grey, with a strong blue cursor. |
+| **Fluent** | The default: like Windows 11, with your system's accent colour |
+| **Mac** | macOS only: the Mac's greys and your accent colour. Used by itself while the Mac look is on |
+| **Classic** | A white list and a blue cursor |
+| **High contrast** | Black and white with strong colours |
+| **Solarized** | Ethan Schoonover's palette |
+| **Nord** | Arctic Ice Studio's palette |
+| **Gruvbox** | Warm and earthy: browns, orange and ochre |
+| **Dracula** | Dark violet with pink and cyan. The light version is Alucard |
+| **Catppuccin** | Soft pastels: Latte for light, Mocha for dark |
+| **Tokyo Night** | Deep indigo with neon blue and violet |
+| **Everforest** | Muted forest greens and beige |
+| **Rosé Pine** | Dusty rose and plum. The light version is Dawn |
+| **Kanagawa** | Japanese ink: indigo, autumn red and gold. The light version is Lotus |
+| **Ayu** | Clear, with orange and yellow. The dark version is almost black |
+| **Slate** | Mid-grey lists on a darker window, or white lists on pale grey, with a strong blue cursor |
 
-Every built-in theme keeps text and its background at a contrast of at least 4.5:1. The colours
-of errors, warnings and success messages are fitted to every theme, your own ones too, so they
-read at 4.5:1 on its window, lists and headers; text fields, lists and checkboxes have a border
-you can see. A built-in theme cannot be changed: **Duplicate** makes an own copy that you can
-edit.
+You cannot change a built-in theme, but you can [change a copy](#own-themes). Their text has a contrast of at least 4.5:1.
+Errors, warnings and success messages reach this in your own themes too.
 
-**Windows' high contrast** (Windows): while a contrast theme is on in Windows, rCommander draws
-the whole window in that theme's colours instead of yours, and your themes come back when it is
-off; see [Accessibility](accessibility).
+While a contrast theme is on in Windows, rCommander uses its colours instead of yours. See
+[Accessibility](accessibility#seeing-the-window).
 
 ### Using a theme from the list
 
-Each row of the theme list shows small tags for where the theme is used: *Light mode*,
-*Dark mode* and, on Windows, *WSL: <distribution>*. More than three show as *+n*; the pointer on
-the tags shows them all. The tags follow your choices at once, before you press **OK**.
+Small tags in the list show where a theme is used: *Light mode*, *Dark mode* or *WSL: ...* with the distribution. Point at
+*+n* to see them all.
 
-Right-click a theme - or move to the list with Tab and press **Shift+F10** or the menu key - for
-its menu:
+Right-click a theme, or press **Shift+F10** or the Menu key in the list:
 
-- **Use for the light mode** or **Use for the dark mode** (a theme fits only its own mode) and, on
-  Windows, **Use for <distribution> (WSL)** for each WSL distribution of the drive bar. A check
-  mark shows where the theme is used already. Choosing an entry does what the matching choice
-  above or in the *WSL distributions* section does; **OK** or **Apply** keeps it.
-- **Edit...**, **Duplicate**, **Rename** and **Delete**, as the buttons under the list (greyed out
-  where the button would be).
+- **Use for the light mode** or **Use for the dark mode**. A theme fits only its own mode.
+- **Use for ... (WSL)** on Windows, for each of your WSL distributions.
+- **Edit...**, **Duplicate**, **Rename** and **Delete...**, like the buttons under the list.
 
-In the menu the arrow keys, Home and End move, a letter jumps to the entry that starts with it,
-Enter or Space choose, and Escape closes the menu without closing the settings.
+A check mark shows where the theme is used. **OK** or **Apply** keeps your choice. **Escape** closes only the menu.
 
 ## Own themes
 
-The list under the two choices shows every theme, built in and own. For an own theme:
+1. In **Settings > Appearance > Themes**, select a theme you like and click **Duplicate**. The copy, *... (copy)*,
+   opens in the editor.
+2. Change its colours. The whole window shows them while you work.
+3. Click **Save**, or **Cancel** to get the old colours back.
 
-- **New** makes a theme with Fluent's colours, in the mode of the marked theme, and opens it in
-  the editor.
-- **Duplicate** copies the marked theme, built in or own, as *<name> (copy)*.
-- **Rename** gives it another name; **Delete** removes it. A theme a mode is drawing with cannot
-  be deleted: choose another theme for that mode first.
-- **Edit...** opens the editor.
+**New** starts with Fluent's colours instead, light or dark like the selected theme. **Rename** and **Delete...** work only on
+your own themes. **Delete...** asks first and shows where the theme is used. Those places then use the theme of the window.
+You cannot undo it; to keep a copy, export the theme first. A theme that a mode uses cannot be deleted. Choose another one for that mode
+first.
+
+Colours that you [import from Total Commander](connections#import-from-total-commander) become the themes *Custom (light)*
+and *Custom (dark)*. The colours by file type are below the themes in the same tab. They apply with every theme.
 
 ### The editor
 
-The colours are grouped: *Window and surfaces*, *Text*, *Accent and selection*, *Lists*,
-*Controls*, *Coloured text (syntax)* and *Terminal*. Each colour has a swatch, a colour picker,
-its `#rrggbb` value and *Reset* (back to the value the theme started from). The accent can be a
-colour of its own or *The system's accent colour*. The terminal group shows a sample prompt with
-all sixteen colours.
+The colours are in groups: *Window and surfaces*, *Text*, *Accent and selection*, *Lists*, *Controls*, *Coloured text
+(syntax)* and *Terminal*.
 
-While you edit, the whole window shows the theme. **Cancel** brings back the colours of before,
-**Save** keeps the theme. Below a pair that is hard to read - text on its background, the cursor
-text on the cursor, marked names, the terminal's text - a warning names the contrast below 4.5:1;
-you can still save.
+Set a colour with the colour picker or as a value such as `#1e90ff`. **Reset** brings back the colour the theme had when
+you opened the editor. The accent can also be *The system's accent colour*. As text, the accent is made darker or
+lighter until it is readable. For the terminal you see a sample with all sixteen colours.
 
-Your own colours from earlier versions (the *Colours* tab) became the themes *Custom (light)* and
-*Custom (dark)*, chosen for their mode. Colours imported from Total Commander land there too.
-The colours by file type stay on their own, below the themes in the same tab (see
-[Panels](panels)): they apply under every theme.
+If text is hard to read, a warning appears at the end, above **Save**. That means a contrast below 4.5:1. You can save anyway.
 
 ## A theme per connection
 
-A server's panel and its SSH terminal can have a theme of their own, so that production and test
-machines look different: the fields *Theme (light)* and *Theme (dark)* of a connection in the
-connection manager (Ctrl+F). See [Connections](connections#the-connection-manager).
+Give a server its own colours, so that you never mix up test and production. The fields *Theme (light)* and *Theme (dark)*
+are in the [connection manager](connections#the-connection-manager) (**Ctrl+F**). The server's panel and its SSH terminal
+use them.
 
 ## A theme per WSL distribution
 
 ![Two panels: on the left a local folder in the window's dark theme, on the right a WSL distribution's /usr folder in the Solarized dark theme it is given](images/screenshots/wsl-theme.png)
 
-On Windows, **Settings > Appearance > Themes** has a section *WSL distributions*: each
-distribution of the drive bar gets a *light* and a *dark* theme, or *Default* for the window's.
-A panel on the distribution (`\\wsl.localhost\<distro>\...` or `\\wsl$\<distro>\...`), its tab and
-the distribution's WSL terminal draw with it; the other panel, menus and dialogs keep the
-window's theme. A change recolours open terminals.
+On Windows, the section *WSL distributions* in **Settings > Appearance > Themes** gives each distribution a light and a dark
+theme. *Default* uses the window's. The theme colours the panel that shows the distribution
+(`\\wsl.localhost\<distro>\...` or `\\wsl$\<distro>\...`), its tab and its WSL terminal. Everything else keeps the window's
+theme.
 
-The switch **Themes of connections and WSL distributions** (tab *Window*) turns both
-off: then everything draws in the window's theme, and the choices are kept. The choices travel
-with the settings export; a theme the importing machine lacks is left out, and the import says
-so.
+**Settings > Appearance > Window > Themes of connections and WSL distributions** switches both kinds off. Your choices are
+kept.
 
 ## Sharing a theme
 
-Under **File** give the full path of a `.rctheme` file:
+Enter the full path of a `.rctheme` file under *File*, then:
 
-- **Export** writes the marked theme into it (`.rctheme` is added when the name has none).
-- **Import** reads a theme from it. A file over 64 KiB, an unknown format or a colour that is not
-  `#rrggbb` is refused; colours this version does not know are left out, and the message names
-  them. When one of your themes already has that name, you choose: *Replace it*, *Import under another
-  name* or *Cancel*.
+- **Export** writes the selected theme into it, and adds `.rctheme` if it is missing. If a file with this name
+  exists, rCommander asks before it overwrites it.
+- **Import** reads a theme from it. If you already have a theme with this name, choose **Replace it**, **Import under another
+  name** or **Cancel**.
 
-Your own themes also travel with **Configuration > Export settings and connections...** (see
-[Backup and restore](backup#export-and-import-settings-and-connections)).
+A file is refused if it is larger than 64 KiB, has an unknown format or a colour that is not `#rrggbb`. Colours that your
+version does not know are left out, and the message names them.
+
+Your themes and your choices for WSL are also part of a
+[settings export](backup#export-and-import-settings-and-connections). If a theme is missing on the other computer, the
+import says so and leaves the choice out.
 
 ## Assistants (MCP)
 
-An assistant can list the themes (`theme_list`) and choose one for a mode (`theme_select`).
-Making, changing, deleting, importing and exporting themes stay in the window.
+An AI assistant can list the themes and choose one for a mode. Everything else about themes is yours, in the window.

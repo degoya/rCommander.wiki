@@ -1,19 +1,27 @@
 # Plugin development
 
-> **Pre-alpha.** The contract (`rcommander:plugin@0.10.0`) may still change before its 1.0; a plugin
-> is rebuilt against a new one, and the host still runs plugins built against older ones.
+> **The contract can still change.** It is `rcommander:plugin@0.10.0` now, and 1.0 is not out yet. After a change you
+> rebuild your plugin against the new one. rCommander still runs plugins built against older ones.
 
-An rCommander plugin is a **signed WebAssembly component**. It runs in a sandbox with no file
-system, no processes, no network and no WASI: it reaches exactly the interfaces its kind is made
-of and its manifest grants, and nothing can be asked for at run time. rCommander renders what a
-plugin returns - a plugin never draws a window of its own. Installing and using plugins is
+An rCommander plugin is a **signed WebAssembly component**. It runs in a sandbox with no file system, no processes, no
+network and no WASI. It reaches only the interfaces that its kind has and its manifest grants. It cannot ask for more
+while it runs.
+
+A plugin never draws a window of its own. It returns data, and rCommander shows it. How to install and use plugins is in
 [Plugins](plugins).
+
+You get to your first plugin in four steps:
+
+1. [Install the tools](#what-you-need).
+2. [Write a scaffold](#start-from-the-scaffold), a small plugin that already works.
+3. Change it, and describe it in [the manifest](#the-manifest).
+4. [Package, sign and check it](#package-sign-check).
 
 ## Which kind for what
 
-Every kind has a template, which `rcommander plugin new --type <kind>` writes for you, and a complete
-plugin to read beside it. The three under `sdk/examples` explain their code step by step; two of them
-bring a small server with invented data to try them against.
+`rcommander plugin new --type <kind>` writes the template of a kind for you. Beside it there is a complete plugin to read.
+The three under `sdk/examples` explain their code step by step. Two of them bring a small server with invented data to try
+them against.
 
 | Kind | What it is for | Template | Complete plugin |
 | --- | --- | --- | --- |
@@ -29,14 +37,12 @@ bring a small server with invented data to try them against.
 ## What you need
 
 - Rust with the target `wasm32-unknown-unknown` (`rustup target add wasm32-unknown-unknown`).
-- `wasm-tools` 1.261.0, the version rCommander's own plugins are made with:
-  `cargo install wasm-tools --version 1.261.0 --locked`.
-- `rcommander.exe` of the release you build for: `rcommander plugin ...` writes, packages,
-  signs and checks plugins.
+- `wasm-tools` 1.264.0, the version rCommander's own plugins are made with:
+  `cargo install wasm-tools --version 1.264.0 --locked`.
+- `rcommander.exe` of the release you build for. `rcommander plugin ...` writes, packages, signs and checks plugins.
 
-On Windows `rcommander.exe` is a program with a window: started from a console it prints into
-that console, but the prompt may come back before it is done. In cmd `start /wait rcommander
-plugin ...`, in PowerShell `Start-Process -Wait`, waits for it and its exit code.
+On Windows, the prompt may come back before `rcommander.exe` is done, because it is a program with a window. To wait for it
+and its exit code, use `start /wait rcommander plugin ...` in cmd or `Start-Process -Wait` in PowerShell.
 
 ## Start from the scaffold
 
@@ -48,22 +54,22 @@ cargo build --release --target wasm32-unknown-unknown
 wasm-tools component new target/wasm32-unknown-unknown/release/my_viewer.wasm -o target/my_viewer.wasm
 ```
 
-`plugin new` writes a small, working viewer: CSV and TSV files as a Markdown table, any other
-file as text. It compiles, packages and passes conformance before you change a line, so the first
-failure you see is about your code. The folder's name becomes the crate's (`--name` sets
-another), and the scaffold gets:
+The new plugin shows CSV and TSV files as a Markdown table and any other file as text. It compiles, packages and passes
+conformance before you change a line. So the first failure you see is about your code.
 
-- its own **id**, a UUIDv7 in `manifest.toml` - keep it across versions;
-- its own **key pair**: the private half in `plugin-signing.key`, the public half in
-  `manifest.toml`. A `.gitignore` written before the key keeps it, `target/` and `*.rcplug` out of
-  version control;
-- `src/lib.rs` (the logic, with what the host promises a viewer at the top), `src/table.rs`,
-  `src/types.rs` (the contract's shapes as plain Rust), `src/lib_tests.rs` - all of it runs with
-  `cargo test` without a WebAssembly toolchain;
-- `src/guest.rs`, the translation into the contract's vocabulary, built only for `wasm32` with
-  `wit-bindgen` 0.64;
-- `wit/rcommander.wit`, the contract; `locales/en.json`; `README.md`; `CHANGES.md`, a
-  `## <version>` section per version in one to three sentences for the people who install it.
+> **Keep `plugin-signing.key` secret.** It is the private half of your key. Do not put it under version control.
+
+The name of the folder becomes the name of the crate. `--name` sets another. You get:
+
+- **An id** in `manifest.toml`, a UUIDv7. Keep it for all versions.
+- **A key pair.** The private half is in `plugin-signing.key`, the public half in `manifest.toml`. A `.gitignore` keeps the
+  key, `target/` and `*.rcplug` out of version control.
+- **The logic** in `src/lib.rs`, with what the host promises a viewer at the top. `src/table.rs`, `src/types.rs` (the
+  contract's shapes as plain Rust) and `src/lib_tests.rs` belong to it. `cargo test` runs all of it without a WebAssembly
+  toolchain.
+- **The translation into the contract** in `src/guest.rs`. It is built only for `wasm32`, with `wit-bindgen` 0.64.
+- **The contract** in `wit/rcommander.wit`, the texts in `locales/en.json`, and a `README.md`.
+- **`CHANGES.md`**, with a section `## <version>` per version. Write one to three sentences for the people who install it.
 
 ## A secret source
 
@@ -71,48 +77,65 @@ another), and the scaffold gets:
 rcommander plugin new --type secrets --out my_source
 ```
 
-A secret source answers rCommander while it connects: `status` (ready, locked, unreachable,
-unlicensed), `search` (ids, titles, users and addresses of the entries matching a query - never a
-value) and `get` (one secret of one entry: password, private key, passphrase or the current
-one-time code). It receives no secret of rCommander's, and it never asks for a manager's master
-password: a locked manager answers `locked` and the person unlocks it in the manager itself.
+A secret source answers rCommander while it connects:
 
-It reaches its manager through `http`, granted in the manifest as one port of this machine:
+- `status`: ready, locked, unreachable or unlicensed.
+- `search`: the ids, titles, users and addresses of the entries that match. Never a value.
+- `get`: one secret of one entry. That is a password, a private key, a passphrase or the current one-time code.
+
+It gets no secret from rCommander, and it never asks for a manager's master password. If the manager is locked, it answers
+`locked`, and the person unlocks the manager itself.
+
+It reaches its manager through `http`. The manifest grants one port of this machine:
 
 ```toml
 [capabilities]
 net_http = { loopback = 8087 }   # plain HTTP to localhost:8087, nothing else
 ```
 
-The install preview shows the port, so installing is the person's confirmation, and an update
-that moves it asks again. A request to anything else - another port, another host, `https`,
-rCommander's own MCP port - is refused before it leaves; a redirect is answered, never followed;
-an answer larger than `[limits] max_response_bytes` is refused. The time a call waits for its
-requests does not count against the call's own time limit - each request at most up to its own
-limit, and 60 seconds per call in all; a call whose requests take longer together ends with
-`plugin_http_time_budget`. The scaffold speaks to an example bridge with three plain-text
-requests; replace them with your manager's local API.
+The install preview shows the port. By installing, the person confirms it. An update with another port asks again.
+
+- **Any other target is refused** before the request leaves: another port, another host, `https` or rCommander's own MCP
+  port.
+- A redirect is answered, never followed.
+- An answer larger than `[limits] max_response_bytes` is refused.
+- Waiting for a request does not count against the call's time limit. Each request waits at most its own limit, and all
+  requests of a call together at most 60 seconds. After that the call ends with `plugin_http_time_budget`.
+
+Since contract 0.9.0, a source can ask for a server on the network instead, with `net_http = { entered = true }`. It then
+reaches over HTTPS only the one address that the person enters and allows.
+
+The scaffold speaks to an example bridge with three plain-text requests. Replace them with your manager's local API.
 
 ### Lending a secret for a session
 
-Systems for privileged access (PAM) lend a password for one session instead of handing it out,
-and often change it afterwards. A source that works this way says so in its manifest and needs
-contract 0.5.0 or later:
+Systems for privileged access (PAM) lend a password for one session and often change it afterwards. For such a source, set
+this in the manifest. It needs contract 0.5.0 or later:
 
 ```toml
 [secrets]
 checkout = true
 ```
 
-rCommander then asks `checkout(id, field, reason)` instead of `get` when a connection logs in.
-The answer is a **lease**: its id, the secret and, if the system says, when it runs out (Unix
-seconds). rCommander keeps it in memory for the session alone and calls `checkin(lease-id)` when
-the SSH session ends - closed, idle or lost -, when the person disconnects, after a test or a
-failed login, and when rCommander ends; a lease that ran out is checked out anew. `reason` is
-what the person typed in the connection manager, or none. A system that wants one and got none
-fails with the code `checkout.reason_required`, and rCommander asks the person for a reason
-before it connects again. A source without
-`checkout = true` is never asked, and sources built against 0.3.0 and 0.4.0 run unchanged.
+When a connection logs in, rCommander then asks `checkout-for(id, field, reason, target)` instead of `get`. `target` is the
+server that the secret is for. A source built against a contract before 0.9.0 is asked `checkout(id, field, reason)`.
+
+The answer is a **lease**: its id, the secret and, if the system says so, when it runs out (Unix seconds). With
+`checkout-for` it can also name another account to log in with. rCommander keeps the lease in memory for this session only.
+
+rCommander calls `checkin(lease-id)`:
+
+- when the SSH session ends, because it was closed, idle or lost
+- when the person disconnects
+- after a test or a failed login
+- when rCommander ends
+
+A lease that ran out is checked out again.
+
+`reason` is what the person typed in the connection manager, or none. If the system needs one and got none, fail with the
+code `checkout.reason_required`. rCommander then asks the person before it connects again.
+
+A source without `checkout = true` is never asked. Sources built against 0.3.0 and 0.4.0 run unchanged.
 
 ## A compare plugin
 
@@ -120,47 +143,45 @@ before it connects again. A source without
 rcommander plugin new --type compare --out my_compare
 ```
 
-A compare plugin compares two files by what they hold rather than line by line - a JSON file by
-its keys, a table by its rows. When a person compares two files by content and both have an
-extension or name the manifest's `[match]` claims, rCommander hands them to the first enabled
-compare plugin and shows its answer as the **Structure** view of the compare window, beside the
-line diff. The scaffold compares two `key=value` files by key, whatever their order.
+A compare plugin compares two files by what they hold, not line by line. Examples are a JSON file by its keys or a table by
+its rows. The scaffold compares two `key=value` files by key, in any order.
 
-- **Two calls.** `status` answers `ready` or `unlicensed` (a paid plugin without a valid licence;
-  the compare window then shows the line diff alone). `compare(a, b)` reads both files through
-  `source` and answers a list of changes, a summary and notices.
-- **A change** has its kind (added, removed, changed, moved), a path (such as `$.server.port` or
-  a row and column), optionally a column, the old and the new value, and the lines a click
-  jumps to - `a` is the old side, `b` the new one, lines count from 1.
-- **The two files are all it reaches**: no network, no other file, nothing written. Key and
-  credential files are never handed to a plugin, and neither is a file over the person's limit
-  (*Largest file a compare plugin is handed*, 16 MiB).
-- **The answer is checked.** At most 10,000 changes - list the first ones and set `truncated`
-  when there are more; a longer list is refused as a whole. Every value is cut at 1,024
-  characters, the summary's counts may not be below the changes listed, and a notice code comes
-  only from the plugin's own namespace.
+When a person compares two files by content, the manifest's `[match]` must claim the extension or name of both. rCommander
+then hands them to the first compare plugin that is switched on. The answer is the **Structure** view of the compare window,
+beside the line diff.
 
-A compare plugin needs contract 0.6.0 and `min_app_version = "0.21.0"`; its manifest has no
-`magic`, because the files' heads are not read.
+- **Two calls.** `status` answers `ready` or `unlicensed`. `unlicensed` is for a paid plugin without a valid licence. The
+  window then shows the line diff alone.
+  `compare(a, b)` reads both files through `source`. It answers a list of changes, a summary and notices.
+- **A change** has a kind (added, removed, changed, moved) and a path, such as `$.server.port` or a row and column. It can
+  have a column, the old and the new value, and the lines a click jumps to. `a` is the old side, `b` the new one. Lines
+  count from 1.
+- **It reaches only the two files.** There is no network and no other file, and nothing is written. Key and credential files
+  are never handed to a plugin. The same goes for a file over the person's limit (*Largest file a compare plugin is
+  handed*, 16 MiB by default).
+- **At most 10,000 changes.** If there are more, list the first ones and set `truncated`. A longer list is refused as a whole.
+- **The answer is checked.** Every value is cut at 1,024 characters. The counts in the summary may not be below the changes
+  listed. A notice code must come from the plugin's own namespace.
+
+A compare plugin needs contract 0.6.0 and `min_app_version = "0.21.0"`. Its manifest has no `magic`, because the start of
+the files is not read.
 
 ## What the host promises a viewer
 
-- **The file is a handle, never a path.** `source` gives its name, size and bytes, read in
-  windows of at most 1 MiB. There is no file system to reach anything else.
-- **One document, several views.** `open` names every output the document offers - `text`,
-  `highlighted` (coloured text), `markdown`, `image`, `tree`, `pages` - the first shown, each one
-  listed in the manifest's `[viewer] outputs`; the host refuses any other. The person switches
-  between them with **7**.
-- **One store per document.** What `open` learned stays for the calls after it until the file is
-  closed; memory, fuel and time are counted per call. Reading a byte earns fuel, so a viewer
-  that streams its file is not starved by its size.
-- **Moving on cancels.** Quick View moves to the next file: ask `should-stop` between windows and
-  end with `cancelled`. A call that keeps running is ended.
-- **Classes, not colours.** Coloured text names a token class per span (`key`, `string`,
-  `number`, `comment`, ...); the theme colours it, and only the lines on screen are asked for.
-- **Every answer is checked.** Outputs the document did not name, tokens outside their line,
-  a tree too deep or too wide, text over the limit, a raster of the wrong size - refused or cut,
-  and a plugin that crashes three times in five minutes is suspended.
+- **The file is a handle, never a path.** `source` gives its name, size and bytes, in windows of at most 1 MiB. There is no
+  way to reach another file.
+- **One document, several views.** `open` names every output the document offers: `text`, `highlighted` (coloured text),
+  `markdown`, `image`, `tree` or `pages`. The first is shown first, and the person switches with **7**. Each must be listed
+  in the manifest under `[viewer] outputs`. The host refuses any other.
+- **One store per document.** What `open` learned stays until the file is closed. Memory, fuel and time are counted per call.
+  Reading a byte earns fuel, so a viewer that streams a large file does not run out.
+- **Moving on cancels.** When Quick View goes to the next file, `should-stop` says so. Ask it between windows and end with
+  `cancelled`. A call that keeps running is ended.
+- **Classes, not colours.** Coloured text names a class per span, such as `key`, `string`, `number` or `comment`. The theme
+  colours it. Only the lines on screen are asked for.
+- **Every answer is checked.** These are refused or cut: outputs the document did not name, tokens outside their line, a tree
+  too deep or too wide, text over the limit and a raster of the wrong size.
+- **Three crashes in five minutes** suspend the plugin.
 
 ## The manifest
 
@@ -192,30 +213,40 @@ license = "MIT"
 min_app_version = "0.1.0"                      # the first rCommander that accepts api_version
                                                # ("0.19.0" or later with [match] names)
 
-[limits]                                       # optional: memory_bytes, fuel, timeout_milliseconds
+[limits]                                       # optional: memory_bytes, fuel, timeout_milliseconds,
+                                               # max_response_bytes, max_concurrent
 timeout_milliseconds = 30000
 ```
 
-At most 1 MiB, unknown keys refused. `[[settings]]` declares the plugin's own settings
-(`type = "choice"` with `values`, or `"text"`), shown on its page in Settings; a text setting
-with `masked = true` (a licence key, a token) is typed hidden and never shown to an AI assistant. A failure code
-the plugin reports starts with its id (`<id>.<condition>`) and has its text in
-`locales/en.json`; the host drops any other code.
+The manifest can have at most 1 MiB. Unknown keys are refused. `max_concurrent` says how many calls run at once.
+
+**Settings.** `[[settings]]` declares the plugin's own settings, with `type = "choice"` and `values`, or with `type = "text"`.
+They appear at the plugin in the Settings. A text setting with `masked = true`, for example for a licence key or a token, is typed hidden and
+never shown to an AI assistant.
+
+**Failure codes.** A code that the plugin reports starts with its id (`<id>.<condition>`) and has its text in
+`locales/en.json`. The host drops any other code, except `checkout.reason_required` from a
+secret source.
 
 ### Which plugin a file goes to
 
-`[match]` claims files three ways: `extensions` (what follows the last dot, without it, any
-case), `names` (whole file names) and `magic` (bytes at an offset). A file larger than
-`max_size` is never offered.
+`[match]` claims files in three ways:
 
-`names` takes whole file names, never a folder: compared without regard to case, with `*` as the
-only wildcard (`Dockerfile`, `Dockerfile.*`, `*.mk`, `.env.*`). At most 32 names of at most 64
-characters each; no path separator or character Windows forbids in a name, none twice, and none
-made of `*` and `.` alone. A manifest with `names` needs `min_app_version = "0.19.0"` or later -
-an older rCommander refuses the package.
+- `extensions`: what follows the last dot, written without the dot, in any case.
+- `names`: whole file names, never a folder, in any case. `*` is the only wildcard, as in `Dockerfile.*`, `*.mk` or `.env.*`.
+- `magic`: bytes at an offset.
 
-rCommander asks the plugins in this order, each group by plugin name, up to four in all, and the
-first that does not turn the file down in `probe` shows it:
+A file larger than `max_size` is never offered.
+
+Rules for `names`:
+
+- at most 32 names of at most 64 characters each, none twice
+- no path separator and no character that Windows forbids in a name
+- no name made of `*` and `.` alone
+- `min_app_version = "0.19.0"` or later. An older rCommander refuses the package
+
+rCommander asks up to four plugins in this order, within a group by plugin name. The first that does not turn the file down in
+`probe` shows it:
 
 1. the plugin the person gave the extension to (*Extensions given to a plugin*);
 2. an exact name in `names` (`Dockerfile`, `nginx.conf`);
@@ -223,10 +254,9 @@ first that does not turn the file down in `probe` shows it:
 4. a name pattern with `*` in `names` (`Dockerfile.*`, `*.conf`);
 5. `magic`.
 
-So an exact name wins over every extension, and an extension over a pattern: `Dockerfile.dev`
-goes to a plugin claiming `Dockerfile.*`, while `Dockerfile.toml` stays with the one claiming
-`toml`. A plugin that claims broadly - `*.conf`, say - should decline in `probe` the files it
-cannot read, so the next one gets them.
+So `Dockerfile.dev` goes to a plugin that claims `Dockerfile.*`, while `Dockerfile.toml` stays with the one that claims
+`toml`. If your plugin claims broadly, for example `*.conf`, turn down in `probe` what it cannot read. The next plugin then
+gets the file.
 
 ## Package, sign, check
 
@@ -237,55 +267,61 @@ rcommander plugin verify my_viewer.rcplug --trusted-key my_viewer-release-v1=<pu
 rcommander plugin conformance my_viewer.rcplug --trusted-key my_viewer-release-v1=<public_key>
 ```
 
-- `package` checks the manifest, the translations and the component's imports, signs the
-  package and verifies the result. `--key` may be left out when `RCOMMANDER_PLUGIN_SIGNING_KEY`
-  holds the key's PEM text. `--development` writes an unsigned package, which only development
-  mode installs - for your own tests, never for a release.
-- `verify` checks a package as installing it would and says what it is; for a key it does not
-  know it prints the fingerprint to compare.
-- `conformance` answers whether this rCommander would run your package, and exits 1 if not.
-  `--json` prints the report for a CI job.
-- `keygen --out <file>` writes another key pair, for a release key kept apart from the one
-  `plugin new` wrote. A key file is never overwritten.
+- `package` checks the manifest, the translations and the component's imports. Then it signs the package and verifies the
+  result. Without `--key`, it takes the key's PEM text from `RCOMMANDER_PLUGIN_SIGNING_KEY`.
+- `package --development` writes an unsigned package. Only development mode installs it, and `verify` and `conformance`
+  accept it with `--development-mode`. **Use it for your own tests, never for
+  a release.**
+- `verify` checks a package as installing it would and says what it is. For a key it does not know, it prints the fingerprint
+  to compare.
+- `conformance` answers whether this rCommander would run your package. It exits with 1 if not. `--json` prints the report for
+  a CI job.
+- `keygen --out <file>` writes another key pair, for example to keep the release key apart. It never overwrites a key file.
 
-A `.rcplug` is a ZIP of exactly `manifest.toml`, `component.wasm`, `signature.ed25519` and
-`locales/<lang>.json`; the Ed25519 signature covers all of them, so neither the component nor a
-translation can be swapped after the release.
+A `.rcplug` is a ZIP of exactly `manifest.toml`, `component.wasm`, `signature.ed25519` and `locales/<lang>.json`. The Ed25519
+signature covers all of them. So nobody can swap the component or a translation after the release.
 
 ### What conformance checks
+
+Every package gets the first two checks and the one for its kind. On an empty file or without a server, a refusal is a valid
+answer. A crash or a used-up budget never is.
 
 | Check | What it asks |
 | --- | --- |
 | `package` | The package verifies as installing would: archive, manifest, API version, translations, signature, limits, and every import the manifest grants |
 | `world` | The component exports the world its kind requires |
-| `viewer_empty_source` | `probe`, `open` and the first output the document names, on an empty file named like one `[match]` claims, end in an answer or a refusal - never a crash, an exhausted budget or an answer against the rules |
-| `secrets_no_service` | A secret source's `status` and a `search` with its granted port refused, as when the manager is not running, end in an answer or a refusal - never a crash |
-| `inventory_no_service` | An inventory's `list` while its system does not answer ends in an answer or a refusal - never a crash |
-| `compare_identical` | A compare plugin finds no change between two identical empty files of a type it claims: `status` and `compare` end in an answer without changes or a refusal - never a crash |
+| `viewer_empty_source` | `probe`, `open` and the first output of an empty file that `[match]` claims |
+| `packer_empty_archive` | `open` and the whole listing of an empty file that `[match]` claims |
+| `content_empty_source` | Every field of an empty file that `[match]` claims |
+| `filesystem_tree` | `/` is a folder and lists to its end. A path that is not there answers `not-found`. A path with `..` is refused |
+| `connection_offline` | Every call without a server. A path with `..` is refused |
+| `secrets_no_service` | `status` and a `search` while the manager is not running |
+| `inventory_no_service` | `list` while the system does not answer |
+| `compare_identical` | `status` and `compare` find no change between two identical empty files that `[match]` claims |
 
-It does not check that your viewer shows a real file correctly: the report says what was
-verified, not that the plugin is good.
+Conformance does not check that your viewer shows a real file correctly.
 
 ### Imports
 
-A component may import only `rcommander:plugin` interfaces - and of those only what its kind
-and manifest grant. One that imports anything else (a `wasi:` interface a dependency pulled in)
-is refused when packaged, installed and run. `wasm-tools component wit my_viewer.wasm` shows its
-imports; rCommander's `scripts/check-plugin-imports.sh` and the CI workflow refuse any outside
-the contract.
+A component may import only `rcommander:plugin` interfaces, and only those that its kind and manifest grant. A component that
+imports anything else is refused when it is packaged, installed and run. Often a dependency pulls in a `wasi:` interface.
+
+`wasm-tools component wit my_viewer.wasm` shows the imports. rCommander's `scripts/check-plugin-imports.sh` and the CI
+workflow refuse any outside the contract.
 
 ## CI
 
-`sdk/ci/plugin.yml` of rCommander's repository is a GitHub Actions workflow for a plugin's own
-repository: test, build, refuse imports outside the contract, package, verify and run
-conformance on a Windows runner with the rCommander release it pins (`RCOMMANDER_VERSION`).
-Only a push to the default branch or a tag signs, with the key from the repository secret
-`PLUGIN_SIGNING_KEY`; a pull request is checked unsigned in development mode.
+`sdk/ci/plugin.yml` in rCommander's repository is a GitHub Actions workflow for your plugin's own repository. It tests,
+builds, refuses imports outside the contract, packages, verifies and runs conformance. It uses a Windows runner and the
+rCommander release named in `RCOMMANDER_VERSION`.
+
+It signs only on a push to the default branch or on a tag. The key comes from the repository secret `PLUGIN_SIGNING_KEY`. A pull
+request is checked unsigned, in development mode.
 
 ## Licence
 
-The scaffold and the CI workflow are MIT licensed, unlike rCommander itself (GPL-3.0-or-later):
-a plugin built from them may carry any licence.
+The scaffold and the CI workflow are MIT licensed. rCommander itself is GPL-3.0-or-later. A plugin built from the scaffold may
+carry any licence.
 
 ## The contract
 

@@ -1,104 +1,138 @@
 # Updates
 
-rCommander looks for new versions by itself, tells you when one is there, and installs it when you
-say so - or, if you choose, when you quit or while it is idle.
+rCommander looks for new versions by itself and tells you when there is one. Normally it installs the new version
+when you quit, so you do not have to do anything.
 
-## Checking
+## Install an update now
 
-- By default rCommander checks once a day, the first time a few minutes after it starts
-  (*Settings > Updates*: *Check for updates by itself*, *Hours between checks*).
-  *Help -> Check for updates...* checks at once, whatever the setting says.
-- A check downloads one small public file per channel from the release host (GitHub). It sends
-  nothing but the user agent `rCommander/<version>`: no cookie, no installation id, nothing about
-  your system or how you use it. GitHub sees your IP address, the time and the version you run,
-  as with any download; turn *Check for updates by itself* off or name a mirror if you do not
-  want that.
-- **Channels:** *Stable* offers releases only; *Beta* also offers pre-releases and the release
-  that follows them. Nothing older than the version you run is ever offered.
-- **Proxy:** empty uses the system's proxy (Windows Internet options, `HTTPS_PROXY`, `NO_PROXY`),
-  `direct` uses none, or give `http(s)://host:port`. A proxy that asks for a login is not
-  supported; copy the download address and fetch the file yourself.
-- **Mirror:** *Update source* can name an `https://` folder serving the same files. Its updates
-  are checked against rCommander's built-in key all the same.
+> **Terminals, the programs in them and SSH sessions end** when rCommander restarts. The vault is locked again
+> afterwards. AI programs lose their connection for a moment.
 
-## What is checked before anything is installed
+1. The status bar says when a new version is there. To look right away, choose **Help > Check for updates...**.
+2. Open **Settings > Updates**. It shows the version, its date, its size and what is new.
+3. Click **Install and restart**. rCommander starts again with your folders and tabs.
 
-- The update description is signed with rCommander's release key, which is built into the
-  program. An unsigned, re-signed, outdated or replayed description is refused.
-- Every archive is checked for its size and SHA-256 before it is unpacked.
-- The database is copied before the update.
-- The update check and the download prefer the post-quantum key exchange `X25519MLKEM768` when the
-  server offers it, and use a classical one otherwise. Whether an update is genuine does not depend on
-  it: the signature decides that.
-
-## Installed through a package manager
-
-When rCommander came through Homebrew, Scoop, winget, apt or dnf, that package manager updates it.
-rCommander still checks and shows a newer version, but it never installs it itself, reads the
-stable channel only, and *Install updates by themselves* is off: the page names the reason and
-the command instead (for example `scoop update rcommander`), with *Copy command*. See
-[Installation](installation#package-managers).
+If you installed rCommander with a package manager,
+[update it there](#installed-through-a-package-manager).
 
 ## Installing
 
-When an update is there, the status line says so. The *Updates* settings page shows the
-update's size and the download's progress in KiB or MiB, and the day it was released and the
-time of the last check as your system writes dates, in local time. *Install and restart* there
-is one click: if the update is not downloaded yet, it downloads it first (the page shows the
-progress), checks it, closes rCommander, swaps the program files and starts the new version, which
-opens your folders and tabs again. Closing the settings meanwhile does not stop it; a job running
-in the queue holds it back until the queue is empty, and a failed download installs nothing.
-An installation rCommander cannot update itself shows *Download* instead (or, from a package
-manager, the command to copy). The first start after an update says so
-in the status line (*Show what is new after an update*): *What's new* opens the changelog in your
-browser, *Close* puts the line away.
+**Install and restart** downloads the update if needed, checks it, closes rCommander, replaces the program files and
+starts the new version. The page shows the progress. You can close the settings meanwhile.
 
-- **On Windows** the running `rcommander.exe` is moved aside, which Windows allows even while the
-  file is in use; the new files take its place.
-- **On Linux and macOS** the unpacked folder or `rCommander.app` is replaced the same way.
-- **If the new version does not start**, or ends before it has proven itself, the next start puts
-  the old version and the database copy back by itself. The copy is written in full before it takes the
-  database's place, so a full disk loses nothing, and a second start does not take the update back while the
-  first one is still starting.
-
-What runs while rCommander restarts ends with it: terminals and their programs, open SSH sessions.
+- **While a job is in the queue**, the button reads **Install once the queue is empty**.
+- **If the download fails**, nothing is installed.
+- **If the updater gives up**, the status bar shows the reason, and you can install again.
+- **If the new version does not start**, the next start brings back the old version and the copy of your database.
+  Even a full disk loses nothing here. You can start rCommander twice without harm.
+- **If rCommander cannot update this copy**, the page shows **Download** instead and tells you why. Then
+  [update by hand](#updating-by-hand).
 
 ## Installing by itself
 
-*Install updates by themselves*:
+Choose under **Settings > Updates > Install updates automatically**:
 
-- **Off:** you install.
-- **When quitting** (default): a new version is downloaded in the background and installed as
-  rCommander ends; the next start runs it. A download that is not finished when you quit never
-  holds quitting up - the next start downloads again, and the next quit installs. With unsaved
-  changes in the compare window you are asked first.
-- **When idle:** also restarts into it once nothing has happened for *Minutes without input
-  before an idle update* (30): no input, no job in the queue, no terminal or SSH session, no open
-  dialog.
+| Choice | What happens |
+| --- | --- |
+| **Off** | You install |
+| **When quitting** (default) | The update is downloaded in the background and installed when you quit. The next start runs it |
+| **When idle** | The same. rCommander also restarts by itself when it has had nothing to do for a while |
 
-A version whose install failed is never installed by itself again; you can still install it by
-hand.
+**When quitting** never makes you wait. An unfinished download is started again next time. If you quit while jobs are
+still in the queue, the update is not installed this time. If a window has
+unsaved changes, you are asked first.
 
-Only the portable package installs updates by itself. Where rCommander cannot tell how it was
-installed, or a package manager installed it, the setting shows its reason in place of the
-choices and cannot be changed.
+**When idle** waits for **Minutes without input before an idle update**, by default 30. In this time there must be no
+input, no job, no terminal and no SSH session. A dialog, the settings or unsaved changes in a window also
+hold it back.
+
+A version that failed to install is not tried again by itself. You can still install it with the button.
+
+Only the zip or tar.gz package can install updates by itself. For other copies, the setting shows the reason and
+cannot be changed.
+
+## Checking
+
+rCommander checks once a day, for the first time a few minutes after it starts. **Help > Check for updates...** always
+works, even if the automatic check is off. If a check gets no answer, the known offer and its download stay.
+
+**What GitHub learns:** your IP address, the time and your rCommander version, as with any download. rCommander sends
+no cookie and no ID, and nothing about your system. If you do not want this, switch off **Check for updates
+automatically** or use a mirror.
+
+These settings are under **Settings > Updates**. Their ranges are in the
+[settings reference](settings#updates).
+
+| Setting | What it is for |
+| --- | --- |
+| **Hours between checks** | How often rCommander looks |
+| **Channel** | *Stable* offers finished versions. *Beta* also offers previews. You are never offered an older version than yours |
+| **Update source** | A mirror: an `https://` folder with the same files. They are checked just as strictly |
+| **Proxy for updates** | Empty uses the system's proxy, `direct` uses none. Or enter `http://host:port` or `https://host:port` |
+
+A proxy that asks for a login does not work. Use **Copy download address** on the page and fetch the file yourself.
+
+## What is checked before anything is installed
+
+- **The description of the update** must be signed with rCommander's release key, which is built into the program. A
+  description that is unsigned, signed by someone else, outdated or replayed is refused.
+- **The package** must have the right size and SHA-256 checksum before it is unpacked.
+- **Your database** is copied first.
+
+The connection uses the post-quantum key exchange `X25519MLKEM768` if the server offers it. Whether an update is
+genuine depends on the signature alone.
+
+## Installed through a package manager
+
+Homebrew, Scoop, winget, apt and dnf update rCommander themselves. rCommander still tells you about a new stable
+version, but it does not install it. **Settings > Updates** shows the command, for example
+`scoop update rcommander`, and **Copy command** copies it. All commands are under
+[Package managers](installation#package-managers).
 
 ## Afterwards
 
-After a proven update only the newest database copy stays, and after *Days to keep the database
-copy after an update* (14) it goes too; 0 keeps it forever. Files of the previous version that
-Windows still holds (for example by an `rcommander mcp` an MCP client started) are removed once
-they are free.
+The first start after an update says so in the status bar. **What's new** opens the list of changes in your browser,
+and **Close** hides the line. **Show what is new after an update** switches this off.
 
-## Assistants (MCP)
-
-An assistant can ask which version runs and whether an update is there (`update_status`,
-`update_check`). Downloading and installing an update is always your decision in the window; no
-MCP tool can do it, and the update settings cannot be changed over MCP.
+rCommander keeps the newest copy of the database for 14 days. You can change this with **Days to keep the database copy
+after an update**; 0 keeps it forever. Old program files that Windows still uses are deleted later.
 
 ## Updating by hand
 
-Download the archive for your system from [GitHub Releases](https://github.com/degoya/rCommander/releases),
-check it against `SHA256SUMS`, close rCommander and replace the program folder. On Windows, also
-close an MCP client that started `rcommander mcp` without a window running: that process runs the
-same file until its client ends.
+> **In a [portable copy](installation#portable-mode), keep the folder `data` and the file
+> `rcommander.portable`.** Your settings and connections are in there.
+
+1. Download the archive for your system from
+   [GitHub Releases](https://github.com/degoya/rCommander/releases).
+2. Compare its checksum with the one in the file `SHA256SUMS`.
+3. Close rCommander. On Windows, also close an AI program that started `rcommander mcp`, because it uses the same
+   file.
+4. Replace the program files with the new ones.
+
+## Taking an update back by hand
+
+An update that fails takes itself back. You need this section only when rCommander says that the
+previous version could not be put back completely, or that its database was not put back. What is
+needed is then still on your disk:
+
+| What | Where |
+| --- | --- |
+| The previous program files | The folder `.previous` in the program folder; or the package of the old version from [GitHub Releases](https://github.com/degoya/rCommander/releases) |
+| The database as it was before the update | `update/pre-update/rcommander-<version>-<time>.db` in the [data folder](database) |
+
+1. Close rCommander, and any MCP client that started `rcommander mcp`.
+2. If the message says that the previous version is back, go on with step 3. Else move everything in
+   `.previous` back into the program folder, over the files there, or unpack the old package over it.
+3. In the data folder, move `rcommander.db`, and `rcommander.db-wal` and `rcommander.db-shm` if they
+   are there, to another folder. Copy the file from `update/pre-update` into the data folder and
+   name it `rcommander.db`. What you changed since the update is not in it.
+4. Delete `update/journal.json` in the data folder, so that the next start does not act on it.
+5. Start rCommander.
+
+If `rcommander.db` is missing before you begin, look into `update/replaced-database`: the database
+as the new version left it lies there when rCommander had already set it aside.
+
+## Assistants (MCP)
+
+An AI assistant can ask which version runs and whether there is a new one. Only you can download or install an update
+or change these settings.

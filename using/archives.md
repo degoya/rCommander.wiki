@@ -1,180 +1,250 @@
 # Archives
 
-> **Pre-alpha.** Browsing, testing, unpacking, packing and adding to or deleting from zip, 7z and
-> tar archives are in the current build. rar is not read.
+An archive is one file that holds many others, such as a `.zip`. rCommander opens archives like folders, unpacks them
+and makes new ones. It works with zip, 7z and tar, and through a bundled plugin with cpio, a Unix format. It can also read [RAR
+archives](#rar-archives) if you have a program for them.
 
-## Formats
+## The usual tasks
 
-| Format | Read | Pack | Notes |
-| --- | --- | --- | --- |
-| zip | yes | yes, add, delete | Including zip64. Names without the UTF-8 flag are read as code page 437 (the DOS default) unless another code page is set. |
-| 7z | yes | yes, add, delete | Solid or not. Solid archives are read as a stream: a large entry is never unpacked into memory, and unpacking many entries reads each block once, in the archive's order. |
-| tar | yes | yes; add, delete plain tar only | Plain, or compressed with gzip (`.tar.gz`, `.tgz`), xz, bzip2 or zstd. A compressed tar is not changed: unpack it and pack it anew. |
-| cpio | yes | yes, add, delete | Through the bundled plugin *cpio archives*, the newc format only. No compression, so the level has no effect. Files must be smaller than 4 GiB. An initial RAM disk with a second part behind the first opens but cannot be changed. |
-| `.gz`, `.xz`, `.bz2`, `.zst` | yes | no | A single compressed file shows as an archive with one entry. |
-| rar | yes, through an installed UnRAR | no | Read through an UnRAR program you install (see [RAR archives](#rar-archives)); rCommander includes no RAR decoder, because the available ones are under a licence GPL-3.0 does not allow. rar is never written. |
-
-### RAR archives
-
-rCommander reads RAR archives through an UnRAR program you install: on Windows WinRAR's
-`UnRAR.exe` (found by itself in `Program Files\WinRAR`), on Linux and macOS the `unrar` package
-(found on the `PATH`, on macOS also in `/opt/homebrew/bin` and `/usr/local/bin`). To use another
-copy, choose it under **Settings > Programs > Programs > UnRAR program**; the line below the field names the
-program found.
-
-With a program, Enter (or Ctrl+PgDn) opens a `.rar` like a folder, a multi-part set from its first
-part too. Browse its folders, view files with F3 or Quick View, copy them out with F5 and unpack
-with Alt+F9. RAR archives are read-only: adding to them, deleting from them and packing into them
-is refused. An archive with encrypted names or encrypted files cannot be read here; open it in
-WinRAR. A RAR archive on a server or inside another archive is not opened; copy it to your
-computer first.
-
-Without an UnRAR program, Enter opens a `.rar` with the program your system has for it, and the
-status line names the setting once per session. The file search does not look inside RAR
-archives.
+| What you want | How |
+| --- | --- |
+| Look into an archive | Put the cursor on it and press **Enter** |
+| Take single files out | Open the archive, select the files and press **F5** |
+| Unpack all of it | **Alt+F9** |
+| Pack files into a new archive | Select them and press **Alt+F5** |
+| Add files to an archive | Open it in the other panel and press **F5** on the files |
+| Check that an archive is undamaged | **Alt+Shift+F9** |
 
 ## Archives in the panel
 
-- **Enter on a zip, 7z or tar file** opens it in the panel like a folder.
-  Enter goes by the file name, so `.docx` or `.jar` files still open in their program; Settings,
-  page *Folders*, tab *Selection and mouse*, *Enter opens archives* turns this off. **Ctrl+PgDn** opens any file whose
-  content is an archive, whatever its name.
-- The path bar runs on through the archive (`C:\data\backup.zip` › `docs`), the size column shows
-  the packed size, and `..` at the archive's root returns to the folder, with the cursor on the
-  archive file. A typed path through an archive file (`C:\data\backup.zip\docs`) opens it there.
-- **F5 out of an archive** copies entries into the other panel through the background queue,
-  folders with everything below them; a file that is there already is asked about in the usual
-  conflict dialog, where *Skip all* keeps every existing file.
-- **An archive changes only by adding and deleting** - see [Changing an archive](#changing-an-archive).
-  Renaming, a new folder or editing inside an archive is refused with *Archives are changed only
-  by adding to them (F5) and deleting from them (F8); unpack an archive to change it otherwise.*
-- **F3** shows an entry in the viewer; **F4** and **Enter on a file** inside hand your editor or
-  your system a read-only copy of it (in a temporary folder, removed when rCommander ends).
-- A tab inside an archive comes back after a restart. If the archive file is gone by then, the
-  tab opens the folder that held it and the status line says so.
-- Encrypted entries are marked *[encrypted]*, names that would leave the archive *[unsafe path]*.
-- **Names Windows cannot store** are cleaned on Windows, as 7-Zip does: a name with one of the
-  characters `< > : " | ? *` or a control character, a device name such as `CON`, `NUL`, `COM1`
-  or `LPT1` (with or without an extension), or a dot or space at the end. Each such character
-  becomes `_` (`a:b.txt` becomes `a_b.txt`, `notes.` becomes `notes_`), and a device name gets a
-  `_` in front (`con.txt` becomes `_con.txt`). The panel shows the cleaned name, F5 and unpacking
-  write the file under it, and an assistant's `archives_list` lists it so; the archive itself is
-  not changed. On Linux and macOS the names stay as the archive stores them.
+![The left panel shows the inside of a tar archive, its name in square brackets in the path bar, and a column for the packed size](images/screenshots/archive-in-panel.png)
 
-## Changing an archive
+1. Move the cursor to the archive and press **Enter**. The panel shows what is in it.
+2. Go through its folders as usual.
+3. To copy something out, select it and press **F5**. It goes to the folder in the other panel. If a file of that name
+   is already there, rCommander asks. *Skip all* keeps every existing file.
+4. To leave, press Enter on `..` at the top. The cursor is then on the archive.
 
-Files go into a zip, 7z or plain tar archive with F5 and come out of it
-with F8:
+**F3** shows a file in the viewer. **F4** and **Enter** open a **read-only copy** in your editor or in the program for
+that kind of file. The copy is deleted when rCommander quits.
 
-- **Adding:** open the archive in one panel (at its root or in a folder inside it) and press
-  **F5** on files or folders in the other. The *Add to archive* dialog opens: the archive's
-  format is fixed, the target is the folder the archive panel shows, and level, solid, *Include
-  subfolders* and *Keep folder paths* are as for packing. **F6** opens it with *Delete the packed
-  files (move to archive)* ticked. A name the archive has already asks *Overwrite*, *Skip* or
-  *Cancel*. Only the entry of exactly that name is replaced; one that differs in upper and lower
-  case stays.
-- **Deleting:** **F8** or **Delete** (Shift too) inside an archive asks *Permanently delete N entries
-  from <archive>?* - there is no recycle bin inside an archive.
-  If the archive changed after you chose the entries, nothing is deleted; choose them again.
+- The column *Packed* shows how much room a file takes in the archive.
+- You can type a path into an archive, such as `C:\data\backup.zip\docs`.
+- **After a restart** the tab shows the archive again. If the archive is gone, you see the folder it was in.
+- *[encrypted]* behind a name means that you need a password. Only [unpacking](#unpacking) with Alt+F9 asks for it.
+  Opening such a file or copying it out with F5 fails.
+- *[unsafe path]* marks a name that would [lead out of the target folder](#safety).
 
-**The old archive is never changed in place.** The job runs in the background queue: it writes
-the new archive beside the old one, reads it back, and only then puts it in the old one's place.
-The changed archive keeps the old one's rights, and an archive reached through a link is changed
-where it lies. A cancel, an error or a crash leaves the old archive exactly as it was; at most an unfinished
-`.rcpart` file stays beside it, and the next change of the same archive removes it. Entries that stay are copied as they are - a zip entry without
-unpacking it, a 7z block without decoding it unless an entry is deleted from it - so their
-checksums and dates stay. *Check a changed archive* (Settings, page *Folders*, tab *Advanced*, on) is the read
-back; off, a large archive is not read a second time.
+**Enter goes by the file name.** A `.docx` or `.jar` is an archive inside, but it opens in its program. **Ctrl+PgDn**
+opens any archive in the panel, whatever its name is. It also opens one on a server. To open every archive in its
+program with Enter, turn off *Enter opens archives* under **Settings > Folders > Selection and mouse**.
 
-It is refused, and the archive left alone, when:
-
-- the archive is a compressed tar, a single compressed file (`.gz`, `.xz`, ...) or a
-  self-extracting archive;
-- it holds encrypted entries (rCommander never asks for a password to write);
-- it lies inside another archive or on a server - only an archive on a local drive (including
-  WSL and network shares) is changed;
-- the archive file is read-only, or the drive has no room for the new archive beside the old;
-- something else changed the archive meanwhile, or another program holds it open so it cannot be
-  replaced.
-
-## Testing an archive
-
-**Alt+Shift+F9** tests the archive under the cursor (or the selected ones) in the background: every
-entry is read to its end and checked. The status line then shows how many entries are fine,
-damaged (with the first names) or encrypted and therefore not tested.
+An archive inside another archive does not open. Copy it out first.
 
 ## Unpacking
 
-**Alt+F9** (also **Alt+F6**) unpacks the selected archives in the *Unpack files* dialog:
+1. Move the cursor to an archive, or select several, and press **Alt+F9** or **Alt+F6**.
+2. Check the target. It is the folder in the other panel, and you can change it.
+3. Click **Unpack**.
 
-- the target folder (the other panel's folder by default),
-- *Files to unpack*, a mask such as `*.txt`,
-- *Unpack each archive into a folder of its own*,
-- *Keep folder paths* stored in the archive, or unpack every file into one folder,
-- *Existing files*: *Ask*, *Skip*, *Overwrite*, *Overwrite older*, *Rename the new file*.
+You can also set:
 
-The job runs in the background queue like a copy, with progress, pause and cancel. Each file is
-written under a temporary `.rcpart` name and takes its real name only when it is complete, so a
-cancel or a damaged entry leaves no half file and never destroys a file it would have
-overwritten. The same holds when you copy out of an opened archive with F5.
+- **Files to unpack:** only some files, for example `*.txt`.
+- **Unpack each archive into a folder of its own.**
+- **Keep folder paths:** turn it off to put all files into one folder.
+- **Existing files:** *Ask*, *Skip*, *Overwrite*, *Overwrite older* or *Rename the new file*.
 
-**The download mark stays** (Windows). An archive you downloaded carries the mark a browser
-gives a download (the *Mark of the Web*, Windows' `Zone.Identifier`). Every file unpacked from
-it - with Alt+F9, with F5 out of the opened archive, or by Enter on a file inside - gets the same
-mark, at least the Internet zone, so SmartScreen still asks before a program out of it runs and
-Office opens its documents in Protected View, as with the archive itself. An archive inside an
-archive passes on the outer one's mark; an archive on a server marks its files as coming from
-the Internet. A drive that cannot hold the mark (FAT, exFAT) gets the files without it; the job
-then lists one note, *Copied, but without the mark that it came from the internet*, and still
-finishes.
+You can pause or cancel the job like a copy. A file gets its real name only when it is complete; until then it ends in
+`.rcpart`. If you cancel, or part of the archive is damaged, no half files are left. An existing file is not lost
+either. This also holds for F5.
 
-**Encrypted archives** (zip with ZipCrypto or AES, 7z) ask for their password. The password is
-used for that archive and job only and is never stored; a wrong one asks again, and *Cancel*
-skips the encrypted files.
+**Encrypted archives** (zip and 7z) ask for the password. It is used for this archive only and is not stored. If it is
+wrong, you are asked again. *Cancel* skips the encrypted files.
+
+**Downloaded archives stay marked** (Windows). Windows marks files from the Internet and warns you before it starts
+them. Everything you take out of such an archive gets the same mark, also with F5 or Enter. Files from an archive on a
+server are marked too. A drive with FAT or exFAT cannot hold the mark; the job then [tells
+you](panels-details#large-files-and-download-marks).
 
 ## Packing
 
-**Alt+F5** packs the selection in the *Pack files* dialog; **Alt+Shift+F5** opens it with *Delete
-the packed files (move to archive)* already ticked.
+1. Select the files and folders and press **Alt+F5**.
+2. Check the name of the archive. It goes into the folder in the other panel.
+3. Choose the *Format*: zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst. A [plugin](plugins#packer-plugins) can add
+   more, such as cpio.
+4. Click **Pack**. If the archive already exists, rCommander asks before it replaces it.
 
-- **Format:** zip, 7z, tar, tar.gz, tar.xz, tar.bz2 or tar.zst, and those of installed
-  [packer plugins](plugins#packer-plugins) that can write.
-- **Level** 0 (store) to 9 (smallest); shown only for a format where it changes something. For tar.zst, 0 stores and 1 to 9 all use zstd's fastest
-  level.
-- **Options:** *Include subfolders*, *Keep folder paths*, *Each entry into an archive of its own*,
-  *Solid archive (7z)*, *Store links as links (tar, zip)* - otherwise a link is packed as the file
-  it points to.
-- An existing archive is replaced only after you confirm it.
-- The archive is written under a temporary name and gets its real name only when it is complete,
-  so a cancel or an error never leaves a broken archive under the name you chose.
-- **Delete the packed files** deletes the sources only after the archive is complete, and asks
-  first. A file that changed while it was being packed stays where it is and is listed as an error.
-  An FTP server that lists times without seconds hides one case: a change within the same minute (or,
-  for older files, the same day) that leaves the size as it was is not noticed.
+**Level** goes from 0 (only store, fast) to 9 (smallest). You can also choose:
+
+- *Include subfolders* and *Keep folder paths*. Both are on at first.
+- *Each entry into an archive of its own*. Two entries of the same name, for example from a search, are refused.
+- *Solid archive (7z)*: packs all files as one block. This makes the archive smaller and is on at first.
+- *Store links as links (tar, zip)*. If it is off, a link is packed as the file it points to.
+
+> **Delete the packed files (move to archive)** deletes the originals once the archive is complete. rCommander asks
+> first. **Alt+Shift+F5** opens the dialog with this already ticked.
+
+A file that changed while it was being packed is not deleted. It is listed as an error. One case stays hidden: an FTP server
+that lists times without seconds, and a change within the same minute that keeps the size. For older files, some servers
+list only the day.
+
+If you cancel or something
+goes wrong, no broken archive is left under the name you chose. If something else makes or changes an archive of that
+name meanwhile, that one stays, and the packing ends with an error.
+
+## Changing an archive
+
+You can add files to an archive and delete files from it. This works with zip, 7z, plain tar and cpio. For anything
+else, such as renaming, editing or a new folder, unpack it first.
+
+### Add files
+
+If the archive already has a file of that name, you choose *Overwrite*, *Skip* or *Cancel*.
+
+> **Upper and lower case do not matter here:** *Overwrite* for `readme.txt` also replaces a `README.TXT`. If the archive
+> holds both, only the one with exactly the same name is replaced.
+
+1. Open the archive in one panel and go to the folder you want, if any.
+2. In the other panel, select the files and press **F5**. The dialog *Add to archive* opens.
+3. Click **Add**.
+
+**F6** adds the files and then deletes the originals. rCommander asks first. The options are those of
+[Packing](#packing).
+
+### Delete files
+
+> **There is no recycle bin inside an archive.** What you delete there is gone for good.
+
+Open the archive, select the entries and press **F8** or **Del**. rCommander asks first. If something
+else changes the archive after you confirm, nothing is deleted. Choose the entries again.
+
+### Your archive is safe meanwhile
+
+rCommander writes a new archive beside the old one, reads it back, and only then replaces the old one. After an error,
+a cancel or a crash the old archive is as it was. A leftover `.rcpart` file is removed at the next change. Several jobs
+that change one archive run one after the other.
+
+With a format from a plugin, such as cpio, some old entries cannot be compared, for example links. The job then says how
+many. The archive was changed all the same.
+
+The entries that stay keep their dates. On Linux and macOS the archive keeps its rights; on Windows it gets those of
+its folder. An archive you reach through a link is changed where it lies.
+
+With a large archive you can save the second reading: turn off *Check a changed archive* under **Settings > Folders >
+Advanced**.
+
+### When an archive cannot be changed
+
+- It is a compressed tar such as `.tar.gz`, a single compressed file such as `.gz`, or an archive that unpacks itself.
+  Unpack it and pack it anew.
+- It holds encrypted entries.
+- It is a RAR archive.
+- It is on a server or inside another archive. Local drives, WSL folders and network drives are fine.
+- The file is read-only, or another program has it open.
+- Something else changed it meanwhile.
+- The drive has no room for the new archive beside the old one.
+
+## Testing an archive
+
+Press **Alt+Shift+F9** on an archive, or select several first. rCommander reads every file in it and checks it. The
+status line then shows how many are OK, how many are damaged, with the first names, and how many are encrypted.
+**Encrypted files are not tested.**
+
+## RAR archives
+
+rCommander can read RAR archives, but not make or change them. It uses the program UnRAR, which you install yourself:
+
+- **Windows:** install WinRAR.
+- **Linux and macOS:** install the package `unrar`.
+
+rCommander looks in `Program Files\WinRAR` and in the folders of your `PATH`. On Linux and macOS it also looks in
+`/opt/homebrew/bin` and `/usr/local/bin`. For a program somewhere else, enter it at *UnRAR program* under **Settings >
+Programs > Programs**. The line below the field shows which one was found.
+
+A `.rar` then opens with **Enter** like a folder. You can view files, copy them out with F5 and unpack with Alt+F9.
+Open a set of several parts by its first part.
+
+These do not work:
+
+- **Encrypted RAR archives.** Open them in WinRAR.
+- **RAR archives on a server or inside another archive.** Copy them to your computer first.
+- **Searching:** *Find files* does not look into RAR archives.
+
+Without UnRAR, Enter opens a `.rar` in the program your system has for it. The status line reminds you of the setting
+once until you restart.
+
+## Formats
+
+| Format | Open and unpack | Pack | Add and delete |
+| --- | --- | --- | --- |
+| zip, also over 4 GiB (zip64) | yes | yes | yes |
+| 7z | yes | yes | yes |
+| tar | yes | yes | yes |
+| tar with gzip, xz, bzip2 or zstd (`.tar.gz`, `.tgz` and so on) | yes | yes | no |
+| cpio | yes | yes | yes |
+| `.gz`, `.xz`, `.bz2`, `.zst`: a single compressed file | yes, as an archive with one entry | no | no |
+| rar | with UnRAR | no | no |
+
+- **zip:** very old archives do not say how their names are written. rCommander then reads the names as DOS text (code
+  page 437).
+- **tar.zst:** level 0 stores the files. The levels 1 to 9 all give the same result, the fastest.
+- **Formats from plugins**, such as cpio: files inside such an archive cannot go straight into another one of the same
+  format. Unpack them first.
+- **cpio:** only the *newc* format, which Linux uses. It does not compress, so the dialog offers no level. A file in
+  it must be smaller than 4 GiB. An initial RAM disk with a second part behind the first opens but cannot be changed.
 
 ## Safety
 
-- **Names that would leave the target** (`..`, absolute paths, drive letters such as `C:\`, UNC
-  paths) are marked in the panel and never unpacked; the job lists them as skipped. On Windows a
-  name Windows cannot store is unpacked under a cleaned name instead (see
-  [Archives in the panel](#archives-in-the-panel)), so a `C:` or `:` inside a name can never
-  turn into a drive or an alternate data stream of another file; a name that is still not
-  usable - longer than 255 bytes, or with a character that turns the reading direction - is
-  skipped as well.
-- **Links** stored in an archive are shown but never followed or created, and a link already in
-  the target folder is never written through. Set-user-id bits are dropped.
-- **Archive bombs** are stopped: an archive with more than a million entries, more than 64 GiB
-  unpacked, or an entry that unpacks to more than 500 times its packed size (above 256 MiB) is
-  refused with an error instead of filling memory or the disk.
-- **Free space** is checked first: an unpacking whose files would not fit on the target drive
-  fails at once, before anything is written, and the error says how much it needs and how much
-  is free.
-- **Decoder memory** is limited too: an xz or 7z archive whose compression needs more working
-  memory than Settings, page *Folders*, tab *Advanced*, *Archive decoder memory (MiB)* allows (256 by default,
-  16 to 4096) is refused before it is unpacked - even a tiny file could otherwise ask for
-  gigabytes.
-- A damaged archive answers with an error.
-- An AI assistant can list, test, unpack and pack archives over MCP, and add to and delete from
-  them (`archives_add`, `archives_delete`); deleting from an archive, overwriting and deleting
-  the packed files need your confirmation, an encrypted archive is refused (it has no way to give a
-  password), and key or credential files are never packed. See [MCP server](mcp).
+Archives from strangers can be made to do harm. rCommander stops this:
+
+- **Names that lead out of the target folder**, such as `..\file`, `C:\file` or `\\server\share`, are not unpacked with
+  Alt+F9. The job lists them as skipped. F5 out of the opened archive copies such a file without the dangerous part of
+  its name, so it stays in the target folder.
+- **Links** in an archive are shown but not created. rCommander also does not write through a link that is already in
+  the target folder.
+- **Archive bombs**, small files that unpack to a huge size, are refused. The [limits](#limits) are below.
+- **Free space** is checked before unpacking with Alt+F9. If the files do not fit, nothing is written.
+  A server does not always tell how much is free.
+- **Special rights** (set-user-id on Linux and macOS) are not taken over.
+
+An AI assistant can work with archives if you allow it, but not open encrypted ones. Deleting and overwriting need
+your confirmation; see [MCP server](mcp).
+
+### Limits
+
+| What | Limit |
+| --- | --- |
+| Entries in an archive | 1 million |
+| Unpacked size of an archive | 64 GiB |
+| Unpacked size of one entry | 500 times its packed size; checked from 256 MiB |
+| Parts of a path in an archive | 2,048 |
+| One name with its path, or the target of a link | 64 KiB |
+| All names together | 256 MiB |
+| Header data of one entry in a tar | 16 MiB |
+| Working memory for unpacking xz and 7z | 256 MiB |
+
+A folder counts as an entry even if the archive names it only in the paths of its files. An archive beyond a limit is
+refused with an error. You can change only the last limit: *Archive decoder memory (MiB)* under **Settings > Folders >
+Advanced**. Raise it only for an archive you trust.
+
+### Names Windows cannot store
+
+On Windows, some names in an archive are not allowed. rCommander shows and unpacks them under a similar name. The
+archive itself does not change.
+
+| In the archive | Becomes |
+| --- | --- |
+| One of `< > : " ? *`, a vertical bar or a control character | `_` in its place: `a:b.txt` becomes `a_b.txt` |
+| A dot or space at the end | `_` in its place: `notes.` becomes `notes_` |
+| A device name such as `CON`, `NUL`, `COM1` or `LPT1`, also with an extension | `_` in front: `con.txt` becomes `_con.txt` |
+
+On Linux and macOS the panel shows such names unchanged, but **files with such names are not unpacked**. The job lists
+them as skipped. On every system the same happens to names that are longer than 255 characters (on Linux and
+macOS 255 bytes) or that hold a character which turns the reading direction.
+
+## Related pages
+
+- [Panels](panels): copying, selecting and the queue
+- [Find files](tools#find-files): search inside archives
+- [Packer plugins](plugins#packer-plugins): more formats
+- [Settings](settings#folders)

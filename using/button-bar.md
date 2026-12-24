@@ -1,158 +1,152 @@
 # Button bar
 
-The button bar sits under the menu bar: one click starts a program with
-the files of the panel, runs one of rCommander's commands or one of your own commands, or opens a
-sub-bar of further buttons as a menu. A second, vertical bar can stand between the two panels.
-rCommander starts with the bar *Default*: Reread, Brief and Full view, Invert selection, Pack,
-Unpack, Find files, Quick View, Multi-rename, Synchronize folders and the terminal.
+The button bar is the row of icons under the menu bar. One click starts a program with your selected files, runs a
+command, or opens a menu with more buttons. You can change every button. A second, vertical bar can stand between the two
+panels.
 
 ![The button bar under the menu bar as a row of icons, the keyboard on the first one: Reread, Brief and Full view, Invert selection, Pack, Unpack, Find files, Quick View, Multi-rename, Synchronize folders and the terminal](images/screenshots/button-bar.png)
 
+rCommander starts with the bar *Default* that you see here.
+
+## Add a button
+
+The quickest way is to drag a program or a file onto the bar and hold **Shift** while you drop it. It becomes a button
+that starts it.
+
+To set up a button yourself:
+
+1. Right-click the button after which the new one should stand, and choose **Insert button...**.
+2. Enter what it runs: a program with its parameters, or the name of a command.
+3. Choose a symbol with **Choose symbol...** and enter a *Tooltip*.
+4. Click **Save**.
+
 ## Using the buttons
 
-- **A click** runs the button for the active panel. A button with `▾` opens its sub-bar as a menu
-  under it; a click on a row of the menu runs that button, a click beside the menu closes it.
-- **Icons and tooltips**: each button shows an icon at the size Settings >
-  *Appearance* > *Bars* gives (see [Size and look](#size-and-look)) - its own symbol (a file, or one of rCommander's
-  [own symbols](#choosing-a-symbol)), else a user command's symbol, else for rCommander's
-  commands the matching icon (Reread, Brief, Full, Pack, Unpack, Find files, Quick View and
-  others), else on Windows the program's own icon. Only a button with no icon at all shows its
-  name as text. The tooltip always names the button; what does not fit the bar's width waits
-  behind **»**.
-- **A right click** on a button, or on the bar beside the buttons, opens the
-  [bar's menu](#the-bars-menu).
-- **The keyboard**: **Alt+Shift+F11** puts the keyboard into the button bar, **Alt+Shift+F12**
-  into the vertical one. The arrows along the bar move between the buttons, **Home** and **End**
-  go to the first and the last, **Enter** runs the button, the arrow across the bar (Down, or
-  Right in the vertical bar) or **Space** opens its sub-bar, **Shift+F10** or the context-menu
-  key the bar's menu for the button, **Escape** goes back to the panel. In a menu Up and Down choose, Enter or Right run or open, Left and
-  Escape go back.
+- **Click** a button to run it for the active panel. Point at it to see its name.
+- **▾** on a button means that it opens a sub-bar, a menu with more buttons. Click beside the menu to close it.
+- **»** at the end of the bar holds the buttons that do not fit.
+
+**With the keyboard**, press **Alt+Shift+F11** for the button bar or **Alt+Shift+F12** for the vertical one:
+
+| Key | What it does |
+| --- | --- |
+| Arrows along the bar, **Home**, **End** | Choose a button |
+| **Enter** | Run it |
+| **Space**, or **Down** (**Right** in the vertical bar) | Open its sub-bar, or run it |
+| **Shift+F10** or the Menu key | Open [the bar's menu](#the-bars-menu) |
+| **Escape**, **Tab** | Back to the panel |
+
+In a sub-bar, **Up** and **Down** choose and **Enter** or **Right** runs or opens. **Left** or **Escape** goes back.
 
 ## The bar's menu
 
-A right click on a button, Shift+F10 or the context-menu key while the bar has the keyboard opens
-the bar's menu - the same kind of menu as the file list's:
+Right-click a button or the bar beside the buttons:
 
 | Entry | What it does |
 | --- | --- |
-| *Change...* | Opens the button in the button bars window (only on a button). |
-| *Delete* | Takes the button out of the bar (only on a button). |
-| *Insert button...* | Adds a new button after this one in the button bars window (only on a button). |
-| *Edit bar...* | Opens the bar in the button bars window. |
-| *Symbol size* | 16, 24, 32 or 48 pixels, the size in force checked; *Other...* opens Settings > *Appearance* > *Bars*, where any size from 16 to 48 can be typed. |
-| *Flat buttons* | Switches the flat look on and off for both bars (checked while on). |
-| *Hide button bar*, *Hide vertical button bar* | Hides the bar; the *View* menu brings it back. |
+| *Change...* | Edit this button |
+| *Delete* | Remove this button from the bar, **without a question** |
+| *Insert button...* | Add a button after this one |
+| *Edit bar...* | Edit the whole bar |
+| *Symbol size* | 16, 24, 32 or 48 pixels. *Other...* opens the settings for any size from 16 to 48 |
+| *Flat buttons* | Buttons without a frame, for both bars |
+| *Hide button bar*, *Hide vertical button bar* | Hide the bar. The **View** menu brings it back |
 
-A right click beside the buttons, or on a separator, offers the entries from *Edit bar...* on.
-In the menu Up and Down choose (round the ends), Home and End go to the first and the last, a
-letter goes to the entry it starts, Enter or Space take it; Right opens *Symbol size*, Left and
-Escape go back from it, Escape closes the menu.
+The first three entries appear only on a button. The arrow keys, **Home**, **End**, letters, **Enter**, **Space** and
+**Escape** work as in every menu.
 
 ## Dropping files on a button
 
-Drop files from a panel or from the Explorer on a button that starts a program, and the program
-gets them after its own parameters, one argument each. Only local
-files go: an entry on a server or inside an archive is left out, and the status line says so. A
-button that runs rCommander's commands takes no files.
+Drop files from a panel or from the Explorer on a button that starts a program. The program gets them after its own
+parameters, each file as one parameter. Files on a server or in an archive are left out, and the status line says so. A button for one of
+rCommander's commands takes no files.
 
-Hold **Shift** while you drop a file on a bar, and it becomes a new button that starts that file,
-after the button you dropped it on, or at the bar's end.
+With **Shift**, the file becomes a new button instead. It goes after the button you drop it on, or to the end of the bar.
+If you drop several files, only the first one counts.
 
 ## Changing the bars
 
-*Configuration > Button bar...*, the command palette's *Button bars* and a button's *Change...*
-open the button bars window:
+**Configuration > Button bar...** opens the window for all bars. *Change...* in the bar's menu and *Button bars* in the
+command palette lead there too.
 
-- **Bar**: which bar to edit, with *New*, *Delete bar* and *Import .bar...*. A bar that another
-  bar opens as its sub-bar is not deleted; change that button first.
-- **Name** of the bar, and its **items** in a list: *Add button*, *Add separator*, *Remove*, and
-  **Ctrl+Up** and **Ctrl+Down** move the item at the cursor.
-- **The form of a button**: whether it runs a command or opens a sub-bar. A command is what a
-  user command holds - a program with parameters such as `%P%N` or `%S`
-  (*Browse...* chooses one), its start folder, its window and *Run as administrator*; or
-  rCommander's commands by name, such as `cm_SrcFull` or `view_brief`; or one of your own
-  commands `em_...`. A sub-bar is another of your bars.
-- **Symbol**: a `.png` or `.ico` file, on Windows also an `.exe` or `.dll` with the number of the
-  icon in it, or one of rCommander's own symbols chosen with *Choose symbol...* (see below);
-  without one, a user command's button shows the symbol the user command has, a button of
-  rCommander's commands its icon, and a program's button the program's own icon on Windows.
-- **Tooltip**: what the pointer shows, and the button's text when it has no icon at all. A user
-  command's button without one takes the user command's tooltip.
-- **Use as button bar** and **Use as vertical bar** show the bar there; **Save** keeps the
-  changes.
+1. Choose the *Bar* at the top, or make one with **New**.
+2. Use **Add button**, **Add separator** and **Remove**. **Ctrl+Up** and **Ctrl+Down** move an item.
+3. Click an item and fill in its form.
+4. Click **Save**.
 
-Sub-bars nest at most four levels deep, and none may open a bar above it; rCommander keeps up to
-64 bars of 128 buttons each.
+A button does one of two things:
+
+- **Runs a command.** The fields are those of a [user command](commands#user-commands): a program with its parameters
+  ([how it starts](commands#how-a-program-starts)), one of rCommander's commands such as `view_brief` or `cm_SrcFull`, or your own `em_...` command.
+- **Opens a sub-bar.** Choose another of your bars.
+
+The *Tooltip* is shown when you point at the button. If it is empty, a button for a user command shows that command's
+tooltip.
+
+If the window is already open, *Insert button...* keeps the changes you have not saved. For another bar, save first.
+If you close the window or choose another bar with unsaved changes, rCommander [asks first](commands#unsaved-changes).
+
+**Use as button bar** and **Use as vertical bar** choose where a bar is shown.
+
+**Delete bar** does not delete a bar that another bar opens. Change that button first. Sub-bars can be four levels deep,
+and none may open a bar above it. rCommander keeps up to 64 bars with 128 buttons each.
+
+### The symbol of a button
+
+rCommander shows the first of these that exists:
+
+1. the symbol you chose: one of rCommander's own, or a `.png` or `.ico` file. On Windows it can also be an `.exe` or
+   `.dll` with the number of the icon
+2. the symbol of the user command that the button runs
+3. the matching icon of rCommander's command
+4. on Windows, the icon of the program
+5. the tooltip or name as text
 
 ### Choosing a symbol
 
-rCommander brings its own collection of symbols for buttons and user commands: 467 symbols in nine
-categories (files and folders, editing, tools, network and servers, development, media, system,
-arrows, status), drawn in the colour of the theme's text in light and dark alike. **Choose
-symbol...** beside *Browse...* - in this window and in the form of a [user
-command](commands#user-commands) - opens them in place of the form:
+**Choose symbol...** offers 467 symbols in nine groups, in the text colour of your theme. You find it here and in the form
+of a [user command](commands#user-commands).
 
-- **Search** by a symbol's name or an English word for it (*folder*, *trash*, *terminal*,
-  *upload*); the grid narrows as you type.
-- **Categories** on the left: *Recently used* (the symbols your user commands and buttons use
-  already), *All symbols*, then the nine categories.
-- **The grid** shows the symbols at the size of your bars; a click puts the cursor on one, a
-  double click takes it. Below, the symbol at the cursor shows large, as the button will show it,
-  with its name and the button's tooltip.
-- **The keyboard**: it starts in the search; **Tab** moves between search, categories, grid, *OK*
-  and *Cancel*; the arrows move in the grid (Up and Down from the search too) and choose the
-  category in the list; **Home**, **End**, **PageUp** and **PageDown** move in the grid; **Enter**
-  takes the symbol at the cursor; **Escape** goes back to the form unchanged.
+- Type a name or an English word, such as *folder*, *trash* or *upload*. Or choose a group on the left. *Recently used*
+  shows the symbols that you already use.
+- Click a symbol to see it large, with its name. Click **OK** or double-click to take it.
+- With the keyboard, the arrows, **Home**, **End**, **Page Up** and **Page Down** move in the grid. **Tab** goes to the
+  groups and buttons. **Enter** takes the symbol, and **Escape** goes back without a change.
 
-*OK* puts the symbol into the form; it is kept by its name, so it stays the same symbol in later
-versions. Should a later version no longer have it, the button shows its name as text until you
-choose another. A file with its icon number remains the other way to a symbol; the symbols of
-Total Commander's imported bars stay files as before.
+If a later version no longer has your symbol, the button shows its name until you choose another.
 
 ## Importing Total Commander's bars
 
-*Import .bar...* reads a Total Commander `.bar` file - ANSI or Unicode - with every sub-bar it
-opens, and shows each button with what it becomes: an rCommander command, a user command, a
-program, a sub-bar, a separator, or why it is left out (a folder change, a `cm_` command
-rCommander does not know is named). Nothing is saved before *Import*; a bar whose name is taken
-gets a number. In a symbol's or a sub-bar's path, `%COMMANDER_PATH%` is the folder of the file you
-import.
+1. In the window of the bars, click **Import .bar...**, enter the file and click **Read**.
+2. Look at the preview. It shows what each button becomes, or why it is left out, such as a folder change. Sub-bars are read too.
+3. Click **Import**. Nothing is saved before that.
+
+A `cm_` command that rCommander does not know is named in the preview. If a bar with this name exists, the new one gets a
+number. Symbols stay the files they were.
+
+In the path of a symbol or a sub-bar, `%COMMANDER_PATH%` means the folder of the file you import. In a program's path it
+means rCommander's own folder, so check those buttons.
 
 ## Showing and hiding the bars
 
-The *View* menu shows or hides each bar of the window: the button bar, the vertical button bar,
-the drive buttons, the command line, the status bar and the function-key bar. The bar's own menu
-hides it too. The command palette (Ctrl+Shift+P) has *Show/hide the button bar* and *Show/hide the
-vertical button bar*; they have no key of their own. Total Commander's `cm_VisButtonBar` and
-`cm_VisButtonBar2` do the same in a button or a [user command](commands#user-commands), which can
-be given a key on the Shortcuts tab. The same switches are in Settings > *Appearance* > *Bars*,
-with which bar each place shows and the size and look of the buttons:
+- **The button bars:** use the **View** menu or the bar's own menu. The command palette has *Show/hide the button bar* and
+  *Show/hide the vertical button bar*.
+- **The other bars**, such as the drive buttons and the command line: use the command palette, or **Settings > Appearance >
+  Bars**.
 
-| Setting | Default |
-| --- | --- |
-| Show the button bar (`appearance.button_bar`) | on |
-| Show the vertical button bar (`appearance.vertical_button_bar`) | off |
-| Bar above the panels, bar between the panels (`buttonbar.horizontal`, `buttonbar.vertical`) | 0, the first bar |
-| Size of the button symbols (`buttonbar.icon_size`) | 24 pixels, 16 to 48 |
-| Room around the button symbols (`buttonbar.button_padding`) | 5 pixels, 0 to 12 |
-| Flat buttons (`buttonbar.flat`) | off |
-| Show the drive buttons, the command line, the status bar (`appearance.drive_bar`, `appearance.command_line`, `appearance.status_bar`) | on |
+The two button bars have no key for this. If you want one, make a [user command](commands#user-commands) with
+`cm_VisButtonBar` or `cm_VisButtonBar2` and give it a key.
 
 ### Size and look
 
-The symbol size, the room around the symbols and the flat look apply to both bars at once and
-change them at once, without a restart. The symbol and the button have separate sizes: the button
-is the symbol plus the room on each side. Flat buttons have no frame and no fill; the button under
-the pointer and the one the keyboard is on still show theirs. There is no space between buttons -
-a separator in the bar is the gap. On Windows a program's or a library's icon is read at the
-chosen size, so 40 or 48 pixels stay as sharp as 16 or 32; an icon of the collection is drawn at
-any size.
+**Settings > Appearance > Bars** has the size of the symbols, the room around them and flat buttons. All three apply to both
+bars at once. The [settings reference](settings#appearance--bars) lists the values.
+
+A button is as large as its symbol plus the room on each side. A flat button shows its frame only under the pointer or
+the keyboard. The gaps in the bar are separators.
 
 ## For AI assistants
 
-`button_bars_list` and `button_bars_get` read the bars, `button_bars_run` runs a button with what
-you stored, asked for like a program's start; a button that starts as administrator or asks for
-its parameters is yours to run. Saving, deleting and importing bars is for people only. A symbol
-of rCommander's own collection reads as `rc-symbol:<name>`. Showing, hiding and the look of the
-bars are settings: `settings_set` with `appearance.button_bar`, `buttonbar.icon_size`,
-`buttonbar.button_padding` or `buttonbar.flat`. See the [MCP server](mcp).
+An assistant can read your bars, change their look, and run a button after you say yes. It cannot run a button as
+administrator or one that asks for its parameters. It cannot change or import a bar. See
+[MCP server](mcp).

@@ -1,32 +1,55 @@
 # Installation
 
-> **Early development.** Expect rough edges and changes between releases.
+rCommander has no installer and needs no administrator rights: you unpack it and start it. If you prefer a
+package manager, see [Package managers](#package-managers).
 
 ## Download
 
-Every release is on [GitHub Releases](https://github.com/degoya/rCommander/releases), and the
-current one on [rcommander.net](https://rcommander.net). rCommander ships portable for Windows,
-Linux and macOS: no installer and no administrator rights are needed. Each archive carries a
-`VERSION.txt` that names the version and the build profile.
+Get the file for your system from [rcommander.net](https://rcommander.net) or from
+[GitHub Releases](https://github.com/degoya/rCommander/releases), which also has the older versions.
 
-- **Windows x64:** `rcommander-<version>-windows-x64.zip` - unpack it anywhere and start
-  `rcommander.exe`.
-- **Linux x64 and arm64:** `rcommander-<version>-linux-x64.tar.gz` or `-linux-arm64.tar.gz`
-  (glibc 2.39 or newer, e.g. Ubuntu 24.04) - unpack it and start `./rcommander` from a terminal.
-- **macOS (Apple Silicon and Intel):** `rcommander-<version>-macos-aarch64.zip` or
-  `-macos-x86_64.zip` - unzip it and move `rCommander.app` to *Applications*. The app is signed ad
-  hoc, not notarised, so the first start needs a right-click on it and *Open* (or
-  `xattr -dr com.apple.quarantine /Applications/rCommander.app` in a terminal).
-  On a Mac rCommander looks like a Mac app: its menus are in the menu bar at the top of the
-  screen, Cmd works as Ctrl, and it draws in macOS's colours and fonts with your accent colour.
-  **Settings > Appearance > Window > Mac look on macOS** switches to the look of the other systems at the
-  next start; **Settings > Keyboard > Keys > Cmd works as Ctrl on macOS** leaves Cmd to the system.
+### Windows
 
-Every release lists its files with their SHA-256 in `SHA256SUMS`.
+1. Download `rcommander-<version>-windows-x64.zip`.
+2. Unpack it into a folder of your choice.
+3. Start `rcommander.exe`.
+
+### Linux
+
+You need glibc, the system's C library, in version 2.39 or newer. Ubuntu 24.04 has it. `ldd --version` shows yours.
+
+1. Download `rcommander-<version>-linux-x64.tar.gz`, or `-linux-arm64.tar.gz` for an ARM computer.
+2. Unpack it.
+3. Start `./rcommander` from a terminal in that folder.
+
+### macOS
+
+You need macOS 11 or newer.
+
+1. Download `rcommander-<version>-macos-aarch64.zip` for Apple Silicon, or `-macos-x86_64.zip` for an Intel Mac.
+2. Unzip it and move `rCommander.app` to *Applications*.
+3. Right-click the app and choose **Open**. You need this only for the first start.
+
+macOS asks because the app is not notarised, which means that Apple has not checked it. If step 3 does not
+open it, go to **System Settings > Privacy & Security** and choose **Open Anyway**. Or run this in a terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/rCommander.app
+```
+
+On a Mac the menus are at the top of the screen, and Cmd works as Ctrl. Two settings change this look and
+feel: **Settings > Appearance > Window > Mac look on macOS** and
+**Settings > Keyboard > Keys > Cmd works as Ctrl on macOS**.
+
+### Check your download
+
+You can do this before you unpack the file. Every release has a file `SHA256SUMS` with the checksums of its files.
+Yours must be the same: `Get-FileHash <file>` shows it in PowerShell, `sha256sum <file>` on Linux and
+`shasum -a 256 <file>` on macOS. `VERSION.txt` in each archive names the version.
+
+Next: [First steps](first-steps).
 
 ## Package managers
-
-rCommander installs and updates through the usual package managers as well:
 
 | System | Install | Update |
 | --- | --- | --- |
@@ -37,12 +60,13 @@ rCommander installs and updates through the usual package managers as well:
 | Debian, Ubuntu | the apt repository below, then `sudo apt install rcommander` | `sudo apt update && sudo apt install --only-upgrade rcommander` |
 | Fedora | the dnf repository below, then `sudo dnf install rcommander` | `sudo dnf upgrade --refresh rcommander` |
 
-winget lists rCommander once Microsoft has reviewed its first submission. The Homebrew cask
-installs the same not-notarised app as the zip, so the first start needs the right-click and
-*Open* described above.
+- **winget** gets a new version only after Microsoft has reviewed it. If winget does not find rCommander, use
+  Scoop or the zip.
+- **Homebrew on macOS** installs the same app as the zip. The first start needs [the same step](#macos).
+- **Updates** come from the package manager. rCommander never replaces such a copy itself. **Settings >
+  Updates** shows the command to run, with **Copy command**.
 
-**apt** (Debian, Ubuntu), the repository signed with the key
-`56CC FFDA 649C C165 4735 8850 48F1 6D81 F44C B87E`:
+**apt** (Debian, Ubuntu):
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -52,6 +76,8 @@ sudo apt update
 sudo apt install rcommander
 ```
 
+The repository is signed with the key `56CC FFDA 649C C165 4735 8850 48F1 6D81 F44C B87E`.
+
 **dnf** (Fedora):
 
 ```bash
@@ -59,16 +85,12 @@ sudo curl -fsSL -o /etc/yum.repos.d/rcommander.repo https://degoya.github.io/rco
 sudo dnf install rcommander
 ```
 
-The `.deb` and `.rpm` packages put rCommander into the start menu. Every release also carries them
-for download beside the archives.
-
-An installation through a package manager is updated by that package manager: rCommander never
-replaces it itself, and **Settings > Updates** shows the command to run, with *Copy command*.
+The `.deb` and `.rpm` packages put rCommander into the start menu. You can also download them from the release
+page.
 
 ### Tiling window managers (Hyprland, Sway, i3)
 
-rCommander's main window has the window class `rcommander`, every dialog window
-`rcommander-popup` (Wayland `app_id`, X11 `WM_CLASS`). One rule makes the dialogs float:
+One rule makes rCommander's dialogs float:
 
 ```
 # Hyprland
@@ -79,81 +101,85 @@ for_window [app_id="rcommander-popup"] floating enable
 for_window [class="rcommander-popup"] floating enable
 ```
 
-`hyprctl clients` or `xprop WM_CLASS` shows the classes. The interface and monospace fonts are
-the system's (what `fc-match sans-serif` and `fc-match monospace` name).
+The main window has the class `rcommander`, every dialog window `rcommander-popup` (`app_id` on Wayland,
+`WM_CLASS` on X11). `hyprctl clients` or `xprop WM_CLASS` shows them.
+
+On Linux rCommander uses the system's fonts, the ones that `fc-match sans-serif` and `fc-match monospace` name.
 
 ## Updates
 
-rCommander checks for new versions by itself and installs a signed update on your word, or by
-itself when you quit or while it is idle - see [Updates](updates). To replace the files
-by hand, close rCommander first, and close an MCP client (Claude Desktop, Claude Code) that
-started `rcommander mcp` without a window running: that process runs the same file until its
-client ends.
+An unpacked copy checks for new versions and installs them when you quit. You can change that, or replace the
+files by hand: see [Updates](updates).
 
 ## Where your data lives
 
-All settings, the connection tree and the encrypted vault are kept in one database file,
-`rcommander.db`, in your user profile (on Windows under `%APPDATA%`). Removing rCommander means
-deleting the program folder and, if you want, that file. A master password exists only if you
-store passwords or keys; see [Connections](connections).
+Your settings, connections and encrypted passwords are in one file, `rcommander.db`, in your user profile. The
+exact place is on [Database](database), and **Settings > About** shows it as *Data folder*.
 
-Settings, page *About*, names the *Data folder* in use.
+> **Deleting the data folder** deletes your settings, connections and stored passwords for good. In a
+> [portable copy](#portable-mode) it is inside the program folder. [Back up](backup) first if you may
+> need them again.
+
+**To remove rCommander**, delete the program folder, or uninstall it with your package manager. The data in your
+user profile stays until you delete it yourself.
 
 ### Portable mode
 
-A copy of rCommander unpacked from the zip (Windows) or the tar.gz (Linux) can keep its data
-next to the program instead of in your profile - on a USB stick, say. An empty file named
-`rcommander.portable` next to `rcommander.exe` (or `rcommander`) makes the `data` folder next to
-the program the data folder: the database, installed plugins, backups, the update's files and
-the shell integration all live there. *About* then shows the folder with *(portable)*.
+A portable copy keeps its data next to the program, for example on a USB stick. This works with the zip on
+Windows and the tar.gz on Linux.
 
-**Moving an existing setup:** **Configuration > Database...**, *Make this copy portable...*
-copies the database and the installed plugins into `data` and writes the marker last, then
-offers *Restart now*; until the restart changes still go to the old folder. A database that is
-already in `data` is never overwritten. Without that step, a new marker with an empty `data`
-starts with the defaults.
+> **Whoever finds the stick can read** connection names, hosts, user names, host keys and the history without
+> a password. Passwords and private keys stay encrypted with your master password.
 
-**Back to your profile:** delete `rcommander.portable` next to the program; the profile's data is
-used again from the next start (the `data` folder stays where it is).
+1. Open **Configuration > Database...** and choose **Make this copy portable...**.
+2. Confirm with **Make portable**. rCommander copies the database and the installed plugins into the folder
+   `data` next to the program. A database that is already there is never overwritten.
+3. Choose **Restart now**. Until then, changes still go to the old folder.
 
-The marker is passed over, with a notice in the status line, and the data stays in your profile
-when:
+**Settings > About** now shows the data folder with *(portable)*. Backups, update files and the shell
+integration are in `data` too. Updates leave the folder alone.
 
-- a package manager (winget, Scoop, Homebrew, a `.deb` or `.rpm`) installed this copy - its next
-  upgrade would take the data folder with it;
-- the program's folder cannot be written, such as `C:\Program Files`;
-- the program's folder is on a network drive, where the database cannot be kept reliably;
-- `data` is a link or a junction;
-- on macOS, where a marker inside the signed app would break it.
+**To start with an empty copy**, put an empty file named `rcommander.portable` next to `rcommander.exe` (on
+Linux `rcommander`) before you start it.
 
-**What lies readable on the drive:** connection names, hosts, user names, host keys and the
-history are in the database without a password; passwords and private keys stay encrypted with
-your master password. On a file system without Unix permissions (a FAT or exFAT stick on Linux)
-the files cannot be made private to you; rCommander starts anyway and notes it in its error log.
-Updates keep `data` and the marker as they are.
+**To go back**, delete `rcommander.portable`. From the next start rCommander uses the data in your profile
+again. The `data` folder stays where it is.
 
-## Building from source
+rCommander ignores the file `rcommander.portable`, and says so in the status line, when:
 
-The source is on GitHub, [degoya/rCommander](https://github.com/degoya/rCommander). rCommander is
-developed in WSL2 on Windows and cross-built for Windows with `cargo-xwin`. In short, inside a
-WSL2 Ubuntu or Debian:
+- a package manager installed this copy, because its next upgrade would delete the data
+- the program's folder cannot be written, such as `C:\Program Files`
+- the program's folder is on a network drive, where the database is not safe
+- `data` is a link or a junction, which is a Windows folder link
+- it runs on macOS, where the file would break the signed app
 
-```bash
-sudo apt install build-essential clang cmake lld llvm nasm ninja-build pkg-config
-cargo install cargo-xwin --version 0.23.1 --locked
-git clone https://github.com/degoya/rCommander.git
-cd rCommander
-scripts/run-windows.sh            # builds, copies the .exe to %LOCALAPPDATA%\rcommander-dev\ and starts it
-scripts/package-windows.sh        # builds the zip under artifacts/windows/
-```
-
-`rustup` must be installed; the pinned Rust version and the Windows target are installed
-automatically on the first build. `scripts/check.sh` runs the formatting, lint and test checks;
-the repository's `scripts/README.md` lists every script.
+On a stick with FAT or exFAT, Linux cannot make the files private to you. rCommander starts anyway and notes it
+in its error log.
 
 ## Contributing
 
-Bug reports and ideas are welcome as [issues](https://github.com/degoya/rCommander/issues). The
-GitHub repository is an export of the development repository, refreshed at every release: a pull
-request is a proposal the maintainer applies by hand, with credit. The repository's
-`CONTRIBUTING.md` explains how, and `SECURITY.md` how to report a vulnerability privately.
+Bug reports and ideas are welcome as [issues](https://github.com/degoya/rCommander/issues). The repository on
+GitHub is a copy that is refreshed with every release. A pull request is therefore a proposal: the maintainer
+applies it by hand and credits you. `CONTRIBUTING.md` there explains how. `SECURITY.md` tells you how to report
+a vulnerability privately.
+
+## Building from source
+
+You need this only if you want to change rCommander. It is developed in WSL2 on Windows and built there for
+Windows with `cargo-xwin`. Install `rustup` first. Then, in a WSL2 Ubuntu or Debian:
+
+```bash
+sudo apt install build-essential clang cmake lld llvm nasm ninja-build pkg-config
+cargo install cargo-xwin --version 0.25.0 --locked
+git clone https://github.com/degoya/rCommander.git
+cd rCommander
+scripts/run-windows.sh
+```
+
+The last command builds rCommander, copies it to `%LOCALAPPDATA%\rcommander-dev\` and starts it. The first
+build also installs the right Rust version and the Windows target.
+
+- `scripts/package-windows.sh` builds the zip under `artifacts/windows/`. It needs a signing key for the
+  bundled plugins.
+- `scripts/check.sh` runs the formatting, lint and test checks.
+- `scripts/README.md` lists every script.

@@ -1,479 +1,280 @@
 # Tools
 
-> **Pre-alpha.** Everything on this page is in the current build; most of it still waits for its
-> acceptance on Windows.
+These tools find files, look into them, rename many at once and compare folders. Limits, special cases and all options are in
+[Tools in detail](tools-details).
 
-**Windows of their own.** *Find files*, *Multi-rename*, *Compare*/*Synchronize directories*,
-the checksum results and each Lister open as windows of their own: move them, resize them, and
-they open where you left them. Beside *Find files*, the compare window, the checksum results and
-Lister you work on in the main window - its keys go to the panels while the other window does not
-have the keyboard; asking again (Alt+F7, a new comparison) brings the window to the front. When a
-copy or move asks a question (a file exists, a file cannot be read) while one of these windows has
-the keyboard, the main window comes to the front, where the question is. *Multi-rename* keeps the main window waiting until it closes. The smaller
-dialogs are windows of their own too, and keep the main window waiting
-until they close: copy, move, new folder and delete (F5 to F8), the overwrite and error
-questions and the progress window, backup, restore, export and import, properties, quick
-connect, connecting and disconnecting network drives, pack and unpack, creating checksums, split
-and combine, the directory hotlist and *Run command*. The small questions - an AI agent's call
-(starting on *Deny*), a host key, a certificate, an archive password, quitting while jobs run -
-open in a window above the one they belong to, one at a time. The X of the title bar and Alt+F4 do what Escape does
-there. Settings page *Appearance*, tab *Window*, *Dialogs in windows of their own*, switches this off: they
-then open over the main window.
+| What you want | Key |
+| --- | --- |
+| [Find a file, a text or duplicates](#find-files) | Alt+F7 |
+| [See what fills a drive](#disk-usage-ctrlshiftl) | Ctrl+Shift+L |
+| [Look into a file](#lister-f3) | F3 |
+| [Preview each file as you move](#quick-view-ctrlq) | Ctrl+Q |
+| [Rename many files](#multi-rename) | Ctrl+M |
+| [Compare two files](#compare-files-by-content) | Ctrl+Shift+F3 |
+| [Select what differs between two folders](#compare-directories-shiftf2) | Shift+F2 |
+| [Make two folders alike](#synchronize-directories) | Alt+Shift+F2 |
+| [Check that files are undamaged](#checksums) | Ctrl+Shift+F9, Ctrl+Shift+F10 |
+| [Cut a large file into parts](#split-and-combine) | Ctrl+Shift+F11, Ctrl+Shift+F12 |
+
+Most tools open in a [window of their own](tools-details#tool-windows). An AI assistant can use many of
+them too, if you allow it: see [MCP server](mcp).
 
 ## Find files
 
-**Alt+F7** opens *Find files*, starting in the active
-panel's folder.
+1. Open the folder to search in and press **Alt+F7**.
+2. At *Search for*, enter a name or a pattern, such as `*.txt`. Separate several with `;`.
+3. To search inside the files, enter a word at *Find text*.
+4. Press **Enter**. Hits appear while the search runs. **Esc** or **Stop** ends it.
+5. Select a hit and click **Go to file**, or double-click it. The panel shows the file in its folder.
 
-- **General:** *Search for* - masks such as `*.txt;*.md`, exclusions after `|`, or a *Regular
-  expression*; *Case sensitive*; *Search in* one or more folders separated by `;`; *Search depth* (empty for all
-  levels). *Find text* searches inside files, with *Whole words*, *Regular expression*, *Not
-  containing* and *Skip binary files*; the encodings UTF-8, UTF-16 LE, UTF-16 BE and ANSI
-  (Windows-1252) can be ticked, none ticked means automatic - as the viewer reads a file: a byte
-  order mark, UTF-16 without one, UTF-8, else ANSI. *Recent* holds the masks you searched
-  before.
-- **Advanced:** size (*Size at least*, *at most*, in bytes or with k, M, G), age (*Not older than*
-  so many days, or *Modified from* ... *to* as YYYY-MM-DD), *Find* files, folders or both, the
-  attributes *Hidden*, *Read-only*, *System* and *Archive* (*Either*, *Set*, *Not set*), *Follow
-  links to folders*, *Skip hidden files and folders*.
-- **Plugin field** (Advanced tab): a field of an enabled [content plugin](plugins#columns-from-plugins), a
-  comparison and a value, such as *Image facts: Width* `>=` 1920. Numbers, dates and times take `=`,
-  `!=`, `<`, `<=`, `>` and `>=`; texts `=`, `!=` and *contains*, upper and lower case alike; yes/no and
-  choices `=` and `!=`. Write a date as YYYY-MM-DD and a time as HH:MM or HH:MM:SS; for a date with a
-  time, a day alone means the whole day. Only files on this computer's drives and in WSL are read,
-  never ones kept only in the cloud, and a file without a value is never found. Name, size and date
-  are checked first, so set them to make the search faster.
-- **Find duplicate files** (Advanced tab) finds files that exist more than once below the
-  folders searched, by *Same name*, *Same size* and *Same contents* in any combination. Contents
-  are compared only among files of one size, first by their first 64 KiB, then whole; a hard link
-  is not counted as a copy. The hits come in groups, a line before each; *Feed to listbox* hands
-  the panel the files with their groups. Key and credential files are never read.
-- **Search archives** (General tab) enters zip, 7z and tar files (plain or compressed with gzip,
-  xz, bzip2 or zstd) and the archives an installed packer [plugin](plugins) reads as if they were folders, one level below the folder that holds them; masks,
-  text, filters and depth work inside them as outside. It searches archives on this computer's
-  own drives and in WSL only - on a server or a device the box is off and its tooltip says why.
-  An archive inside an archive is not opened; an encrypted entry, or an archive the archive
-  limits stop (see [Archives](archives#safety)), is skipped while the search goes on. A hit shows
-  as `backup.zip › docs\notes.txt`. *Find files starts with Search archives ticked* (Settings,
-  page *Folders*, tab *Search and filters*) sets the box's start.
-- **Everything** (General tab, Windows): where [Everything](https://www.voidtools.com) 1.4 or
-  later runs, tick *Everything*, or type `ev:` before the masks, and the candidates come from
-  Everything's index instead of a walk through the folders. Exclusions, filters, depth, hidden
-  files and the text search stay rCommander's: every candidate is checked as in a normal search,
-  so the hits are the same, only sooner. A regular expression, *Search archives* or a folder
-  outside the drives walks the folders as before; so does a search when Everything does not
-  answer within 10 seconds. *Find files offers Everything* (Settings, page *Folders*, tab *Search and filters*) hides the
-  box.
-- **Enter** (*Start search*) runs the search in the background; hits appear while it runs, and
-  **Stop** or Esc ends it.
-- **Go to file** (or a double-click on a hit) shows the hit's folder in the panel with the cursor
-  on it. **F3** and **F4** view or edit the hit.
-- **Feed to listbox** shows every hit flat in the panel, like the [branch view](panels#branch-view):
-  copy, move, delete and open act on the real files.
-- **Hits inside archives:** *Go to file* opens the archive at the hit, F3 and F4 view or edit a
-  read-only copy. *Feed to listbox* shows the hits themselves when all of them lie in one
-  archive; otherwise each archive with hits stands in the list once, beside the other hits.
-- Closing keeps the form and the hits; Alt+F7 shows them again.
-- Protected files (keys, credentials) are never searched inside.
-- An assistant can search archives over [MCP](mcp) (`files_search` with
-  `archives`), but never through Everything, and find duplicates and select among them
-  (`files_find_duplicates`, `panel_select_duplicates`).
+**F3** views the selected hit and **F4** edits it. If you close the window, your entries and the hits stay. Alt+F7
+brings them back.
+
+**Work with all hits:** **Feed to listbox** puts them into the panel as one list, like the
+[branch view](panels#branch-view). **Copying, moving and deleting there act on the real files.**
+
+You can narrow the search down:
+
+- **Names:** `*` stands for any characters. What follows a `|` is left out: `*.txt | draft*`. *Recent* offers
+  your last entries. See [Names and masks](tools-details#names-and-masks).
+- **Folders:** *Search in* takes several folders, separated by `;`. *Search depth* limits how many levels are
+  searched; empty means all.
+- **Size, age and attributes** are on the tab [*Advanced*](tools-details#the-advanced-tab).
+- **Archives:** *Search archives* also looks [into zip, 7z and tar files](tools-details#archives-in-a-search).
+- **Faster on Windows:** *Everything* uses the index of the program
+  [Everything](tools-details#everything), if it is running.
 
 ### Selecting duplicates
 
-**Num+** over a fed list of duplicates opens *Select duplicate files* to
-mark the copies you want to delete or move:
+Find files can list files that you have more than once.
 
-- **Files** tab: a *Rule* - *By name or mask* (*Select files matching the mask*, *Unselect files
-  matching the mask*), *By date in each group* (*All older files*, *All newer files*, *Just the
-  oldest file*, *Just the newest file*) or *By size in each group* (*All larger than the smallest
-  file*, *All smaller than the largest file*, *Just the largest file*, *Just the smallest file*).
-- **Select by folder** tab: the folders the duplicates lie in, each to *Select* or *Remove* by a
-  *Pattern*, with *Also select all subfolders* and *Apply this pattern only to the direct parent
-  directory*; *All*, *None* and *Reverse*.
-- *Leave at least one file in each group unselected* keeps one per group - the *Newest*,
-  *Oldest*, *Largest*, *Smallest*, *First in the list* or *Last in the list* - so a group is
-  never selected whole.
-- *Apply* marks and keeps the dialog open, *OK* marks and closes it.
+> Keep *Leave at least one file in each group unselected* ticked. Without it a rule can select every copy.
+
+1. Press **Alt+F7** and choose the folder at *Search in*.
+2. On the tab *Advanced*, tick **Find duplicate files** and **Same contents**. With only name and size ticked, the
+   files may still differ inside. Untick *Same name* to find copies under other names too.
+3. Press **Enter**, then click **Feed to listbox**.
+4. In the panel, press **Num+** (the plus key on the number pad). *Select duplicate files* opens.
+5. Leave the rule *Select files matching the mask* with `*.*` and click **OK**. All but one file of each group are
+   selected. **Apply** does the same but keeps the window open.
+6. Check the selection. Then press F8 to delete the selected copies, or F6 to move them.
+
+**Before F8 deletes, rCommander checks that one unchanged copy of each file stays.** If none stays, it asks *Delete the
+last copy?* and names the first files. That happens when you selected all copies, or when the other copy was changed or
+removed after the search. **Enter** and **Escape** cancel. **Delete anyway** deletes what you selected.
+
+*All older files* only selects copies with an earlier date. Copies often have the same date, and then it selects none.
+[All rules, and choosing by folder](tools-details#selecting-duplicates-in-detail)
 
 ## Disk usage (Ctrl+Shift+L)
 
-**Ctrl+Shift+L** (**Commands > Disk usage...**) shows where the space below the panel's folder
-goes: its subfolders largest first, with *Size*, *Share*, *Files* and *Folders*, and a row
-*(files in this folder)*. The sums fill in as the folders are read, every fifth of a second;
-**Escape** or *Stop* stops reading, and the sums then count what was read.
+**Ctrl+Shift+L**, or **Commands > Disk usage...**, shows what takes up the space in the folder of the panel. The
+largest subfolders are at the top, with their size, share, files and folders. The row *(files in this folder)* counts
+the files that lie directly in it.
 
-- **Enter** goes into a folder, **Backspace** (*Up*) back up, **Ctrl+Enter** (*Show in panel*)
-  opens the folder in the panel, **Ctrl+R** (*Read again*) reads it all again.
-- The tab *Largest files* lists the largest files found; *Feed to listbox* hands them to the panel
-  as a flat list.
-- *Disk usage shows* (Settings, page *Folders*, tab *Drives*): the bytes of the files, or the space they occupy
-  on the volume where the file system says (a dash elsewhere). *Largest files listed*: 10 to
-  1000.
-- Folders that cannot be read are counted and named; reading stops at 1,000,000 folders.
+- **Enter** goes into a folder, **Backspace** goes back up.
+- **Ctrl+Enter** opens the folder in the panel. There you can delete or move things.
+- **Ctrl+R** reads everything again.
+- **Esc** stops the reading. The sums then hold only what was read so far.
 
-An assistant gets the same sums over [MCP](mcp) (`files_disk_usage`).
+The tab *Largest files* lists the largest single files. **Feed to listbox** puts them into the panel.
+
+[What is counted](tools-details#disk-usage-in-detail)
 
 ## Lister (F3)
 
-**F3** opens the file under the cursor in Lister, rCommander's viewer - or in your own viewer if you
-set one in Settings, page *Programs*, tab *Programs*, *Viewer (F3)*. Lister reads the file a page at a time, so a
-file of any size opens at once.
+**F3** shows the file under the cursor in Lister, the built-in viewer. It never changes the file. Files of any size
+open at once. Each file gets its own window, so you can put several side by side. **Esc** or **F10** closes one.
 
-Each Lister is a window of its own, titled *Lister - [path]*: open several
-side by side, move one behind the main window, work on in the panels beside it. A new Lister opens
-where the last one is or was. **Esc**, **F10** or the window's X close that Lister only. With
-*Dialogs in windows of their own* off, Lister covers the main window instead, one over the
-other, and Esc closes the top one.
+The most important keys:
 
 | Key | Action |
 | --- | --- |
-| 1 / 2 / 3 / 4 | Text, binary (80 columns), hex, image |
-| 5 | Markdown file: the preview or the text |
-| A / S / 6 / 8 | ANSI (Windows-1252), ASCII (DOS, CP437), UTF-16 LE, UTF-8 |
-| E | Next encoding (also UTF-16 BE, Latin-1 and CP437) |
-| W | Line wrap on or off |
-| T | Tab width 8, 4 or 2 |
-| N / P | Next / previous file of the panel; after F3 with files marked, of the marked files only (switch: *N and P step through the marked files*, Settings, page *Viewer*, tab *Display*); after Shift+F3 none |
-| F2 | Read the file again |
-| F7, Ctrl+F | Search: text with or without *Match case*, or *Hex bytes* such as `4F 6B 0A`, forward or *Backward* |
-| F3 / Shift+F3 | Next / previous match |
-| Ctrl+G | Go to an offset: `0x1F`, `$1F`, `1Fh` or decimal |
-| Arrows, PgUp, PgDn, Space, Home, End | Scroll |
-| Ctrl+A, Ctrl+C | Select the whole text (not just the page shown), copy the selection |
-| Ctrl++ / Ctrl+- (also Ctrl+Num+ / Ctrl+Num-), Ctrl+wheel | Text a step larger / smaller |
-| Ctrl+0 | Text back to the viewer font size |
-| Esc | Close (a running search or an open bar first) |
+| N / P | Next / previous file. If files were selected, only those |
+| F7 or Ctrl+F | Search; F3 goes to the next match, Shift+F3 to the previous one |
+| Ctrl+A, Ctrl+C | Select all, copy. You can also select with the mouse |
+| Ctrl++ / Ctrl+- | Larger / smaller text. Ctrl with the mouse wheel works too |
+| W | Wrap long lines, on or off |
+| 5 | Markdown file: preview or text |
+| 7 | Next view, where a file has several |
 
-- The status line shows mode, encoding, line endings and the position in the file. A search runs
-  over the whole file with its progress in the status line; Esc stops it. A file is read only
-  where it is shown, also on a server: on FTP the end or the middle of a large file opens at once,
-  and a search backwards reads ahead in growing pieces over one connection each, so a match near
-  the start of a 256 MiB file is found in seconds.
-- Select text with the mouse. **Ctrl+A** selects the whole text of the file, not only the page
-  you see; it stays selected while you scroll, and **Ctrl+C** then copies all of it, up to 4 MiB
-  (a larger file says so - select a part with the mouse). A click or a search match selects in
-  the page again. In the binary and hex views Ctrl+A and Ctrl+C take the page shown.
-- **Text size**: **Ctrl++** and **Ctrl+-**, or **Ctrl** with the mouse wheel, make the text a
-  step larger or smaller, from 6 to 72 points, in the text, binary, hex, DOS and Markdown views;
-  **Ctrl+0** goes back to the viewer font size. The status line names the new size, and the line
-  at the top stays at the top. The size stays with that Lister, also for the files **N** and **P**
-  step to; the next Lister opens at the viewer font size again. Settings, page *Viewer*, tab *Display*: *A
-  changed text size* - *Is saved as the viewer font size* stores every change there instead, so
-  every viewer opens at it (Ctrl+0 then stores the default 13); *Ctrl+wheel, Ctrl++ and Ctrl+-
-  change the viewer's text size* off turns the keys off.
-- **Images** (PNG, JPEG, GIF, WebP, BMP, ICO) show fit to the window or zoomed: Num+, `+` or `=`
-  larger, Num- or `-` smaller - with Ctrl, or Ctrl and the mouse wheel, too, Ctrl+0 fits again -
-  **F** fit or 100 %, **R** and **Shift+R** turn a quarter right or left (not
-  saved). A picture with more than 32 million pixels - a long scan, a panorama - is shown scaled
-  down to that many, its own size still in the status line and for the zoom (Settings, page *Viewer*, tab *Display*: *Largest picture shown at full detail*). Only files above 256 MiB, 256 million
-  pixels or 32768 pixels a side are refused, and a damaged one says so.
-- **Photo EXIF:** a JPEG, PNG or WebP photo with EXIF data offers it as a second view - **7**
-  switches between the picture and a tree of the groups *Image*, *Photo*, *GPS*,
-  *Interoperability* and *Thumbnail* with their fields. Only the EXIF block is read. *Show a
-  photo's EXIF beside the picture* (Settings, page *Viewer*, tab *Display*) turns it off.
-- **Certificates and keys:** a certificate, certificate request or key file - `.pem`, `.crt`,
-  `.cer`, `.csr`, `.key`, `.pub`, `.der`, a PEM bundle such as `fullchain.pem`, OpenSSH keys
-  (`id_ed25519`, `id_rsa.pub`) and `authorized_keys` - opens as its checks and its objects: the
-  text first, **7** switches to the same as a tree.
-  - **Checks**, one line each as OK, INFO, WARN or ERROR: expired or not yet valid, expires soon,
-    how the certificates in the file chain together (issuer found, wrong order, self-signed
-    root, issuer missing), whether a private key belongs to a certificate in the same file, weak
-    keys (RSA below 2048 bits, DSA) and weak signatures (SHA-1, MD5). Signatures themselves are
-    not verified, and the checks say so.
-  - **Each object**: for a certificate its subject, issuer, serial, validity and days left,
-    alternative names, key usage, basic constraints, key, signature algorithm, SHA-1 and SHA-256
-    fingerprints and key identifiers; for a request its subject, key and requested extensions;
-    for a key its type, size, whether it is encrypted, and its fingerprints.
-  - **Private keys stay private**: a private key is shown only by its type, size, encryption and
-    the fingerprint of its public half - never its contents. An encrypted key is never decrypted
-    and no password is asked for. PKCS#12 files (`.p12`, `.pfx`) are named as not supported;
-    files above 4 MiB open as they are.
-  - Settings, page *Viewer*, tab *Formats*: *Show certificates and keys with their checks*
-    off opens such files as they are; *Warn this many days before a certificate expires* (30 by
-    default, 0 never warns).
-- **Viewer plugins** colour many more formats - JSON, XML, YAML, CSV, configuration files,
-  scripts, SQL, Dockerfiles, Makefiles, server configuration, diffs, logs, web code, SVG and
-  C-like languages from C to Rust - and show the text of Word, Excel, PowerPoint and PDF
-  documents and the facts of audio and video files, chosen by the file's extension or its whole
-  name; **7** switches between a plugin's views. See [Plugins](plugins#the-bundled-viewers).
-- **.nfo and .diz** open in the DOS character set (code page 437) without wrapping, so their
-  box-drawing art stays whole; **S** switches any text to DOS, **A** back to ANSI (Settings, page *Viewer*, tab *Formats*: *Open as DOS text (code page 437)* lists the extensions). DOS text draws its lines
-  exactly as tall as the font's full block, so the block characters of the art join without gaps;
-  *Let the blocks of DOS art touch* switches that off.
-- **Markdown** (`.md`, `.markdown`) shows as a preview: headings, emphasis, lists, quotes, code
-  blocks and `inline code` in a monospaced font - the viewer's when it is one, else the
-  theme's - tables and links, light and dark as the window is. **5** switches
-  between the preview and the text; 1 to 4, a search or an
-  encoding key show the text. Settings, page *Viewer*, tab *Display*, *Show Markdown files as a preview* off
-  opens such files as text, and 5 still shows the preview.
-  - A code block tagged with a common language - ` ```rust `, ` ```json `, ` ```yaml `,
-    ` ```toml `, ` ```ini `, ` ```sh `, ` ```python `, ` ```js ` / ` ```ts `, ` ```sql `,
-    ` ```c ` / ` ```cpp `, ` ```powershell `, ` ```xml ` / ` ```html `, ` ```diff ` - shows its
-    keywords, strings, numbers and comments in the theme's colours. A block without a tag, with
-    another one, or over 64 KiB stays plain. Settings, page *Viewer*, tab *Display*: *Colour
-    code blocks in the Markdown preview* off leaves every block plain (for files opened
-    afterwards).
-  - Select in the preview as in a browser: drag with the mouse, also across paragraphs, lists,
-    tables and code; **Shift**+click extends, a double click takes a word, a triple click a line.
-    **Ctrl+A** selects the whole document, also what is scrolled out of sight, **Ctrl+C** copies
-    the selection as plain text. Settings, page *Viewer*, tab *Display*, *Select and copy in the Markdown preview* off turns this off for the files
-    opened afterwards.
-  - The file is never trusted: images are not loaded, only their alt text shows; HTML in the
-    file is shown as text, never run; a link opens only on a click and only when it is `http`,
-    `https` or `mailto`, in your browser or mail program. Any other link (`file:`,
-    `javascript:`, a relative one) never opens - the status line says so; hover a paragraph to
-    see where its links lead.
-  - A file over 4 MiB opens as text, and the status line says why.
+[All keys](tools-details#keys-in-lister), also for encodings and the hex view, are in the details.
+
+What Lister shows:
+
+- **Text**, in the right encoding in most cases. If letters look wrong, press **E** until they are right.
+- **Pictures:** PNG, JPEG, GIF, WebP, BMP and ICO. For a photo, **7** shows the camera data (EXIF).
+  [More](tools-details#images)
+- **Markdown** files as a formatted preview. [More](tools-details#markdown)
+- **Certificates and keys** with a check: expired, weak, or not belonging together. The contents of a private key are
+  never shown. [More](tools-details#certificates-and-keys)
+- **Many other formats** through [plugins](plugins#the-bundled-viewers), such as JSON, source code, Office, PDF,
+  audio and video.
+
+To use another program for F3, set it under **Settings > Programs > Programs > Viewer (F3)**.
 
 ## Quick View (Ctrl+Q)
 
-**Ctrl+Q** turns the other panel into a preview of the entry under the cursor, and back. It
-follows the cursor: a file shows as in Lister - a Markdown file as its preview - a folder as its
-number of files and folders and the size of its files. **Tab** into the Quick View gives it
-Lister's keys; **Ctrl++**, **Ctrl+-** and **Ctrl+0** size its text there, and the size stays
-as the cursor moves on.
+1. Press **Ctrl+Q**. The other panel becomes a preview.
+2. Move the cursor. The preview shows the file under it, just as Lister does. For a folder it shows the number of files
+   and folders and the size of the files directly in it.
+3. Press **Ctrl+Q** again to get the panel back.
 
-In a folder on this computer Quick View shows each entry at once. On a server, on a device or
-inside an archive it shows an entry once the cursor has rested on it for a moment, so holding an
-arrow key through a long folder reads only the entry you stop at; an entry you left before it
-was read is no longer waited for. *Quick View waits on servers (milliseconds)* in Settings >
-Viewer > Display sets the wait (300 by default, 0 for none).
+**Tab** moves the keyboard into the preview. Lister's keys work there.
 
-Quick View can also stand docked in a column right of the panels, beside both: see
-[Favorites and preview columns](panels#favorites-and-preview-columns).
+You can also keep the preview in a column of its own, beside both panels: see
+[Favorites and preview columns](panels#favorites-and-preview-columns). On servers the preview
+[waits a moment](tools-details#quick-view-in-detail).
 
 ## Multi-rename
 
 ![The multi-rename dialog for the six marked photos IMG_2041.jpg to IMG_2046.jpg: the name and extension masks, search and replace, case and counter, and the preview of the old and new names](images/screenshots/multi-rename.png)
 
-**Ctrl+M** opens the multi-rename tool on the selected files, or on the file under
-the cursor. It renames nothing until you press *Start*; Escape closes it without a change.
+1. Select the files and press **Ctrl+M**. The main window waits until you close Multi-rename.
+2. Change *Rename mask*, or fill in *Search for* and *Replace with*.
+3. Look at the list below. It shows the old and the new name of every file.
+4. Press **Enter** or click **Start**. Until then nothing is renamed.
 
-- **Rename mask** (Alt+N) and **Extension** (Alt+X) take the placeholders below; the buttons
-  beside them and *More placeholders* add one at the end of the mask you typed in last. A mistake
-  in a mask shows under it with its position.
-- **Search for** (Alt+S) and **Replace with** (Alt+R): several terms separated by `|`, with
-  *^ Case*, *1x* (only the first hit), *[E]* (also in the extension), *RegEx* and *Subst.*
-  Without *RegEx*, `*` matches any text and `?` one character; in *Replace with* the first `*`
-  or `?` puts back what the first one of the search matched, the second the second, and so on
-  (with one search term only).
-- **Upper/lower case** (Alt+C) for the whole new name - also *First Letter Of Each Word, Title
-  Words (of, the...) Lower*; *Counter* (Alt+T) with start, step and digits for `[C]`.
-- **The preview** lists old name, new name and conflict for every file and follows each input.
-  While there is a conflict, *Start* stays off. Ctrl+Up and Ctrl+Down move a file, Alt+O sorts by
-  the old name - the order is what the counter counts.
-- **A `\` in the new name** moves the file into a subfolder of its folder, made when it is
-  missing (`photos\[N]`). A name that leaves the folder - `..\x`, `C:\x`, `\\server\x`, an empty
-  part such as `a\\b` - is a conflict, never a rename.
-- **Presets**: type a name and *Save* (F2); *Rename* and *Delete* manage them, *<Default>*
-  (Alt+D) resets every field, *Last used* brings back the last rule. Presets survive a restart.
-- **Write a log** (Alt+L) writes each `old → new` pair carried out to a file you name (or pick
-  with **Browse...**).
-- **Undo** (Alt+U) reverses the last multi-rename; pressed again, the step before it, and so on.
-- **More...** (Alt+M, or Shift+F10) has:
-  - *Names from file...* and *Names from clipboard*: the n-th line becomes the n-th file's new
-    name (UTF-8, UTF-16 or ANSI; at most 10,000 names, 1 MiB). The masks are locked meanwhile -
-    *Masks again* gives them back -, every name is checked like any new name, and a file without
-    a line is a conflict.
-  - *Edit names...*: the new names open in your editor (Settings, page *Programs*, tab *Programs*). Save them
-    there, then press *Take names* in the dialog (or *Cancel*).
-  - *Next step* (**F5**): after a rename without errors, the new names become the old ones and
-    the rule goes back to *<Default>*, so a second rule works on the result of the first. Each
-    step is its own rename and its own *Undo*.
+If a new name is not possible, the column *Conflict* says why, and *Start* stays off until you fix it.
+**Undo** (Alt+U) takes the last multi-rename back. Press it again for the one before.
 
-An AI assistant can do the same over [MCP](mcp): preview, run, undo, and keep
-presets.
-
-Placeholders (upper and lower case matter):
+**The mask** is the pattern for the new name. Text in it is taken as it is, and placeholders in brackets are
+filled in for each file. Upper and lower case matter:
 
 | Placeholder | Stands for |
 | --- | --- |
-| `[N]` | The name without the extension |
-| `[E]` | The extension |
-| `[A]` | The name with the extension |
-| `[P]`, `[G]` | The parent folder's name, the grandparent's |
-| `[N1]` | One character (the first); `[N-1]` the last |
-| `[N2-5]`, `[N2-]` | Characters 2 to 5, 2 to the end |
-| `[N2,5]` | Five characters from the second |
-| `[N-8,5]`, `[N-8-5]`, `[N2--5]`, `[N-5-]` | Counted from the end: five from the 8th-last, the 8th-last to the 5th-last, 2 to the 5th-last, the 5th-last to the end |
-| `[C]` | The counter with the rule's start, step and digits |
-| `[C10+5:3]` | A counter of its own: start 10, step 5, 3 digits (each part optional); `:a` as many digits as the last number needs |
-| `[Y]`, `[y]`, `[M]`, `[D]` | Year, two-digit year, month, day of the modification time |
-| `[h]`, `[H]`, `[m]`, `[s]`, `[i]`, `[i1]` | Hour (24), hour (12), minute, second, am/pm, a/p |
-| `[YMD]`, `[hms]` | Several date parts in one bracket |
-| `[B0]` ... `[B9]` | The parent folder, the grandparent, and so on up |
-| `[B+0]` ... `[B+9]` | The path from the root: the drive (on a network path the server), the first folder, the second; a range after `_`, such as `[B+1_2-5]` |
-| `[C+1/100]` | A counter in steps of a hundredth, its whole part: `[C+1/100]\[N]` puts every 100 files into a subfolder of their own |
-| `[Caa+1]`, `[CAAA]` | A counter in letters, starting at `aa` (`AAA` in upper case); after `zz` comes `aaa` |
-| `[d]`, `[t]` | The date and the time in your system's format, `/` written as `-` and `:` as `.` (Linux and macOS: `YYYY-MM-DD` and `hh.mm.ss`) |
-| `[T1]`, `[T2]`, `[T3]` | The date fields after it read the modification time (`[T1]`, the default), the time the dialog was opened (`[T2]`) or the time the options last changed (`[T3]`); an offset such as `[T1+60m]` adds (`s`, `m`, `h`, `D`, `M`, `Y`) |
-| `[S]` | The size in bytes (a folder's is 0) |
-| `[X]`, `[X+]` | The text on the clipboard (`* ? : \| " < >` as `_`); `[X]` is an error with an empty clipboard, `[X+]` puts nothing in then |
-| `[I]` or `[I1]`, `[I0]` | From here on a folder's name has no extension (`[N]` is the whole name, `[E]` empty); `[I0]` ends it |
-| `[U]`, `[L]`, `[F]`, `[n]` | From here on upper case, lower case, each word capitalised, unchanged |
-| `[f]` | From here on each word capitalised, but English title words (`a`, `of`, `the`, ...) lower case except at the start and the end |
-| `[=image.width.px]` | What an enabled content plugin reads from the file, see below |
-| `[[]`, `[]]` | A literal `[` or `]` |
+| `[N]` | The old name without the extension |
+| `[N2-5]` | Characters 2 to 5 of the old name |
+| `[C]` | A counter. *Start at*, *Step by* and *Digits* set how it counts |
+| `[YMD]` | The date of the last change, such as 20261223 |
+| `[hms]` | The time of the last change |
 
-The ranges work on `[E]`, `[A]`, `[P]` and `[G]` too, and after `_` on `[B...]`. `[T...]` and
-`[I]` carry from the name mask into the extension mask. Anything else in brackets is an error that
-names its position - also `[T4]` (EXIF time), which rCommander does not have.
+So `Holiday [C]` with 3 digits makes `Holiday 001.jpg`, `Holiday 002.jpg` and so on. The buttons below the mask insert
+these placeholders, and *More placeholders* has the others. [All placeholders](tools-details#placeholders).
 
-**Plugin fields:** with a [content plugin](plugins#columns-from-plugins) enabled, *Plugin fields* lists what
-it can read from the files; `[=image.width.px]` puts a picture's width into the name. The unit (`px`) may be
-left out, and `[=image.width.px:1-2]` takes the first two characters. The preview fills in while the
-files are read. Characters a name cannot hold become `_`. A file without a value, or whose value is
-still being read, is a conflict, so nothing is renamed until that is resolved. *Start* renames
-exactly to the names you saw; if a file changed since, nothing is renamed and the preview is made anew.
+**Search and replace** changes only a part of the name: search for `IMG_`, replace with `Photo `. Upper and lower case
+count as the same unless you tick *^ Case*. [All options](tools-details#search-and-replace).
 
-- **Preview first:** every new name, and every conflict - two entries getting the same name, a
-  name already taken, a name Windows refuses. A plan with a conflict renames nothing.
-- **Swaps and rings** (`a` → `b` → `a`) and case-only changes (`readme.TXT` → `README.txt`) work,
-  through temporary names. A name another program takes in the moment before a rename is never
-  overwritten.
-- **A rename that fails halfway** through a swap or a ring is undone at once: every name is as
-  before, and the message names the first error. With *Undo a failed multi-rename* (Settings,
-  page *Transfers*, tab *Copying*, on) switched off, or when undoing fails too, it stops there and lists each
-  file left under a temporary name with the name it was to get; **Undo** puts them back.
-- **Undo** reverses the latest multi-rename as far as it got, also after a cancel or a crash, and
-  refuses as a whole when an entry has changed since.
-- Key and credential files are never renamed this way.
+**Rules you need again:** type a *Preset name* and click **Save** (F2). *Last used* in the list brings back the last
+rule.
+
+You can also [take the names from a file or edit them in your editor](tools-details#lists-of-names),
+[sort into subfolders](tools-details#new-names-with-a-folder) and write a
+[log](tools-details#multi-rename-in-detail).
 
 ## Compare files by content
 
-**Ctrl+Shift+F3** compares two files side by side: the two selected files of the active panel,
-or the files under the cursors of both panels. Changed, inserted and deleted lines are tinted;
-**Alt+Down** and **Alt+Up** jump to the next and previous difference. *Ignore white space*,
-*Ignore case* and *Ignore line endings* compare again. Text is read as the viewer reads it
-(UTF-8, UTF-16 with or without a byte order mark, else ANSI with €, quotes and dashes). A binary
-file, or one too large to compare
-line by line, is compared byte by byte: both sizes and the first differing byte.
+1. Select two files in one panel. Or put the cursor on one file in each panel.
+2. Press **Ctrl+Shift+F3**. The files stand side by side, and lines that differ are coloured.
+3. **Alt+Down** goes to the next difference, **Alt+Up** to the previous one.
 
-The conflict question of a copy (*When a target exists*) has a *Compare* button that opens the
-two files the same way; the question waits underneath.
+*Ignore white space*, *Ignore case* and *Ignore line endings* leave out differences that do not matter to you. For
+binary or very large files you see only the sizes and the first byte that differs.
+[More](tools-details#comparing-in-detail)
 
 ### Comparing by structure
 
-With a **compare plugin** installed (see [Plugins](plugins)), structured data - such as JSON or
-CSV - can be compared by what it means rather than line by line, such as records matched by a
-key instead of by their place in the file. When an enabled compare plugin
-claims both files, *Structure view* appears in the compare window: a table of the changes with
-their path, column, kind and old and new value, filtered by kind - *Added*, *Removed*, *Changed*,
-*Moved*, each with its count. **Enter** or a click shows a change in the text view at its line.
-If the data is the same, the window says only order or formatting differ.
-
-Each file is handed to the plugin whole, up to *Largest file a compare plugin is handed (MiB)*
-(Settings, page *Plugins*, tab *Advanced*; 16 MiB, 1 to 256); larger files, and a plugin that fails, are compared
-line by line with a note why. At most 10,000 changes are listed. Key and credential files never
-go to a plugin. Without a compare plugin, or without its licence, the window compares lines as
-before. An assistant asks for the same over MCP (`files_compare` with `mode` `structure`).
+With a compare plugin, files such as JSON or CSV can be compared by their data instead of line by line. If a plugin
+knows both files, **Structure view** appears in the window. See
+[Comparing by structure in detail](tools-details#comparing-by-structure-in-detail) and [Plugins](plugins).
 
 ### Editing in the compare window
 
-The compare window can change the files - line by line:
+1. Press **F6** for the *Edit mode*. A cursor shows the line and the side.
+2. **Alt+Right** copies the block of differences under the cursor to the right file, **Alt+Left** to the left one.
+   **Enter** lets you edit the line itself.
+3. Press **Ctrl+S** to save. **Ctrl+Z** undoes a change.
 
-| Key | Action |
-| --- | --- |
-| F6, Alt+M | *Edit mode* on or off; a cursor marks a row and a side |
-| Up, Down | Move the cursor |
-| Ctrl+Left / Ctrl+Right | Left / right side |
-| Enter | Edit the line under the cursor in a field |
-| Insert / Delete | Add a line / delete the line |
-| Alt+Right / Alt+Left, *Copy ->* / *Copy <-* | Copy the block of differences under the cursor to the right / left side |
-| Ctrl+Z, Alt+Backspace (*Undo*) | Undo, up to 1000 steps |
-| Ctrl+Y | Redo |
-| Ctrl+S (*Save*) | Save the changed sides |
-
-Saving writes each file back in its own encoding, byte order mark and line endings; a local file
-is written under a temporary name beside it first and takes its name only when it is complete.
-If a file changed on disk since it was compared, *Overwrite*, *Reload* or *Cancel* is asked.
-Closing the window, comparing again, quitting rCommander or installing an update with unsaved
-changes asks *Save*, *Discard* or *Cancel*; a line you are still typing counts as a change.
-
-A side stays read-only - with a note saying why - when it lies inside an archive, is larger than
-4 MiB, or would not be written back byte for byte as it was read. Free editing across several
-lines and binary files are not edited.
+If you close the window with unsaved changes, rCommander asks first. Some files cannot be edited here, for example in
+archives. [All keys](tools-details#editing-keys) and
+[what happens when you save](tools-details#saving).
 
 ### An external compare program
 
-Choose your program under *Compare tool* (Settings, page *Programs*, tab *Programs*): Beyond Compare, Araxis Merge
-or WinMerge on Windows; FileMerge, Kaleidoscope, Beyond Compare or Araxis Merge on macOS; Beyond
-Compare on Linux. rCommander looks for it where its installer puts it, when a compare starts; if it
-is not there you get a message, never another program. On Windows it must be installed for all
-users. For any other program, or one in another folder, leave *Custom* and set *External compare
-program* - Meld or KDiff3, for example. With either, Ctrl+Shift+F3, **Commands > Compare by content...**, the
-*Compare* button of the overwrite question and a row of *Synchronize directories* start it with
-the two files instead of the compare window. *Arguments of the compare program* is `"%1" "%2"`
-at first: `%1` is the left file, `%2` the right one, double quotes keep spaces in one argument,
-and no shell reads them. Hold **Shift** while you click the menu entry, the *Compare* button or a
-sync row to get the compare window anyway. Files on a server or in an archive go to the program
-as read-only copies; what you change there is not written back, and the status line says so.
+To compare with another program, choose it under **Settings > Programs > Programs > Compare tool**, for example WinMerge or
+Beyond Compare. For one that is not in the list, choose *Custom* and enter its path at *External compare program*.
 
-An assistant can copy blocks of differences from one file to the other over
-[MCP](mcp) (`files_compare_apply`, after `files_compare`); the call checks that
-neither file changed since. It never starts the external compare program.
+> Files on a server or in an archive go to that program as copies. **What you change in a copy is not written back.**
+
+To get rCommander's own window anyway, hold **Shift** while you click **Commands > Compare by content...**.
+[Where it looks for the programs](tools-details#external-compare-programs)
 
 ## Compare directories (Shift+F2)
 
-**Shift+F2** compares the files of the two panels' folders by name, size and time (two seconds
-apart still count as equal) and selects in each panel the files the other side lacks, has older,
-or has in another size. Subfolders are not compared; for that, synchronize. With *Num+, Num- and
-Shift+F2 select folders too* on (Settings, page *Folders*, tab *Selection and mouse*) it also selects the folders only one
-side has.
+**Shift+F2** compares the files in the two panels by name, size and time. In each panel it selects the files that
+the other side does not have, has in an older version or has in another size. Times up to two seconds apart count as equal.
+Then **F5** copies the selected files across.
+
+Subfolders are not compared. Use [Synchronize directories](#synchronize-directories) for them. To also select folders that only
+one side has, switch on *Num+, Num- and Shift+F2 select folders too* under
+**Settings > Folders > Selection and mouse**.
 
 ## Synchronize directories
 
-**Alt+Shift+F2** opens *Synchronize directories* for the folders of the two panels.
+This makes two folders alike, for example a folder and its backup.
 
-- **Mode:** *Both ways*, *Left to right*, *Right to left*, or asymmetric: *Make right like left*
-  and *Make left like right*, the only modes that delete.
-- **Options:** *Subdirectories*, *By content*, *Ignore date*, *Ignore 1 hour (daylight saving)*,
-  a time tolerance in seconds (2 by default, for FAT), and *Files* masks such as
-  `*.rs *.toml | *.bak target\`.
-- **By plugin field** (only with a [content plugin](plugins#columns-from-plugins) enabled, off for every new
-  run): files with the same value count as equal, even when size or date differ. A pair that differs
-  only in the value is shown as different, but nothing is proposed for it in any mode. A pair without
-  a value on one side is compared as before and marked `*`; the status line counts both kinds.
-- **Compare** (Enter) runs in the background; *Stop* or Escape cancels it. The list shows each
-  row with its action (→, ←, delete, = or ≠) and filters *Differences*, *All*, *Equal*, *Left
-  only*, *Right only*. A click on the action, or Space, changes it; F3 or a double click compares
-  a pair of files by content.
-- **Synchronize...** asks first: the copies each way, the deletes (which you can untick), *Delete
-  permanently* (otherwise into the recycle bin) and *Ask before replacing a file*. The jobs then
-  run in the background queue with its progress window and questions.
+> The two *asymmetric* modes make one side an exact copy of the other. **On the changed side, newer files are replaced.
+> Files that only this side has are deleted.** Read the list and the question before you go on.
 
-Links to folders and devices are not compared, so no loop can arise. What stands under the same name
-on the other side is left alone too and counts as skipped: a mirror does not delete it.
+1. Open one folder in each panel and press **Alt+Shift+F2**.
+2. Choose the **Mode**:
+   - *Both ways*: each side gets the missing and newer files of the other.
+   - *Left to right* or *Right to left*: the same, but in one direction only.
+   - *Make right like left (asymmetric)* or *Make left like right (asymmetric)*: an exact copy of one side.
+3. Press **Enter** or click **Compare**. Nothing is copied yet. **Esc** stops the comparison.
+4. Check the list. An arrow shows where a file will be copied, a cross that it will be deleted. A `≠` means that you
+   have to decide.
+5. To change an action, click it or press **Space**. **F3** compares the two files.
+   **A click can also turn a row into a deletion, in every mode.**
+6. Click **Synchronize...**. A question shows how much will be copied and deleted:
+   - **Deletions are ticked at first**; untick them to keep the files.
+   - Deleted files go to the recycle bin, unless you tick *Delete permanently, not into the recycle bin*. **That cannot be
+     undone.**
+   - If something is to be deleted on a side without a recycle bin, such as a server, nothing runs without that tick.
+   - *Ask before replacing a file* is ticked at first. **Without it, files are overwritten without asking.**
+7. Click **Synchronize**. The jobs run in the [queue](panels#queue-window).
+
+[All options, and deleting without a recycle bin](tools-details#synchronizing-in-detail)
 
 ## Checksums
 
-**Ctrl+Shift+F9** creates checksum files for the selection (folders with every file in them):
-choose the checksum - CRC32 (`.sfv`), MD5, SHA-1, SHA-256, SHA-512 or BLAKE3 - and either one
-checksum file for each file or one file for all. The files use the same format as `sha256sum`
-and `md5sum`, so other tools read them. The result lists each file with its checksum, in a window
-of its own beside the main window; checks that finish while it is open join the list.
+A checksum is a short code calculated from a file. If the file changes, its checksum changes too. So you can check later whether a
+file is still intact.
 
-**Ctrl+Shift+F10** on one or more checksum files checks the files they list; the result names
-every line *OK*, different, missing or unreadable, the problems first. A name in a checksum file
-that points outside its folder is reported, never opened.
+**Create checksums:**
 
-**Enter** or a double click on a checksum file - `.sfv`, `.md5`, `.sha`, `.sha1`, `.sha256`,
-`.sha512`, `.b3` or `.blake3` - checks it the same way, just that one file, whatever else is
-selected. Its context menu has *Verify checksums* too. Settings, page *Folders*, tab *Selection and mouse*, *Enter verifies
-checksum files* turns this off: Enter then opens the file in its program.
+1. Select the files or folders and press **Ctrl+Shift+F9**. Folders are taken with everything in them.
+2. Choose the kind of checksum. SHA-256 is a good choice for most cases. There are also CRC32, MD5, SHA-1, SHA-512 and BLAKE3.
+3. Choose one checksum file for each file or one for all, and click **Create**.
+
+**Check files:** press **Enter** on the checksum file, for example `checksums.sha256`. For several at once, select them and
+press **Ctrl+Shift+F10**. *Verify checksums* in the context menu works too. The result lists every file, with the
+problems first: different, missing or not readable.
+
+[More about checksums](tools-details#checksums-in-detail)
 
 ## Split and combine
 
-**Ctrl+Shift+F11** splits the file under the cursor into parts `name.001`, `name.002`, ... in the
-other panel's folder, with a `.crc` file as Total Commander writes it. Type a part size (bytes,
-or with KB, MB, GB) or choose 100 MB, 1 GB, 4 GB minus one byte (FAT32) or 4.7 GB (DVD); the
-dialog shows how many parts that makes. The target folder can be typed or picked with
-**Browse...**, in split and in combine.
+This helps when a file is too large for a drive or an upload.
 
-**Ctrl+Shift+F12** on the `.001` part or the `.crc` file combines the parts again. Every part must
-be there; with a `.crc` file the result is checked, and a file that does not match is removed.
+**Split:**
 
-Checksums, split and combine run as jobs of the background queue: pause, background and cancel as
-for a copy. A cancelled split or combine removes what it had written; nothing is ever
-overwritten. The four sit on Ctrl+Shift+F9 to F12.
+1. Put the cursor on the file and press **Ctrl+Shift+F11**.
+2. Enter the size of the parts or choose one. The dialog shows how many parts you will get.
+3. Check the target folder. It is the folder of the other panel at first. Click **Split**.
+
+You get `name.001`, `name.002` and so on, and a small `.crc` file. Keep it with the parts, because it is needed to check
+the result.
+
+**Combine:** put all parts into one folder. Press **Ctrl+Shift+F12** on the `.001` or the `.crc` file, check the
+target folder and click **Combine**. With a `.crc` file the result is checked. If it does not match, it is removed.
+
+Nothing is ever overwritten here. You can pause or cancel the job like a copy; what it had written is then removed.
+[Sizes and names](tools-details#split-and-combine-in-detail)
+
+## Related pages
+
+- [Panels](panels)
+- [Archives](archives)
+- [Plugins](plugins)
+- [Keyboard shortcuts](keyboard-shortcuts)

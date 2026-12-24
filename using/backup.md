@@ -1,178 +1,208 @@
 # Backup and restore
 
-Everything rCommander keeps - settings, the connection tree, trusted host keys, and the stored
-passwords and private keys - lives in one file, `rcommander.db` (see
-[Database](database)). One backup of that file is a full backup.
+Your settings, connections, trusted servers and stored passwords are in one file, the
+[database](database) `rcommander.db`. A backup is a checked copy of this file. You can make one at
+any time, also while rCommander works.
 
-You can back it up at any time, also while rCommander runs and writes: the backup is a single,
-consistent file, made with SQLite's `VACUUM INTO` and checked (`PRAGMA integrity_check`) before
-it gets its name. A backup that fails or is cancelled leaves nothing behind, and an existing file
-is never replaced unless you ask for it.
+> **Keep your master password.** Without it, nobody can use the passwords and keys in a backup, not even you. It
+> cannot be recovered.
+
+To take only some of your setup to another computer, use an
+[export](#export-and-import-settings-and-connections) instead.
 
 ## Back up from the window
 
-1. Choose **Configuration > Database...** in the menu bar (or *Database backup and restore* in
-   the command palette). The dialog opens on the tab **Back up**.
-2. The path field suggests `Documents\rCommander Backups\rcommander-<date>-<time>.db`; the folder
-   is created when needed. Type another file name, or a folder - a folder gets a generated name,
-   `rcommander-YYYYMMDD-HHMMSS.db`.
-3. Tick **Replace the file if it exists** only if you mean to overwrite an older backup.
-4. Click **Back up**. The status bar shows the path and the size when it is done.
+1. Choose **Configuration > Database...**. In the command palette it is *Database backup and restore*. The
+   dialog opens on the tab **Back up**.
+2. Keep the suggested file, or enter another one. The suggestion is
+   `Documents\rCommander Backups\rcommander-<date>-<time>.db`. If you enter a folder, the file gets such a name by
+   itself. A folder of your own must already exist.
+3. Tick **Replace the file if it exists** only if you want to overwrite an older backup.
+4. Click **Back up**. The status bar shows the path and the size.
 
-Backups with a generated name are kept up to Settings, page *Import/Export*, *Automatic backups to keep* (10 by
-default): after a new one the oldest generated ones are removed. A backup you named yourself is
-never removed, nor is the safety copy a restore makes.
+A backup that fails or is cancelled leaves nothing behind.
+
+The files of the [plugins](plugins) you installed are not in the backup. They are in the folder `plugins` next
+to the database.
+
+### How long backups stay
+
+> **Do not keep your own backups in the folder `backups` next to the database.** rCommander tidies up there and
+> deletes the oldest backups with a generated name.
+
+It does so after the command *Back up the database* in the command palette, and after an AI assistant has made a
+backup. Both save into this folder without asking for a place. **Settings > Import/Export > Automatic backups to
+keep** says how many stay.
+
+Files you named yourself and the safety copies of a [restore](#restore) are left alone. In any other folder,
+rCommander never deletes a backup.
 
 ## Back up from the command line
 
 ```powershell
-rcommander backup D:\Backups\                      # a folder: generated name
+rcommander backup D:\Backups\                      # a folder: the name is made for you
 rcommander backup D:\Backups\rcommander.db --overwrite
 ```
 
-- The target is a file, or a folder for a generated name `rcommander-YYYYMMDD-HHMMSS.db`.
-- An existing file stays unless you add `--overwrite`.
+- Without `--overwrite`, an existing file stays as it is.
 - It works while the rCommander window is open.
-- It prints `Database backed up: <path> (<size> bytes)` and exits with 0 only for a backup that
-  passed its check; an error goes to the error output with exit code 1.
-- rCommander is a window program, so a Windows shell does not wait for it. In a script, wait for
-  the exit code with `start /wait rcommander backup <target>` (cmd) or
-  `Start-Process rcommander -ArgumentList 'backup','<target>' -Wait -PassThru` (PowerShell).
-- On Linux the file is readable only by you (`0600`); on Windows it takes the permissions of the
-  folder it is written to, so choose a folder only you can read.
+- On success it prints `Database backed up: <path> (<size> bytes)` and ends with exit code 0. An error goes to
+  the error output, with exit code 1.
+- On Windows, choose a folder that only you can read: the file takes the permissions of its folder. On Linux and
+  macOS only you can read the file (`0600`).
 
-Scheduled backups are not built in; the command line is meant for your own task or script.
+A Windows shell does not wait for rCommander to finish. If your script needs the exit code, wait for it:
+
+- cmd: `start /wait rcommander backup <target>`
+- PowerShell: `Start-Process rcommander -ArgumentList 'backup','<target>' -Wait -PassThru`
+
+rCommander has no timetable for backups. Let the task scheduler of your system run the command.
 
 ## Portable mode
 
-In [portable mode](installation#portable-mode) the database is
-`data\rcommander.db` next to the program, and the `backups` folder next to it - where a restore
-leaves its safety copy and an assistant's backups go - is `data\backups`. Backing up and
-restoring work exactly as described here; only the suggested target for a backup stays in your
-*Documents* folder, so on a USB stick type or browse to a folder on the stick if the backup is to
-travel with it.
+A [portable copy](installation#portable-mode) keeps its database in `data` next to the
+program, and its own backups in `data\backups`. Backing up and restoring work the same way. The suggested target is
+still your *Documents* folder. If the backup is to stay on the stick, choose a folder there, but not
+`data\backups`: [rCommander tidies up in it](#how-long-backups-stay).
 
-**Make this copy portable...** in the same dialog (**Configuration > Database...**) moves your
-current setup into portable mode: it writes a checked copy of the database - the same kind of
-copy as a backup - and the installed plugins into `data`, never over a database already there,
-and offers the restart. The copy carries the same plain-text and encrypted parts as a backup
-(see below), and the drive it lands on holds them from then on.
+**Make this copy portable...** in the same dialog moves your setup next to the program. See
+[Portable mode](installation#portable-mode).
 
 ## What is inside, and why the master password matters
 
-A backup holds the connections and host keys **in plain text** - names, hosts, users, ports,
-notes - and passwords, private keys and passphrases **only encrypted**. Without your master
-password the stored secrets in a backup cannot be used, by you or by anyone who finds the file.
-Keep the master password; there is no way to recover it. On Linux and macOS the database and
-its working files are readable by you alone, from the moment they are created.
+| In the backup | How |
+| --- | --- |
+| Names, hosts, users, ports and notes of your connections, host keys, settings, histories | **Plain text**: anyone with the file can read them |
+| Passwords, private keys and passphrases | **Encrypted**: useless without the master password |
+
+On Linux and macOS, only you can read the database itself.
 
 ## Restore
 
-Restoring replaces all settings, connections and stored secrets with those of the backup. It is
-done only in the window, never by a command line or an assistant.
+> **Restoring replaces the whole database**, not only settings, connections and stored passwords. Trusted servers,
+> favourites, tabs, themes, workspaces, user commands, button bars, histories and the rights of AI assistants also
+> go back to the state of the backup. What you added since then is only in the safety copy of step 3.
+>
+> **The old master password comes back too.** You need the one that was in force when the backup was made. After
+> you change your master password, keep the old one as long as you keep old backups. Or make a new backup and
+> delete the old ones.
 
-1. Choose **Configuration > Database...** in the menu bar and open the tab **Restore**.
-2. Enter the backup file, or pick it with **Browse...**, and click **Restore**.
-3. rCommander checks the file: it must be intact, an rCommander database, and not from a newer
-   rCommander version than the one you run. A backup holding a table, trigger or view that
-   rCommander does not create - something added to the file by other means - is refused too
-   (*This backup holds a table, trigger or view rCommander does not create*). A file that fails
-   is refused and nothing changes.
-4. It backs up the current state first, as `rcommander-<date>-<time>-before-restore.db` in the
-   `backups` folder next to the database, and tells you where.
-5. **Restart rCommander.** The backup replaces the database when rCommander starts next, before
-   anything opens it; then rCommander brings it up to date as usual. If another program still
-   holds the file, the swap waits for the following start. Only a file this restore prepared is
-   swapped in: one that appeared beside the database by other means, or changed since the check,
-   is set aside as `rcommander.db.restore-rejected`, the database stays, and rCommander tells you.
+1. Choose **Configuration > Database...** and open the tab **Restore**.
+2. Enter the backup file, or pick it with **Browse...**, and click **Restore**. rCommander checks the file.
+3. It then saves your current state as `rcommander-<date>-<time>-before-restore.db` and tells you where. The file
+   is in the folder `backups` next to the database.
+4. Restart rCommander. The backup takes effect at this start.
 
-After a restore, stored secrets need the master password that was in force when the backup was
-made. Changing the master password does not change the backups made before: they still open
-with the old one. Keep it while you keep them, or make a new backup after the change and delete
-the older ones.
+If another rCommander window or an AI program that uses rCommander still has the database open, the restore waits.
+Close them all and restart rCommander.
+
+You can restore only in the window, not on the command line.
+
+**When a file is refused**, nothing changes. rCommander refuses a backup that:
+
+- is damaged or not an rCommander database
+- comes from a newer version of rCommander
+- *holds a table, trigger or view rCommander does not create*, so something else has changed it
+
+At the restart, rCommander uses only the file it has checked. A file that something else put there or changed is
+renamed to `rcommander.db.restore-rejected`. Your database stays, and rCommander tells you.
 
 ## Export and import settings and connections
 
-A backup is the whole database, tied to its master password. To bring your setup to another
-computer - with another vault - or to take over only some of it, export it to an `.rcexport`
-file and import that file there.
+An export is a file ending in `.rcexport`. Unlike a backup, it can hold just a part of your setup, and it does
+not need the master password of this computer. Import it on another computer and choose there what you want.
 
 ### Export
 
-1. Choose **Configuration > Export settings and connections...** in the menu bar (or *Export
-   settings and connections* in the command palette, or **Export...** on the settings' page
-   **Import/Export**). The database dialog opens on the tab **Export**.
-2. Tick what goes into the file:
-   - **Settings** - every setting of the settings dialog, the protected ones too;
-   - **Connections, folders and login scripts** - hosts, users, ports, key file paths, notes and
-     the login scripts the connections run;
-   - **Trusted host keys and certificates** - the SSH host keys and FTPS certificates you trusted;
-   - **Hotlist and tabs** - the directory hotlist and the folder tabs of both panels.
-3. Keep **Encrypt with an export password (recommended)** ticked and type an export password
-   twice. It is the file's own password, not the master password (it may be the same). Without
-   it the file cannot be imported, and it cannot be recovered. With passwords and keys in the
-   file it needs at least 8 characters.
-4. Tick **Include passwords, private keys and passphrases** only if they are to go along. In an
-   encrypted file they are protected by the export password. In an unencrypted file they are
-   written **in plain text**; rCommander asks you to confirm that before it writes such a file.
-   If the vault is locked, the dialog asks for the master password first.
+> **Without encryption, exported passwords and keys are readable by anyone who has the file.** With encryption,
+> remember the export password: it cannot be recovered, and without it the file cannot be imported.
+
+1. Choose **Configuration > Export settings and connections...**. **Export...** under **Settings >
+   Import/Export** and the command palette lead there too.
+2. Enter the file. The suggested folder `Documents\rCommander Backups` is created if it is missing. **Any
+   other folder must already exist.** An existing file is replaced only if you tick
+   **Replace the file if it exists**. Then tick what goes into the export:
+   - **Settings**: every setting, the protected ones too, and your own themes
+   - **Connections, folders and login scripts**: also hosts, users, ports, key file paths and notes
+   - **Trusted host keys and certificates**: the SSH servers and FTPS certificates you trusted
+   - **Hotlist and tabs**: your favourite folders and the tabs of both panels
+3. Keep **Encrypt with an export password (recommended)** ticked and type a password twice. It belongs to this file
+   only. It may be the same as the master password.
+4. Tick **Include passwords, private keys and passphrases** only if they are to go along. The export password then
+   needs at least 8 characters. Without encryption you have to confirm the warning. If the vault is locked, the
+   dialog asks for the master password.
 5. Click **Export**. The status bar shows the file and its size.
 
-Never exported: the MCP token and the vault itself, window positions, and hotlist entries or
-tabs on a server or inside an archive (they name this computer's connections). The dialog
-remembers the parts and the encryption you chose last; they are also settings on the
-**Import/Export** page.
+**Never in an export:**
+
+- the access token for AI assistants and their rights, the vault itself, and window positions
+- favourites and tabs on a server or in an archive
+- shared credentials, the secrets for one-time codes, server inventories, plugins and their connections
+- of a connection: its session settings, the OpenSSH certificate of its key, *Show in the drive bar*, and whether it
+  shows files as root
+- host keys marked as revoked
+- user commands, the Start menu, button bars, workspaces, column sets and saved queue lists
+- saved filters, multi-rename presets, the order of the drive bar, histories and logs
+
+A backup holds all of this, apart from the files of the plugins.
+
+The dialog remembers the parts and the encryption you chose, but not the tick for passwords and keys. You can also set this under **Settings > Import/Export**.
 
 ### Import
 
-1. Choose **Configuration > Import settings and connections...** (or **Import...** on the
-   settings' page **Import/Export**).
-2. Enter the file, or pick it with **Browse...**, type its export password if it is encrypted, and
-   click **Read** (or press Enter). Nothing is imported yet.
-3. The table shows every entry of the file with its status: **New**, **Already there**,
-   **Changed** (with the value here and the value in the file) or **Not imported** (with the
-   reason - an unknown setting, a host key that does not parse, a place on a server, ...). New
-   and changed entries are ticked; tick or untick each, or use **Select all** and **Select none**.
-4. Click **Import**. The status bar says how many entries were written. Passwords and keys go
-   straight into the vault; if it is locked, or there is none yet, the dialog asks for the master
-   password (a new one twice) first.
+1. Choose **Configuration > Import settings and connections...**, or **Import...** under **Settings >
+   Import/Export**.
+2. Enter the file or pick it with **Browse...**. Type its export password if it is encrypted, and click **Read** or
+   press Enter. Nothing is imported yet.
+3. Look through the table. New and changed entries are ticked. Tick or untick each one, or use **Select all** and
+   **Select none**.
+4. Click **Import**. The status bar says how many entries were written.
 
-Importing the same file again adds nothing twice: connections are recognised by a mark the
-export gives them, also after they travelled to another computer and back, and are updated
-instead.
+| Status | What it means |
+| --- | --- |
+| **New** | Not on this computer yet |
+| **Already there** | The same here and in the file |
+| **Changed** | Different here. The table shows both values |
+| **Not imported** | Cannot be taken. The table says why |
+
+Passwords and keys go straight into the vault. The dialog asks for the master password if the vault is locked,
+or for a new one if there is no vault yet.
+
+You can import the same file again. Known connections are updated, not doubled.
 
 ### What is never taken without your tick
 
-Some entries are shown unticked with a warning and are imported only if you tick them:
+These entries have a warning and are not ticked:
 
-- a **host key or certificate** that differs from the one trusted here - tick it only if you know
-  the server's key really changed; it is never replaced silently;
-- a **protected setting** (the MCP server, the vault's locks, the programs F3 and F4 start, the
-  export's encryption);
-- a **connection whose server changes** while it has stored passwords or keys here - they would
-  otherwise go to another server;
-- a **network share or device path** - in the hotlist, the tabs, a start folder or a
-  connection's key file: opening it sends your Windows sign-in to that server.
+- **A different host key or certificate** than the one you trust. Tick it only if you know that the server's key
+  really changed.
+- **A protected setting**, for example for AI assistants, the vault, plugins, updates, the
+  encryption of exports or the programs for F3 and F4.
+- **A connection that now points to another server** while it has stored passwords or keys here. They would go to
+  that server.
+- **A connection that takes its password from a password manager.** It would be sent to the server in the file.
+- **A network share or device path** as a favourite, tab, start folder or key file. Opening it sends your Windows sign-in to that
+  server.
 
-A wrong export password, a damaged or changed file, a file from a newer rCommander or one larger
-than 8 MiB is refused as a whole, and nothing changes. So is an encrypted file whose key settings
-ask for more memory or time than an import allows (more than 256 MiB of memory, 8 passes or 4
-parallel lanes) -
-refused before any work is done, so a crafted file cannot stall the computer.
+If a theme or a jump host is missing here, the connection is imported without it. If a port
+forward could not be added, the table says so after the import.
+
+A whole file is refused, and nothing changes, if:
+
+- the export password is wrong, or the file is damaged or was changed
+- it comes from a newer rCommander
+- it is larger than 8 MiB
+- opening it would need more than 256 MiB of memory, 8 passes or 4 parallel lanes. This keeps a crafted file from
+  stalling your computer
 
 ### Security notes
 
-- Prefer an encrypted export, and keep the export password apart from the file.
-- An unencrypted export without passwords and keys still holds your hosts, users and folders in
-  plain text, like a backup does.
-- Delete an export you no longer need, above all an unencrypted one with passwords.
+- Encrypt your exports, and keep the password apart from the file.
+- An unencrypted export still shows your hosts, users and folders, even without passwords.
+- Delete exports you no longer need, above all unencrypted ones with passwords.
 
 ## Assistants and backups
 
-An AI assistant can make a backup over MCP (`db_backup`), but only into the `backups` folder next
-to the database and only under a generated name - it cannot choose a path. It cannot restore, and
-it can never read a backup: backups are protected files, recognised by their folder, their name
-and their contents. See [MCP server](mcp#protected-files).
-
-Exports and imports are the window's alone: an assistant can neither export (an export can hold
-your passwords) nor import (an import changes trusted keys and settings).
+An AI assistant can make a backup, but only in the folder `backups` and under a name it cannot choose. It can
+never read or restore a backup, and never export or import. See
+[Protected files](mcp#protected-files).
