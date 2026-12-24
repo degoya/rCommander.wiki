@@ -188,6 +188,9 @@ name, **Ctrl+F4** for the extension, **Ctrl+F5** for the date and **Ctrl+F6** fo
 newest, size with the largest.
 
 Folders always stay on top. Numbers sort by their value: `file2` comes before `file10`.
+
+Do you want folders from A to Z while files are sorted by date? Switch on *Always sort folders by name* under
+**Settings > File lists > Rows**.
 [Exact order, and how to change it](panels-details#sort-order)
 
 ## Drive bar
@@ -225,6 +228,7 @@ A panel can hold several folders, each in a tab. The tab row appears with the se
 
 - **Ctrl+T** opens the folder in a new tab, **Ctrl+Up** the folder under the cursor.
 - **Ctrl+Tab** goes to the next tab, **Ctrl+W** closes the tab.
+- **Ctrl+Shift+T** opens the last closed tab again. Press it again for the one before.
 - **Ctrl+Shift+A** lists all tabs of the panel.
 - Drag a tab to move it. A middle click closes it.
 - A right click locks, renames or copies a tab. A **locked tab** shows `*` and keeps its folder: opening another

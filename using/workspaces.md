@@ -22,6 +22,9 @@ To get it back later, press **Ctrl+Shift+W**, choose it and press **Enter**.
 A panel of a workspace has 1 to 32 tabs. A tab can be on your computer, in WSL or on a server, but not in an archive. A
 name has up to 64 characters.
 
+Tabs on plugin drives, such as S3 storage, and on phones or cameras are left out, and so are tabs after the 32nd.
+rCommander tells you how many when you save.
+
 ## Calling one up
 
 - **Ctrl+Shift+W** opens the workspaces window. Type a few letters, then press **Enter** or double-click.

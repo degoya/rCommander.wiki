@@ -239,6 +239,7 @@ Some places have no recycle bin at all: see [File operations](panels#file-operat
 | Ctrl+Up | Folder under the cursor in a new tab | `tab_open_cursor` |
 | Ctrl+Shift+Up | Folder under the cursor in a new tab of the other panel | `tab_open_cursor_other` |
 | Ctrl+W | Close the tab | `tabs.close` |
+| Ctrl+Shift+T | Reopen closed tab | `tabs.reopen` |
 | Ctrl+Tab | Next tab | `tabs.next` |
 | Ctrl+Shift+Tab | Previous tab | `tab_previous` |
 | Ctrl+Shift+A | List of the tabs, or of the terminal's sessions (also in a terminal) | `tab_list` |

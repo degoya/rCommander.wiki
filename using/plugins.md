@@ -259,12 +259,18 @@ with Amazon S3 or another provider. If yours behaves differently, please
 >   server to refuse that, but some servers do not know this request.
 > - **A change by somebody else can be lost** if it comes at the very moment you overwrite or move the file. rCommander
 >   replaces or removes only the version it saw, but some servers ignore that condition. Garage is one of them.
-> - **If rCommander says that an upload was not confirmed**, look at the file before you copy it again. The connection
->   broke, and another version is there now.
+> - **If rCommander says that the server did not confirm an upload**, look at the file before you try again. The server gave no
+>   clear answer, and another version may be there now.
 
 #### Good to know about S3
 
 - **Size:** a file can have up to 625 GiB. Large files go up in parts.
+- **When the connection breaks**, rCommander tries again after 5, 10 and 20 seconds and sends the file from its start.
+  If that fails, the job waits in the [queue](panels#queue-window) until you resume or cancel it. Your old file stays
+  until the new one is complete.
+- **A waiting upload ends when you quit.** It does not come back at the next start, unlike a copy to an SSH server.
+- **If only the last answer was lost**, rCommander reads the file back once and compares it. If somebody else's file is
+  there, it asks you.
 - **Stopped uploads** remove their parts. If rCommander is killed or the power fails, parts can stay on the server and
   cost money. Set up a lifecycle rule for incomplete uploads there (*AbortIncompleteMultipartUpload*).
 - **Rename** copies the file on the server and then removes the original. A single file can have up to 5 GB. A folder is

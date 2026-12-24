@@ -146,6 +146,7 @@ Every panel tool takes an optional `panel` (`left` or `right`). Without it, the 
 | `tab_list` | read | The tabs with id, title, folder, lock, and which one is shown |
 | `tab_open` | read | Opens the panel's folder or the one under the cursor in a new tab, also in the other panel |
 | `tab_close` | read | Closes a tab. The last one stays (`last_tab`) |
+| `tab_reopen` | read | Opens the last closed tab again at its place. Not one on a network share (`closed_tab_on_network`) |
 | `tab_select` | read | Shows a tab by its id, with its folder, order, view and cursor |
 | `tab_lock` | read | Locks or unlocks a tab. A locked tab opens new folders in a new tab |
 | `tab_copy_to_other` | read | Copies a tab to the end of the other panel's tabs |

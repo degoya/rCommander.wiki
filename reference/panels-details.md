@@ -220,11 +220,13 @@ attributes.
 - Letters with accents sort at their base letter: `Äpfel` next to `Apfel`, `Éclair` among the E's, `ß` as `ss`.
   Between names that are otherwise the same, the one without the accent comes first.
 
-Two settings under **Settings > File lists > Rows** change this:
+Three settings under **Settings > File lists > Rows** change this:
 
 - *Sort names*: like Windows, as above; like Linux, in the byte order of `ls` with capitals first; or by the
   panel's target. That is Windows' order on this computer's drives and Linux' on SSH and FTP servers and in WSL.
 - *Sort numbers by their value*: switched off, `file10` comes before `file2`.
+- *Always sort folders by name*: switched on, folders stay from A to Z. Files follow the column and direction you
+  choose. Counted folder sizes do not move folders then.
 
 ## Selecting in detail
 
@@ -417,13 +419,18 @@ The settings are under **Settings > Folders > Start and tabs**.
 - **Ctrl+Shift+Up** opens the folder under the cursor in a new tab of the other panel.
 - **Dragging:** a mark shows where the tab goes. Escape or leaving the row cancels. Locked tabs move too. *Drag
   tabs to reorder them* turns it off.
-- **A tab's menu** (right click) has *Lock tab*, *Copy tab to the other panel*, *Rename tab...*, *Close tab* and
-  *Close all tabs*.
+- **A tab's menu** (right click) has *Lock tab*, *Copy tab to the other panel*, *Rename tab...*, *Close tab*,
+  *Close all tabs* and *Reopen closed tab*.
 - **Rename tab...** takes up to 64 characters. The name stays when the tab goes to other folders, after a
   restart and in [workspaces](workspaces). An empty name brings the folder's name back.
 - **Close all tabs** closes all but the active one and first asks about locked tabs. With *Ask before closing
   all tabs* off, it closes the unlocked ones at once. The terminals in the closed tabs end. It is also in the
   **Commands** menu and has no key at first.
+- **Reopen closed tab** (Ctrl+Shift+T) is also in the **Commands** menu. The tab comes back at its place with its
+  folder, history, sort order, view, name, lock, file filter and cursor.
+  - Each panel remembers its last 20 closed tabs until you quit, also those of *Close all tabs*.
+  - A tab with a terminal comes back with its files, as its terminal has ended.
+  - A tab on a server connects. If that fails, the tab stays remembered.
 - **The last tab** cannot be closed.
 - **Each tab** keeps its folder, sort order, view, cursor and terminals.
 - **At the start** tabs on a share that does not answer cost 2 seconds at most. The status bar says when a tab's
