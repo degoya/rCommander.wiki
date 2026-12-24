@@ -22,6 +22,7 @@ Then pick the guide for what you want to do:
 | Type commands in a panel | [Terminal](terminal) |
 | Open, pack or unpack archives | [Archives](archives) |
 | Find, view, compare or rename many files | [Tools](tools) |
+| Check files with your virus scanner | [Check for viruses](virus-check) |
 | Bring back a set of folders and servers in one step | [Workspaces](workspaces) |
 | Start programs and commands from buttons | [Button bar](button-bar) |
 | Make your own commands and Start menu | [User commands and the Start menu](commands) |
@@ -54,6 +55,7 @@ To write a plugin yourself, read [Plugin development](plugin-development).
 - **Terminals:** PowerShell, cmd, a WSL shell or a shell on a server, in any panel.
 - **Archives:** zip, 7z and tar open like folders.
 - **Tools:** search, a viewer, renaming many files at once, comparing, synchronizing and checksums.
+- **Virus check:** your computer's own virus scanner checks the files you select. It is off until you switch it on.
 - **Passwords and keys** are stored encrypted. All your data is in one file that you can back up.
 
 ## What it will not do

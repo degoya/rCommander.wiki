@@ -120,6 +120,7 @@ Some decisions are yours alone. There is no tool for them:
 - **Port forwards and network drives:** add, change or start a forward, and map a drive.
 - **Login scripts:** store a secret for one, and write the steps that send it.
 - **Edited server files:** upload or discard them.
+- **Virus check:** switch it on or off, change its settings, test the scanner and save a report.
 - **Database:** back up to a place you choose, restore a backup, export or import settings.
 - **Programs:** install, switch or remove plugins, install updates, and make a copy portable.
 - **Your setup:** change keys, internal associations, own commands, Start menu entries, button bars and own
@@ -244,8 +245,8 @@ computer, run as usual.
 
 ## Protected files
 
-Some files never leave through MCP, whatever rights you set. They are not read, copied, moved, compared or
-hashed. A folder that holds one is not copied or moved either.
+Some files never leave through MCP, whatever rights you set. They are not read, copied, moved, compared,
+hashed or checked for viruses. A folder that holds one is not copied or moved either.
 
 - **rCommander's own data:** the database with its `-wal` and `-shm` files, the instance file and
   everything in the backup folder. Any copy of the database counts too, known by its name and its contents.
@@ -352,6 +353,9 @@ Save, change and open [workspaces](workspaces). [Tools](mcp-tools#workspaces)
 ### Files
 
 [Search, read, compare, split, synchronize and rename files](mcp-tools#files)
+
+While you have the [virus check](virus-check#ai-assistants) switched on, an assistant can also
+[check files on this computer for viruses](mcp-tools#virus-check) with `files_scan`.
 
 ### Archives
 

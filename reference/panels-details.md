@@ -663,6 +663,8 @@ Besides the default list you can keep lists with names:
   *Edit*, *Copy to...*, *Move to...*, *Rename*, *Delete*, *Properties*, *New folder* and *Refresh*. It shows
   each entry's key; **Settings > Keyboard > Keys** can hide them.
 - **Internal associations** add their commands at the top, marked *(internal)*, such as *open (internal)*.
+- **Check for viruses** is in every one of these menus, for files and folders, while the
+  [virus check](virus-check) is on.
 - **Copy name** and **Copy full path** write one line per entry. In an archive the path is the archive's path
   followed by the path inside. On a server it is `sftp://<connection name>/<path>` or
   `ftp://<connection name>/<path>`.

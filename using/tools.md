@@ -15,6 +15,7 @@ These tools find files, look into them, rename many at once and compare folders.
 | [Make two folders alike](#synchronize-directories) | Alt+Shift+F2 |
 | [Check that files are undamaged](#checksums) | Ctrl+Shift+F9, Ctrl+Shift+F10 |
 | [Cut a large file into parts](#split-and-combine) | Ctrl+Shift+F11, Ctrl+Shift+F12 |
+| [Check for viruses](#check-for-viruses) | **File** menu, once you have switched it on |
 
 Most tools open in a [window of their own](tools-details#tool-windows). An AI assistant can use many of
 them too, if you allow it: see [MCP server](mcp).
@@ -271,6 +272,16 @@ target folder and click **Combine**. With a `.crc` file the result is checked. I
 
 Nothing is ever overwritten here. You can pause or cancel the job like a copy; what it had written is then removed.
 [Sizes and names](tools-details#split-and-combine-in-detail)
+
+## Check for viruses
+
+rCommander can hand files to the virus scanner of this computer. This is **off at first**.
+
+1. Tick **Virus check** under **Settings > Programs > Virus check** and click **Apply**.
+2. Select files or folders and choose **File > Check for viruses**.
+3. Read the results. **"No finding" does not mean that a file is harmless**, only that your scanner reported nothing.
+
+On Linux and macOS you need ClamAV. [Everything about the virus check](virus-check)
 
 ## Related pages
 

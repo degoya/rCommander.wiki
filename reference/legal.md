@@ -5,6 +5,10 @@
   update check (GitHub sees your IP address and the version; *Settings > Updates*, see
   [Updates](updates)) and for the servers and plugin addresses you set up. The
   website's privacy policy: https://rcommander.net/privacy
+- **Virus check:** off until you switch it on. rCommander then gives the files you check only to the virus
+  scanner on your computer. The scanner may send details or suspicious files to its maker; its own
+  settings decide that. See
+  [What the scanner may send](virus-check#what-the-scanner-may-send-to-its-maker).
 - **AI:** rCommander contains no AI system; see [MCP server](mcp#your-data-and-the-ai-provider)
   for what a connected agent passes on.
 - **Export control:** rCommander is publicly available open-source software using standard

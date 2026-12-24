@@ -14,6 +14,7 @@ archives](#rar-archives) if you have a program for them.
 | Pack files into a new archive | Select them and press **Alt+F5** |
 | Add files to an archive | Open it in the other panel and press **F5** on the files |
 | Check that an archive is undamaged | **Alt+Shift+F9** |
+| Check an archive for viruses | [Virus check](virus-check#servers-plugin-drives-and-archives), off at first |
 
 ## Archives in the panel
 
@@ -65,6 +66,10 @@ wrong, you are asked again. *Cancel* skips the encrypted files.
 them. Everything you take out of such an archive gets the same mark, also with F5 or Enter. Files from an archive on a
 server are marked too. A drive with FAT or exFAT cannot hold the mark; the job then [tells
 you](panels-details#large-files-and-download-marks).
+
+**Check for viruses:** rCommander can hand what you unpacked to your virus scanner. You switch this on under **Settings >
+Programs > Virus check**. See [Check by itself after unpacking or
+copying](virus-check#check-by-itself-after-unpacking-or-copying).
 
 ## Packing
 
@@ -148,7 +153,8 @@ Advanced**.
 
 Press **Alt+Shift+F9** on an archive, or select several first. rCommander reads every file in it and checks it. The
 status line then shows how many are OK, how many are damaged, with the first names, and how many are encrypted.
-**Encrypted files are not tested.**
+**Encrypted files are not tested.** This test does not look for viruses. For that there is the
+[virus check](virus-check#servers-plugin-drives-and-archives).
 
 ## RAR archives
 
@@ -247,4 +253,5 @@ macOS 255 bytes) or that hold a character which turns the reading direction.
 - [Panels](panels): copying, selecting and the queue
 - [Find files](tools#find-files): search inside archives
 - [Packer plugins](plugins#packer-plugins): more formats
+- [Check for viruses](virus-check)
 - [Settings](settings#folders)

@@ -39,7 +39,7 @@ Where a table names two classes, the second one is stricter. It counts when the 
   with `total`, `truncated` and `next_cursor`. Pass that on as `cursor` for the next page. A page repeats or
   skips nothing. A cursor from another call or folder is `invalid_params`.
 - **The tool list follows your rights.** `tools/list` leaves out tools of a class you denied. A call of one
-  answers `policy_denied`.
+  answers `policy_denied`. [`files_scan`](#virus-check) is there only while the virus check is on.
 - **Each tool carries MCP hints:** `readOnlyHint`, `destructiveHint` and, if it runs programs, `openWorldHint`.
 - **Every tool takes `confirmation`** for a [confirmation code](mcp#without-a-window).
 
@@ -268,6 +268,27 @@ linking, renaming and synchronizing refuse them too (`sensitive_path`).
   set-gid, sticky or write access for everyone.
 - **Comments:** only that comment's line changes, and the file keeps its encoding. A character it cannot hold is
   `comment_not_encodable`.
+
+### Virus check
+
+| Tool | Class | What it does |
+| --- | --- | --- |
+| `files_scan` | read | Gives files and folders to this computer's virus scanner, as a job. Deletes nothing |
+
+- **Only while [the virus check](virus-check) is on.** It is off at first, and only you can switch it on. While it
+  is off, the tool is not in the list, and a call answers `scan_off`.
+- **`paths`** names at least one file or folder (`no_sources`). A folder is checked with everything in it.
+- **Only files on this computer**, archives included. A path on a server, a device or a plugin drive is
+  `scan_local_only`.
+- **`archives`** also checks each file in an archive, one level deep.
+- **The result** is in the finished job, which `ops_list` shows. It has the counts and a line for each file: `found`, `clear`
+  or `unchecked` with a [reason](virus-check#why-a-file-was-not-checked). No content of a file is in it.
+- **Of a check that a person started**, `ops_list` shows only the counts. Its files are counted in `omitted`.
+- **`clear` is no promise that a file is harmless.** The scanner reported nothing, that is all.
+- **Reading a file can make the virus protection act**, for example block or remove the file.
+- **Protected files:** a named one is `sensitive_path`. In a folder it is left out as `kept_from_agents`.
+- **If the scanner cannot be asked**, the answer is `scan_no_scanner`. Its `reason` says why: `no_scanner`,
+  `scanner_refused`, `scanner_timeout` or `scanner_answer`.
 
 ### Multi-rename
 

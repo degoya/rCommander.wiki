@@ -97,6 +97,9 @@ if it can. If that fails, the job waits in the [queue](panels#queue-window) as *
 It stays there even when you quit, and a notice reminds you at the next start.
 **Cancel removes the part already copied.**
 
+rCommander can have copied files [checked for viruses](virus-check#check-by-itself-after-unpacking-or-copying). This is off at
+first.
+
 More: [Transfers in detail](connections-details#transfers-in-detail).
 
 ## Editing files on a server

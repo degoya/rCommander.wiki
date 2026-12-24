@@ -12,6 +12,7 @@
 - [Terminal](terminal)
 - [Archives](archives)
 - [Tools](tools)
+- [Check for viruses](virus-check)
 - [Workspaces](workspaces)
 - [Button bar](button-bar)
 - [User commands and Start menu](commands)

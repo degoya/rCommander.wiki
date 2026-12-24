@@ -150,7 +150,7 @@ previous one. A page opens on the tab you used last.
 | Host keys | The [servers you trust](connections#managing-trusted-keys-and-certificates) |
 | Retention | [How long logs and histories are kept](database#what-is-kept-and-for-how-long) |
 | [MCP server](settings#mcp-server) | What [AI assistants](mcp) may do |
-| [Programs](settings#programs) | Your own viewer and editor, programs by file type |
+| [Programs](settings#programs) | Your own viewer and editor, programs by file type, the [virus check](virus-check) |
 | [Transfers](settings#transfers) | Copying, the queue and lost connections |
 | [Plugins](settings#plugins) | Install and set up [plugins](plugins) |
 | [Import/Export](settings#importexport) | [Take your settings along](backup#export-and-import-settings-and-connections), or [import from Total Commander](connections#import-from-total-commander) |
