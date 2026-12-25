@@ -116,9 +116,10 @@ Some decisions are yours alone. There is no tool for them:
   checkout.
 - **Trust:** answer a question about a host key or FTPS certificate. Also replace, forget or import one, or
   lift a revocation.
-- **Connections:** quick connections (<kbd>Ctrl</kbd>+<kbd>N</kbd>), switching on files as root, and plugin connections.
+- **Connections:** quick connections (<kbd>Ctrl</kbd>+<kbd>N</kbd>), key sign-in, switching on files as root, and plugin
+  connections.
   Also the passwords from a Total Commander import.
-- **Server inventories:** set one up or remove it.
+- **Server inventories:** set one up or remove it, or take over a new address that waits.
 - **Port forwards and network drives:** add, change or start a forward, and map a drive.
 - **Login scripts:** store a secret for one, and write the steps that send it.
 - **Edited server files:** upload or discard them.
@@ -137,6 +138,7 @@ When a tool has to ask, the call waits and the question comes to the front. It s
 - the panel it works on, with the folder, the selection and the entry under the cursor
 - the server it concerns, with user, address and jump hosts
 - names instead of numbers, such as the login script it deletes or the program a button starts
+- for a terminal, its panel, its shell and the server
 
 **What you see is what runs.** If the assistant changes the selection while you read, the call still takes
 the entries you saw. If the panel shows another folder by then, nothing is done. The same holds if the server, the
@@ -216,7 +218,7 @@ These rules hold whatever rights you set.
   becomes `[private key redacted]`. This covers file text, terminal screens and
   command output. An answer that cannot be checked is not sent. The error log is masked before it is stored.
 - **A stored secret stays with its server.** Only you change the host, port, kind, user, jump host or proxy of such
-  a connection. A way through a proxy is always yours to change.
+  a connection, or of a jump host on its way. A way through a proxy is always yours to change.
 - **A changed connection asks again.** A new server, port, user or key takes back its *Allow here for
   30 min*, whoever made the change.
 - **Trust is yours.** The questions about [host keys](connections#host-keys) and FTPS certificates appear

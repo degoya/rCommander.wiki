@@ -95,12 +95,25 @@ checks the size before it removes the source.
 **When the connection breaks**, rCommander tries again after 5, 10 and 20 seconds. It goes on where it stopped,
 if it can. If that fails, the job waits in the [queue](panels#queue-window) as *Interrupted - resume or cancel*.
 It stays there even when you quit, and a notice reminds you at the next start.
+A file copied out of an archive on a server starts again from its beginning.
 **Cancel removes the part already copied.**
 
 rCommander can have copied files [checked for viruses](virus-check#check-by-itself-after-unpacking-or-copying). This is off at
 first.
 
 More: [Transfers in detail](connections-details#transfers-in-detail).
+
+### Limit the speed
+
+A large transfer can slow down everything else on your line. One speed limit for all servers together prevents that.
+
+1. Press **Ctrl+Shift+Q** to open the queue window.
+2. Click **Speed limit (KiB/s)**.
+3. Type the limit, for example 512, and press **Enter**. Type 0 to remove it.
+
+The limit takes effect at once, also for running transfers. You also find it under **Settings > Transfers > Queue**.
+Copies on this computer are never slowed. More:
+[What the speed limit counts](connections-details#what-the-speed-limit-counts).
 
 ## Editing files on a server
 
@@ -157,6 +170,21 @@ rCommander instead. One [backup](backup) then holds your connections, passwords 
 
 More: [changing the master password, key formats, encryption](connections-details#the-vault) and
 [one-time codes from your phone](connections-details#one-time-codes).
+
+### Set up key sign-in
+
+rCommander can enter a key on an SSH server for you. Afterwards the connection signs in without the password.
+
+1. Select a stored SSH connection in the connection manager.
+2. Click **Set up key sign-in...** below its form.
+3. Check the server and the line in the question.
+4. Click **Add line**.
+
+rCommander adds this one line to `~/.ssh/authorized_keys` on the server and changes nothing else there. Then it
+signs in with the key alone. Only if that works does the connection use the key. A stored password stays stored.
+
+If rCommander may not write the file safely, it shows the line for you to copy. More:
+[Key sign-in in detail](connections-details#key-sign-in-in-detail).
 
 ### Shared credentials
 
@@ -381,7 +409,16 @@ rCommander then keeps a folder of connections up to date with it.
 3. Enter a *Name*, the *Plugin*, the *Address* and the API token, a kind of password for programs. Save.
 4. Click **Preview** to see what would change, then **Sync**.
 
-A sync never deletes a connection, even if its server left the inventory. More:
+A sync never deletes a connection, even if its server left the inventory.
+
+**New addresses.** The automatic sync keeps the address of a connection with stored secrets, and of a jump host on
+its way. The status bar tells you once that a new address waits.
+
+1. Choose **Inventories** in the connection manager and pick the inventory.
+2. Check the old and the new address of each server.
+3. Click **Take over** beside a server, or **Take over all**.
+
+More:
 [Inventories in detail](connections-details#inventories-in-detail).
 
 ## Connections of a plugin

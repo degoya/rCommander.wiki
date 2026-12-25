@@ -369,6 +369,7 @@ WSL distributions and servers count as drives here.
 
 Phones, tablets and cameras connect over USB (MTP). On Linux this needs gvfs, as in GNOME and KDE.
 
+- If a device sends nothing for 5 minutes while a file is read, rCommander says so. The copy does not hang.
 - Storages such as "Internal storage" and "SD card" are the top folders. A locked phone shows a hint instead of
   an empty list.
 - You can copy both ways (F5, F6), make folders (F7) and delete (F8), as far as the device allows. What it does

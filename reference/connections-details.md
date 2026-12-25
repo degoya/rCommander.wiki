@@ -143,6 +143,24 @@ and `X25519MLKEM768` for FTPS first. With them, recorded traffic stays unreadabl
 computer. A server that does not know them gets a classical one, `curve25519-sha256` for SSH. FTPS needs TLS 1.3
 for the new one. `sntrup761x25519` is not offered. There is nothing to set.
 
+### Key sign-in in detail
+
+[Set up key sign-in](connections#set-up-key-sign-in) keeps to these rules:
+
+- **The key** is an Ed25519 key made on your computer. Its private half is kept only in the vault. If the vault is
+  locked, rCommander asks for the master password.
+- **A key already in the vault** is used, never replaced.
+- **If the server already has the key**, nothing is written.
+- **New on the server:** a missing `.ssh` folder gets the rights 700, a missing `authorized_keys` 600. Existing
+  rights stay as they are.
+- **You add the line yourself** if your home folder, `.ssh` or `authorized_keys` belongs to another user or others
+  may write to it. The same goes for a link, a file over 1 MiB and a server that does not tell owner and rights.
+  Click **Copy line**, add it on the server, then click **Try sign-in**.
+- **If the connection breaks off**, the old sign-in keeps working. Set the key up again. rCommander then checks
+  first whether the line arrived.
+- **Not available** with an agent, a key file, a certificate, a shared credential or a secret source.
+- **An AI assistant** can neither start this nor answer the question.
+
 ## One-time codes
 
 Some servers ask for a verification code after the password, for example with PAM `google-authenticator` or Duo
@@ -518,6 +536,19 @@ everyone may read it (644). *Rights of a completed SFTP upload* (**Settings > Tr
 that. A copy that keeps the source's attributes sets those afterwards. A file overwritten in place keeps its own
 rights.
 
+### What the speed limit counts
+
+- It holds for SFTP, FTP and connections of a plugin, such as S3.
+- It does not hold for network drives, WSL folders, phones and cameras.
+- A copy from one server to another counts once.
+- Checking a file after the copy reads it again. Those bytes count too.
+- Packing, unpacking, checksums and virus checks count when their files are on a server.
+- Unpacking onto a server counts the unpacked files, not the archive.
+- The viewer and comparing by content are not limited.
+
+The limit is an average. SFTP fetches up to 2 MiB of a file ahead. S3 sends and fetches larger blocks at full speed
+and pauses in between. Your line can be busy for short moments.
+
 ## Editing in detail
 
 Whether rCommander asks before an upload, and checks the server's file first, is set under
@@ -637,7 +668,8 @@ name (`C:\100% done`) is plain text. `\\?\C:\x` is taken as `C:\x`, and `\\?\UNC
 - **Later syncs** run by themselves. *Inventory sync every (minutes)* (**Settings > Transfers > Servers**) sets
   how often; 0 means only when you ask.
 - **A server that left the inventory** is counted, never deleted.
-- **What a sync overwrites:** the connection's name, address, port and folder. If you rename or move one, the next
+- **What a sync overwrites:** the connection's name, address, port and folder. Some
+  [new addresses](#new-addresses-from-an-inventory) wait for you first. If you rename or move one, the next
   sync undoes it.
 - **What stays yours:** a connection's credentials, login script and drive-bar mark. After the first sync, also
   its user, protocol, note and tags.
@@ -650,6 +682,18 @@ name (`C:\100% done`) is plain text. `\\?\C:\x` is taken as `C:\x`, and `\\?\UNC
   [certificate question](#certificate-questions), never an unchecked connection.
 - **Your own plugin:** `rcommander plugin new --type inventory` starts one, see
   [Plugin development](plugin-development).
+
+### New addresses from an inventory
+
+- The automatic sync updates the name and folder of every server. Only the address of a connection with stored
+  secrets waits, and that of a jump host on its way.
+- You also find **Take over** under the form of the connection. Save or drop your changes there first.
+- The list shows up to 50 servers. More follow when these are done.
+- If the address changed again in the meantime, the connection stays as it is. The list then shows the newer one.
+- Open terminals and running transfers go on with the old server until they end. New ones use the new address.
+- The entry disappears when the inventory names the old address again or the server leaves it, and when you change
+  the address yourself.
+- **Sync** in this window takes over all addresses at once. **Preview** shows first which ones change.
 
 ## Plugin connections in detail
 
@@ -676,6 +720,9 @@ An assistant works through the MCP server. What it can do, and what stays yours,
 
 - A password manager's entry or a shared credential counts as a stored secret. Only you change the server, port,
   kind, user, jump host or proxy of such a connection.
+- The same goes for every jump host on the way to such a connection.
+- When an assistant syncs an inventory, a new address for such a connection [waits for you](#new-addresses-from-an-inventory).
+- Only you take a shared credential, or a login script that sends a secret, off a connection.
 - If the way leads through a proxy, only you change the jump host and proxy, even without a stored secret.
 - It may add, rename and delete proxies; a new address asks you first. The address of a stored proxy and its password
   change only in the window.

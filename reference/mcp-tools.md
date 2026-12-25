@@ -442,14 +442,16 @@ No tool here takes or returns a password, key or passphrase. A call that names o
 | `connections_set_favourite` | write | Shows or hides a connection as a drive-bar button |
 | `connections_set_folder_favourite` | write | The same for a folder with its servers |
 | `inventory_sources` | read | The [server inventories](connections#server-inventories) with their last sync, and the inventory plugins |
-| `inventory_refresh` | write | Syncs an inventory's folder. `preview` only shows the plan |
+| `inventory_refresh` | write | Syncs an inventory's folder. `preview` only shows the plan. Says how many new addresses wait for you |
 | `ssh_agent_identities` | read | The keys in your SSH agents: type, comment, fingerprint |
 | `plugin_connections_list` | read | Connections of plugins, such as S3 storage, with their location (`s3://<id>/`) and whether they are ready |
 
 - **A stored secret** shows only that it exists. A stored key also shows type, fingerprint and comment.
 - **Host, port, kind, user, jump host and proxy** of a connection with a stored secret change only in the window
   (`endpoint_change_needs_gui`). The secret would otherwise go to the new server. An SSH config import reports
-  such a host as refused.
+  such a host as refused. `inventory_refresh` takes its name and folder, and the address waits for you. The same goes for a jump host while such a connection
+  goes through it.
+- **A shared credential, or a login script that sends a secret,** is taken off a connection only in the window.
 - **A way through a proxy** changes only in the window too, even without a stored secret: the proxy and the jump host of
   the connection.
 - **A new host and port** [asks you first](mcp#before-data-goes-to-a-server).

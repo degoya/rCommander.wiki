@@ -272,6 +272,7 @@ when you close it.
 - **P** pauses or resumes the job under the cursor.
 - **Ctrl+Up** and **Ctrl+Down** change the order of waiting jobs.
 - **Del** removes a job. If it is running, you are asked first, and the file being written is removed.
+- **Speed limit (KiB/s)** limits [all transfers with servers](connections#limit-the-speed).
 
 A transfer that could not be finished waits as *Interrupted - resume or cancel*, also after a restart.
 
