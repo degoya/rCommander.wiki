@@ -77,6 +77,8 @@ Each new question waits for a second again. Without an answer, the call is decli
   The [theme editor](themes#the-editor) sets the colour of this frame as *Outline of the inactive cursor*.
 - **Fields:** text fields, lists and checkboxes always have a visible border. Each text field has a caption that stays while
   you type. The pale text in an empty field is only an example.
+- **Buttons:** in dialogs, an icon stands before the label, such as *OK* or *Copy*. **Settings > Appearance > Window** can
+  leave these icons out. Buttons that have only an icon keep it, and so does the button bar.
 - **Contrast:** in every built-in theme, text, selected names, errors and warnings have a contrast of at least 4.5:1 (WCAG
   AA). The theme editor warns you if your own theme has less. The theme **High contrast** uses black and white. See
   [Themes](themes).
@@ -117,6 +119,7 @@ screen reader finds one window with a title and nothing in it.
 The only exception is the **Windows menu bar**. rCommander normally draws its own menu bar, which a screen reader cannot
 read. If a screen reader is running when rCommander starts, it uses the Windows menu instead. This does not happen if you
 have already chosen a style yourself. To choose it, set **Settings > Appearance > Bars > Menu bar style** to *Windows menu*.
+The change shows at once. The Windows menu knows only a light and a dark grey look, not the colours of your theme.
 
 The toolkit that draws rCommander's window does not support screen readers yet. rCommander will follow as soon as a
 released version of it does.

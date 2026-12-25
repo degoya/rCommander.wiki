@@ -51,7 +51,8 @@ The settings are under **Settings > File lists > Rows**, unless stated otherwise
 - **Invisible characters** in a name show as a code, such as `\u{202e}`. So a file `photo\u{202e}gpj.exe` cannot
   pose as the picture `photoexe.jpg`. Joiners that an emoji or a script such as Persian needs stay as they are.
 - **Column widths** are the same for both panels and kept across restarts. The name takes the room that is left.
-  No column gets narrower than it can show.
+  No column gets narrower than it can show. Drag the gap left of a title to change a width; a double-click there
+  brings the standard back. Widths are in pixels at the standard font size and grow with the font.
 - **Folders** show `<DIR>` in the size column. In the brief view they show as `[name]`, and Left and Right move
   between the columns.
 - **Every other row** is tinted (*Alternate row colours*). The cursor and selected files keep their own colour.
@@ -325,7 +326,7 @@ Turn on *Use the ignore list* and fill *Ignore list*, one entry per line:
 - A `\` at the end: folders only.
 
 *Add selected* adds the selected entries, or the one under the cursor: on this computer with its full path,
-elsewhere by name. **View > Ignore list** switches the list on and off.
+elsewhere by name. **View > Ignore list** switches the list on and off. It can have up to 1,000 lines.
 
 ## Branch view in detail
 
@@ -376,9 +377,11 @@ Phones, tablets and cameras connect over USB (MTP). On Linux this needs gvfs, as
   `device://Pixel 8/Internal storage/Download`. Two devices with the same name are told apart by their id.
 - **A device does one thing at a time.** On Windows, its panel shows the file and the progress while files go to
   it. The list stays as it was. Ctrl+R, and copying a file that is on its way, say that the device is busy.
-  Afterwards both panels are read again. *Say when a transfer to a portable device is running* turns these
-  messages off.
-- Devices appear and disappear within a few seconds. *Show portable devices in the drive bar* turns them off.
+  Afterwards both panels are read again.
+- *Say when a transfer to a portable device is running* turns these messages off. Ctrl+R then waits for the
+  transfer, and a second copy of the same file starts like any other.
+- Each device stands in the drive bar under its own name. Devices appear and disappear within a few
+  seconds. *Show portable devices in the drive bar* turns them off.
 
 ### Network drives
 
@@ -470,8 +473,8 @@ The settings are under **Settings > Transfers > Copying**, unless stated otherwi
 - **F4** opens the editor set under **Settings > Programs > Programs**. If none is set, that is Notepad on Windows.
   Elsewhere it is the program in `$VISUAL` or `$EDITOR`, or else the system's own.
 - **Shift+F6** can also change only upper and lower case.
-- **F7** offers the name under the cursor, a file's without the extension. Type to replace it. Two settings
-  change this. The cursor lands on the new folder.
+- **F7** offers the name under the cursor: a file's without the extension, a folder's whole. Type to
+  replace it. Two settings change this. The cursor lands on the new folder.
 
 ### The copy dialog
 
@@ -577,7 +580,8 @@ The settings are under **Settings > Transfers > Queue**.
 - **Each job** shows its kind, source, target, place, progress and state: *Waiting*, *Counting*, *Running*,
   *Waiting for an answer*, *Done*, *Cancelled* or *Failed*. A running job has a coloured stripe and shows its
   file, speed and time left. The line under the list shows the speed of all running jobs together.
-- **The place column** shows *Local*, the server or the share. It is left out while all jobs share one.
+- **The place column** shows what the job waits for: *Local* for the drives here, the server or the share. Or it says
+  *Runs at once*. It is left out while all jobs share one.
 - **The window** stays above the main window, minimizes with it and opens where you left it. Ctrl+Shift+Q brings
   it to the front. Escape, F10 or X closes it. When a job asks a question, the main window comes to the front,
   where the question is.
@@ -594,7 +598,9 @@ The settings are under **Settings > Transfers > Queue**.
   the panels then counts them as *N more in the background*.
 - **Order:** a running job keeps its place. A paused waiting job lets those behind it go first. New jobs can
   join at any time.
-- **Interrupted transfers** come back paused after a restart; see [Transfers](connections#transfers).
+- **Interrupted transfers** come back paused after a restart; see [Transfers](connections#transfers). These
+  are copies and moves between folders of this computer, and to or from a saved server. Other jobs end when you quit:
+  deleting, packing, checksums, and copies over a quick connection or a plugin drive.
 
 ### Keys
 
@@ -735,10 +741,10 @@ cursor, selection and scroll position stay. Changing between rCommander's own wi
 archives are never read this way, network drives only with *On return, also network drives and shares*.
 
 **After a command in the terminal** the panels are read again too, for local and WSL terminals; see
-[Terminal](terminal#new-files-show-at-once).
+[Terminal](terminal#new-files-show-at-once). This works without the file watcher.
 
 **The file watcher** reads a panel as soon as its folder changes. You can also switch it with *Switch the file
-watcher on or off* in the command palette.
+watcher on or off* in the command palette. Search results are not watched. The cursor and selection stay.
 
 - A WSL folder, or one the system does not report on, is checked once a second.
 - With many changes the panel is read about once a second at most, less often for large folders.

@@ -45,6 +45,17 @@ You can narrow the search down:
 - **Faster on Windows:** *Everything* uses the index of the program
   [Everything](tools-details#everything), if it is running.
 
+### Saved searches
+
+Keep a search you need often under a name.
+
+1. Set the conditions on the tabs *General* and *Advanced*.
+2. On the tab *Saved searches*, type a name and click **Save**.
+
+To use it again, click it there, or move to it with the arrow keys. It fills the fields. **Enter** starts the search.
+**Delete** removes it at once, without a question. More:
+[Saved searches in detail](tools-details#saved-searches-in-detail).
+
 ### Selecting duplicates
 
 Find files can list files that you have more than once.

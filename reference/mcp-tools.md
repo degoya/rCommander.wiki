@@ -207,6 +207,9 @@ linking, renaming and synchronizing refuse them too (`sensitive_path`).
 | Tool | Class | What it does |
 | --- | --- | --- |
 | `files_search` | read | Finds files and folders by name, content, size, date, attributes, kind and depth |
+| `searches_list` | read | The [saved searches](tools#saved-searches) with their conditions |
+| `searches_save` | write | Saves a search under a name |
+| `searches_delete` | destructive | Deletes a saved search |
 | `files_find_duplicates` | read | Finds files of the same size and contents, optionally the same name |
 | `files_disk_usage` | read | The largest subfolders (1 to 3 levels) and files of a folder |
 | `files_read_text` | read | Part of a file as text: 256 KiB, up to 4 MiB |
@@ -217,6 +220,9 @@ linking, renaming and synchronizing refuse them too (`sensitive_path`).
 
 - **Search:** names and contents may be regular expressions, contents with an encoding. A page has 100 hits, at
   most 1000. Cancelling the call stops the search.
+- **Saved searches:** `saved` runs one by its name with `files_search`. One that finds duplicates needs
+  `files_find_duplicates`. Only `panel`, `paths`, `limit` and `cursor` may stand beside it. It is checked like a search
+  written out. Replacing a stored one asks you first.
 - **Search by a plugin's field:** `plugin_field` takes
   `{"field": "image.width.px", "compare": ">=", "value": "1920"}`. Errors are `search_field_unknown`,
   `search_field_compare` and `search_field_value`.
@@ -428,6 +434,8 @@ No tool here takes or returns a password, key or passphrase. A call that names o
 | `connections_folder_delete` | destructive | Deletes a folder: empty, or with everything in it |
 | `credentials_save` / `credentials_move` | write | Adds, renames or moves a shared credential, without its secret |
 | `credentials_delete` | destructive | Deletes a shared credential **with its secrets** |
+| `proxies_save` | write | Adds or renames a [proxy](connections#through-a-proxy), without its password |
+| `proxies_delete` | destructive | Deletes a proxy that no connection uses |
 | `connections_import_ssh_config` | write | Imports the hosts of an SSH config |
 | `import_total_commander` | write | Imports settings and connections of Total Commander |
 | `import_remote_desktop_manager` | write | Imports SSH connections from an `.rdm` export without a master key |
@@ -439,9 +447,11 @@ No tool here takes or returns a password, key or passphrase. A call that names o
 | `plugin_connections_list` | read | Connections of plugins, such as S3 storage, with their location (`s3://<id>/`) and whether they are ready |
 
 - **A stored secret** shows only that it exists. A stored key also shows type, fingerprint and comment.
-- **Host, port, kind, user and jump host** of a connection with a stored secret change only in the window
+- **Host, port, kind, user, jump host and proxy** of a connection with a stored secret change only in the window
   (`endpoint_change_needs_gui`). The secret would otherwise go to the new server. An SSH config import reports
   such a host as refused.
+- **A way through a proxy** changes only in the window too, even without a stored secret: the proxy and the jump host of
+  the connection.
 - **A new host and port** [asks you first](mcp#before-data-goes-to-a-server).
 - **FTP** logs in with a password or anonymously (`auth_unsupported`). A password login needs a user, and there is no
   terminal view. `ftps` is explicit TLS, `ftps_implicit` uses port 990. `connections_get` also names the data mode
@@ -449,6 +459,8 @@ No tool here takes or returns a password, key or passphrase. A call that names o
 - **Control characters** such as line breaks in a name, user or start folder are refused (`control_character`).
 - **Jump hosts:** `jump_id` names the saved SSH connection to go through, and 0 connects directly. A circle is
   `jump_cycle`. More than four hops are `jump_chain_too_long`.
+- **Proxies:** `proxy_id` names the proxy of a connection. It excludes `jump_id` (`proxy_with_jump`). Type, host, port and
+  user of a stored proxy, and its password, are yours (`gui_only`).
 - **Shared credentials:** changing the user, or linking a connection to one, is yours (`gui_only`). After a delete,
   the connections use their own user and secrets.
 - **Drive-bar buttons:** at first, the connections and folders at the top of the tree have one. The drive menu
@@ -656,7 +668,7 @@ A backup gets a name by itself; the tool takes no path. Backups are protected fi
 | `keymap_list` | read | The keys with action, command, and whether you changed them or the window keeps them |
 | `theme_list` | read | The [themes](themes): light or dark, built in or yours, and the ones in use |
 | `theme_select` | write | Chooses the theme for light or dark mode, at once |
-| `plugins_list` | read | The [plugins](plugins): versions, kind, state, permissions and signing key. For one, also its latest calls |
+| `plugins_list` | read | The [plugins](plugins): versions, kind, state, permissions and signing key. For one, also its latest calls, as many as *Latest calls listed per plugin* says |
 | `update_status` | read | The version, the channel, the last check and a newer version, if there is one |
 | `update_check` | read | Checks for a newer version. Changes no file |
 

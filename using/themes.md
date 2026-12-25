@@ -47,6 +47,10 @@ Each theme has a light and a dark version.
 You cannot change a built-in theme, but you can [change a copy](#own-themes). Their text has a contrast of at least 4.5:1.
 Errors, warnings and success messages reach this in your own themes too.
 
+**The Mac look** also uses the fonts San Francisco and Menlo and a transparent title bar. The accent colour comes from
+macOS's System Settings. Switch it off under **Settings > Appearance > Window > Mac look on macOS**: rCommander then looks
+as on Windows and Linux, with the normal title bar. The menus stay at the top of the screen either way.
+
 While a contrast theme is on in Windows, rCommander uses its colours instead of yours. See
 [Accessibility](accessibility#seeing-the-window).
 

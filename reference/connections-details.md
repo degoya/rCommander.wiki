@@ -50,6 +50,7 @@ files. *Name*, *Host*, *Port*, *User*, *Password*, *Key passphrase* and *Notes* 
 | --- | --- |
 | *Protocol* | *SSH*, *FTP (unencrypted)*, *FTPS (explicit TLS)* or *FTPS (implicit TLS)* |
 | *Jump host* | [Another server to go through](#jump-hosts-in-detail) |
+| *Proxy* | [A proxy to go through](#proxies-in-detail) |
 | *Credential* | *Its own*, or a [shared credential](#shared-credentials-in-detail) |
 | *Log in with* | *Password*, *Private key*, *SSH agent or Pageant*, *Keyboard-interactive* (for a server that asks by prompt only) or *Anonymous* |
 | *Private key file* | The key's path; **Browse...** opens the file dialog in `~/.ssh` |
@@ -67,7 +68,7 @@ files. *Name*, *Host*, *Port*, *User*, *Password*, *Key passphrase* and *Notes* 
 unreadable key file, a wrong passphrase or a locked vault count too. A name, user or start folder may hold no
 line break or other control character.
 
-**Changing host, port, user or jump host** applies from the next use. Panels on the connection leave it, and its
+**Changing host, port, user, jump host or proxy** applies from the next use. Panels on the connection leave it, and its
 port forwards end. Open terminals and running jobs finish on the server they began on.
 
 ## Testing a connection
@@ -153,7 +154,8 @@ contains `verification code`, `one-time`, `OTP` or `token`. Without a seed the q
 and codes never appear in logs.
 
 - *Answer one-time code questions at the SSH login* (**Settings > Terminal > SSH**) switches this off.
-- If the server asks only after the login, use a login script with the step *Send one-time code*.
+- If the server asks only after the login, use a login script with the step *Send one-time code*. It sends the
+  code even while that setting is off.
 - **From a password manager:** *One-time code from*, beside the seed field, picks an entry there. The password
   manager makes the code; its seed never reaches rCommander. The entry comes before a seed you typed in. The
   Windows Credential Manager cannot do this.
@@ -327,6 +329,23 @@ certificate*), *Fingerprint (SHA-256)* and *Trusted since* (in UTC). Nothing the
   off.
 - An export carries a connection's jump host.
 
+## Proxies in detail
+
+- **Types:** *SOCKS5* and *HTTP (CONNECT)*, each with or without a login. Only SSH connections use a proxy. FTP, quick
+  connections and an encrypted way to the proxy are not supported.
+- **Names:** the proxy looks up the server's name, not this computer. A name that only the proxy knows works.
+- **With jump hosts:** choose the proxy on the first jump host. A connection has a jump host or a proxy, not both.
+- **Password:** it is stored in the vault. A proxy with a user but no stored password ends the connection with a message.
+- **Login:** SOCKS5 allows 255 bytes each for user and password. For HTTP, the user name may hold no colon.
+- **Changing** type, host, port or user applies from the next use, as with a connection. A new password alone leaves
+  open sessions as they are.
+- **Deleting:** a proxy in use cannot be deleted. Give its connections another one first.
+- **Transfers** that lost their connection try again while the proxy cannot be reached. If the proxy refuses, the job
+  pauses.
+- **Export:** a file with proxies needs rCommander 0.52 or newer. A connection is not imported if its proxy, or a
+  jump host on its way through a proxy, is missing. Tick those in the import as well.
+- **Import with another address:** a file without the password removes the one stored here. The import warns you.
+
 ## Port forwards in detail
 
 - **In the form** you can also give a forward a *Name (optional)* and tick *Start with the session*. It then
@@ -455,7 +474,7 @@ all servers.
   minutes.
 - **Links** show at once, as links. What a link points to is asked when you enter, open or copy it; a link to a
   folder then shows as a folder. *Look up FTP links when listing* (same tab) asks for up to 64 links of each
-  listing instead.
+  listing instead. That takes one or two requests per link, and the links show last. It counts for new connections.
 - **Passive and active mode:** passive is the default. Active mode accepts exactly one data connection, from the
   server's address. In both modes data goes only to the server's own address.
 - **Encoding of file names,** where the server does not offer UTF-8: Latin-1 by default, or UTF-8. The form has
@@ -618,6 +637,8 @@ name (`C:\100% done`) is plain text. `\\?\C:\x` is taken as `C:\x`, and `\\?\UNC
 - **Later syncs** run by themselves. *Inventory sync every (minutes)* (**Settings > Transfers > Servers**) sets
   how often; 0 means only when you ask.
 - **A server that left the inventory** is counted, never deleted.
+- **What a sync overwrites:** the connection's name, address, port and folder. If you rename or move one, the next
+  sync undoes it.
 - **What stays yours:** a connection's credentials, login script and drive-bar mark. After the first sync, also
   its user, protocol, note and tags.
 - **What is left out and counted:** a host with a broken name, address or folder, and a machine without an
@@ -654,7 +675,10 @@ An assistant works through the MCP server. What it can do, and what stays yours,
 [MCP server](mcp#what-an-assistant-may-do) and its [Security](mcp#security). For connections, also:
 
 - A password manager's entry or a shared credential counts as a stored secret. Only you change the server, port,
-  kind, user or jump host of such a connection.
+  kind, user, jump host or proxy of such a connection.
+- If the way leads through a proxy, only you change the jump host and proxy, even without a stored secret.
+- It may add, rename and delete proxies; a new address asks you first. The address of a stored proxy and its password
+  change only in the window.
 - Of a key's certificate it sees key ID, serial number, user names, validity and the CA's fingerprint, never the
   text.
 - A login over plain FTP is refused until you agree: *Allow it in rCommander first*. The question waits in the

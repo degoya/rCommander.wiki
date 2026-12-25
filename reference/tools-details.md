@@ -38,7 +38,24 @@ last one was.
 - The X and Alt+F4 do the same as Esc. The one exception is [a line you are typing](#editing-keys) in the compare window.
 
 **Settings > Appearance > Window > Dialogs in windows of their own** switches this off. Everything then opens over the
-main window, and Esc closes the top one. [All dialogs it covers](settings#appearance--window)
+main window, and Esc closes the top one. The setting covers:
+
+| Windows | The main window meanwhile |
+| --- | --- |
+| Connection manager, login-script editor, workspaces, user commands, button bar | You can go on working |
+| Find files, compare and synchronize, Lister, disk usage, results of checksums and of the virus check | You can go on working |
+| Multi-rename, select duplicates, file filter, folder tree, hotlist, properties | Waits |
+| Backup, restore, export and import, quick connect, network drives, *Run command* | Waits |
+| Pack, unpack, creating checksums, start of the virus check | Waits |
+| Copy, move, delete, new folder or file, with their questions and the progress window | Waits |
+| Questions: an assistant's call, host keys and certificates, a plugin, the vault, an archive's password | Waits |
+| Questions: quitting, an edited server file, a large download, the parameters of a command | Waits |
+| The question of *Synchronize directories* | Only its own window waits |
+
+The settings and the internal associations always have a window of their own. The queue has
+[its own setting](panels-details#the-window).
+
+Each window is as large as its form needs, at most as large as the screen. A long list in it scrolls.
 
 ## Find files in detail
 
@@ -109,6 +126,22 @@ but it takes longer.
 
 The hits come in groups, and *Feed to listbox* keeps them. A hard link, a second name for one file, is no copy. Archives are
 not searched for duplicates.
+
+### Saved searches in detail
+
+- **What is kept:** every condition of the other two tabs. *Not older than* counts from the day you search. A date stays
+  that date.
+- **Start folders** are kept only if you tick *Save the start folders too*. Otherwise the search starts in the panel's
+  folder. A kept folder with a drive letter, such as `C:\Data`, is always the one on this computer. One without, such as
+  `/data`, is looked up on the drive or server the panel shows.
+- **Opening Find files again** starts in the panel's folder. Click the saved search again to get its own folders back.
+- **Names** have up to 64 characters. Capital and small letters make no difference. For a name in use, rCommander asks
+  before it replaces the search.
+- **A missing plugin:** the window says so, and the search does not run without that condition.
+- **Conditions without a field:** an assistant can save some that this window cannot show. It says so and leaves your
+  fields as they are.
+- **Limits:** 200 searches, 16 KiB each and 256 KiB together, with up to 64 start folders each. A settings export does
+  not contain them.
 
 ## Selecting duplicates in detail
 
@@ -182,16 +215,18 @@ that off. If you open one of several selected files with Shift+F3, they stay on 
 
 The size goes from 6 to 72 points and stays with this Lister, also with N and P. The status line shows it.
 
-On **Settings > Viewer > Display**, *A changed text size* can save each change for the next Lister. Ctrl+0 then
-saves 13. *Ctrl+wheel, Ctrl++ and Ctrl+- change the viewer's text size* switches the keys off.
+On **Settings > Viewer > Display**, *A changed text size* can save each change for every viewer. This changes the
+setting *Viewer font size* itself, and Ctrl+0 then sets it back to 13.
+
+*Ctrl+wheel, Ctrl++ and Ctrl+- change the viewer's text size* switches the keys off. Ctrl+wheel then scrolls. In Quick View, Ctrl+Num+ and Ctrl+Num- then select and unselect everything in the panel.
 
 ### Images
 
-- Pictures over 32 million pixels are shown scaled down. The status line has the real size. The limit is
+- Pictures over 32 million pixels are shown scaled down. The status line and the zoom use the real size. The limit is
   **Settings > Viewer > Display > Largest picture shown at full detail (megapixels)**.
 - A damaged or too large picture gives a message.
 - **7** shows the EXIF of JPEG, PNG and WebP: *Image*, *Photo*, *GPS*, *Interoperability* and *Thumbnail*. *Show a
-  photo's EXIF beside the picture* switches it off.
+  photo's EXIF beside the picture* switches it off. Only this part of the file is read for it.
 
 ### Certificates and keys
 
@@ -219,8 +254,9 @@ certificate expires*; 0 never warns.
 ### DOS text
 
 `.nfo` and `.diz` files open in the DOS character set (code page 437), unwrapped, so that their drawings stay whole. **S**
-shows any text this way, **A** goes back to ANSI. Under **Settings > Viewer > Formats** you set the extensions and
-*Let the blocks of DOS art touch*.
+shows any text this way, **A** goes back to ANSI. A file that is clearly UTF-8 or UTF-16 keeps its encoding. Under
+**Settings > Viewer > Formats** you set the extensions and *Let the blocks of DOS art touch*. With no
+extensions, no file opens as DOS text by itself.
 
 ### Markdown
 
@@ -229,7 +265,7 @@ shows any text this way, **A** goes back to ANSI. Under **Settings > Viewer > Fo
 - **Selecting:** drag, or Shift+click to extend. A double-click takes a word, a triple click a line. Copies are plain
   text.
 - **Code blocks** are coloured for Rust, JSON, YAML, TOML, INI, shell, Python, JavaScript, TypeScript, SQL, C, C++,
-  PowerShell, XML, HTML and diff.
+  PowerShell, XML, HTML and diff. A block that names no language, or another one, stays plain.
 - **Links** open only on a click, and only `http`, `https` and `mailto`. Point at a paragraph to see its links.
 - **Images** are not loaded, and HTML is shown as text.
 
@@ -238,7 +274,7 @@ opened afterwards. With the preview off, 5 still shows it.
 
 ## Quick View in detail
 
-On servers, devices and in archives it waits until the cursor rests.
+Files on this computer show at once. On servers, devices and in archives it waits until the cursor rests.
 **Settings > Viewer > Display > Quick View waits on servers (milliseconds)** sets the wait; 0 means none. A changed text
 size stays while the cursor moves on.
 

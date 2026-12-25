@@ -163,9 +163,9 @@ rCommander can read RAR archives, but not make or change them. It uses the progr
 - **Windows:** install WinRAR.
 - **Linux and macOS:** install the package `unrar`.
 
-rCommander looks in `Program Files\WinRAR` and in the folders of your `PATH`. On Linux and macOS it also looks in
-`/opt/homebrew/bin` and `/usr/local/bin`. For a program somewhere else, enter it at *UnRAR program* under **Settings >
-Programs > Programs**. The line below the field shows which one was found.
+rCommander looks in `Program Files\WinRAR` and in the folders of your `PATH` that start at a drive or at `/`. On Linux
+and macOS it also looks in `/opt/homebrew/bin` and `/usr/local/bin`. For a program somewhere else, enter it at *UnRAR
+program* under **Settings > Programs > Programs**. The line below the field shows which one was found.
 
 A `.rar` then opens with **Enter** like a folder. You can view files, copy them out with F5 and unpack with Alt+F9.
 Open a set of several parts by its first part.
@@ -231,7 +231,10 @@ your confirmation; see [MCP server](mcp).
 
 A folder counts as an entry even if the archive names it only in the paths of its files. An archive beyond a limit is
 refused with an error. You can change only the last limit: *Archive decoder memory (MiB)* under **Settings > Folders >
-Advanced**. Raise it only for an archive you trust.
+Advanced**. Raise it only for an archive you trust. It counts for archives you open afterwards.
+
+256 MiB is more than any usual setting of xz or 7-Zip needs. The archive itself says how much it wants. If that is
+over the limit, rCommander refuses the archive before it takes any memory. So a tiny crafted file cannot take gigabytes.
 
 ### Names Windows cannot store
 

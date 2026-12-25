@@ -302,6 +302,22 @@ Some servers can be reached only through another server, often called a bastion.
 Then choose the bastion under **Jump host** in the form of the server behind it. More:
 [Jump hosts in detail](connections-details#jump-hosts-in-detail).
 
+## Through a proxy
+
+Some networks let you out only through a proxy. rCommander can send SSH connections through a SOCKS5 or HTTP proxy.
+You enter the proxy once, and many connections can use it.
+
+**The proxy's own password travels to it unencrypted.** Do not use one there that you need elsewhere. Your SSH login
+stays encrypted all the way to the server.
+
+1. Press **Ctrl+F** and click **New proxy**.
+2. Fill in *Name*, *Type*, *Host* and *Port*. Your administrator has them.
+3. If the proxy asks for a login, enter *User* and *Password*. Click **Save**.
+4. Open the form of your SSH connection, choose the proxy under **Proxy** and click **Save**.
+
+Terminal, files and port forwards of this connection now use the proxy. If the proxy fails, the connection fails:
+rCommander never tries the direct way instead. More: [Proxies in detail](connections-details#proxies-in-detail).
+
 ## Port forwards
 
 A port forward makes a service on the server's network reachable on your own computer, as `ssh -L` does. For
@@ -396,6 +412,8 @@ More: [Plugin connections in detail](connections-details#plugin-connections-in-d
 | *The vault is locked. Unlock it in rCommander.* | Enter the master password |
 | *This SSH server is not trusted yet.* | Answer the question, see [Host keys](#host-keys) |
 | *This SSH server presented a host key different from the stored one.* | The server's key changed, see [Host keys](#host-keys) |
+| *The proxy cannot be reached or did not answer in time.* | Check the proxy's host and port, see [Through a proxy](#through-a-proxy) |
+| *The proxy refused the login.* | Check the user and password of the proxy |
 | *The connection was lost.* | The next use connects again |
 | *The SSH server does not offer SFTP.* | You can log in, but the server gives no access to files |
 

@@ -122,8 +122,9 @@ It finds the pages of the settings too, such as *Settings: Appearance > Bars*. A
 - **Hold Alt** in a dialog to see underlined letters. Alt with the letter presses that button, ticks that
   checkbox or goes to that field. On a button or checkbox, the letter alone is enough. On very long settings
   pages the last rows have no letter.
-- **F10** closes a dialog like Esc. Without a dialog it quits rCommander. If copies are still running, you are
-  asked first, and they go on at the next start. In a terminal, F10 goes to the shell.
+- **F10** closes a dialog like Esc. Without a dialog it quits rCommander. If jobs are still running, you are
+  asked first. Copies and moves usually come back paused at the next start; other jobs end. In a terminal, F10 goes
+  to the shell.
 
 You can change F10 and show the letters all the time under **Settings > Keyboard > Keys**. The question before
 quitting is under **Settings > Transfers > Copying**. More is in [Accessibility](accessibility), also
@@ -165,7 +166,8 @@ previous one. A page opens on the tab you used last.
 4. Click **OK** or **Apply**. Only then does the new key work.
 
 **Remove key** takes a key away, **Reset** brings back the standard one, and **Reset all** does so for every
-row. Some keys are locked because the window needs them, such as Tab and Esc. Hover over one to see why.
+row. Changed rows are marked. Some keys are locked because the window needs them, such as Tab and Esc. Hover
+over one to see why.
 
 A punctuation key or an umlaut stays on the same physical key when you switch the keyboard layout. A terminal
 that is already open keeps its old keys until you open it again. Your keys survive updates and are part of the

@@ -66,9 +66,14 @@ These settings are under **Settings > Updates**. Their ranges are in the
 | Setting | What it is for |
 | --- | --- |
 | **Hours between checks** | How often rCommander looks |
-| **Channel** | *Stable* offers finished versions. *Beta* also offers previews. You are never offered an older version than yours |
+| **Channel** | *Stable* offers finished versions. *Beta* also offers previews |
 | **Update source** | A mirror: an `https://` folder with the same files. They are checked just as strictly |
 | **Proxy for updates** | Empty uses the system's proxy, `direct` uses none. Or enter `http://host:port` or `https://host:port` |
+
+**With Beta** you also get the finished version that follows a preview. You are never offered an older version than yours.
+
+**A mirror** holds `rcommander-update-stable.json`, `rcommander-update-beta.json` and the packages below them, as GitHub
+does. **The system's proxy** is the one in the Windows Internet options, or in `HTTPS_PROXY`; `NO_PROXY` names exceptions.
 
 A proxy that asks for a login does not work. Use **Copy download address** on the page and fetch the file yourself.
 

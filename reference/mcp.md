@@ -71,6 +71,8 @@ Server** you can:
 - copy the token, or make a new one
 - choose **New token at every start**
 
+While the server is off, no assistant gets in, over HTTP or stdio.
+
 Each change works at once. A new port or token
 restarts the server, and the old token stops working. An HTTP client then needs the new token.
 `rcommander mcp` finds it by itself.
@@ -213,8 +215,8 @@ These rules hold whatever rights you set.
   passwords in any spelling, and word for word the secrets from your unlocked vault. A private key
   becomes `[private key redacted]`. This covers file text, terminal screens and
   command output. An answer that cannot be checked is not sent. The error log is masked before it is stored.
-- **A stored secret stays with its server.** Only you change the host, port, kind, user or jump host of such a
-  connection.
+- **A stored secret stays with its server.** Only you change the host, port, kind, user, jump host or proxy of such
+  a connection. A way through a proxy is always yours to change.
 - **A changed connection asks again.** A new server, port, user or key takes back its *Allow here for
   30 min*, whoever made the change.
 - **Trust is yours.** The questions about [host keys](connections#host-keys) and FTPS certificates appear

@@ -69,6 +69,9 @@ file and pastes the path of the file. This works on Windows only.
 In other terminals the file goes into your temporary folder. In WSL you get its path under `/mnt`. The file is removed
 when the terminal closes.
 
+*Ctrl+Alt+V pastes an image as a file path* under **Settings > Terminal > Copy and paste** switches this off. The key then
+pastes nothing, and the status line says so.
+
 If there is no text on the clipboard, Ctrl+V goes to the program. Programs that can paste a picture themselves then do
 so.
 

@@ -100,8 +100,8 @@ is stored once. An AI assistant can read and clear this log and change the limit
 After a driver reset, standby or a change of graphics card, rCommander's windows may stay blank. A Windows message box then
 asks whether to restart rCommander:
 
-- **Yes** keeps your tabs and places. Transfers continue at the next start. **Unsaved changes in the compare window are
-  lost.** The box says so if there are any.
+- **Yes** keeps your tabs and places. Copies and moves usually come back paused at the next start; other jobs end.
+  **Unsaved changes in the compare window are lost.** The box says so if there are any.
 - **No** leaves the window as it is.
 
 **Settings > Appearance > Window > Ask to restart when the graphics are lost** switches the question off.

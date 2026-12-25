@@ -199,7 +199,8 @@ Two more switches are on the **Virus check** tab. Both are off at first, and bot
   bar then shows the numbers.
 - If the scanner cannot be asked, the status bar says that the new files were not checked, and why.
 - A finding changes nothing. The file stays until you decide.
-- Network drives, shares and phones do not count as servers. What you unpack to a server or a phone is not checked.
+- Network drives, shares, phones and cameras do not count as servers. What you unpack to a server,
+  phone or camera is not checked.
 - A copy that had already started when you ticked the switch is not checked. If you quit rCommander before the check has
   run, it is not made up for later. A copy that goes on after a restart checks only what it finishes then.
 

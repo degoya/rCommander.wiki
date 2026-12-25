@@ -184,8 +184,8 @@ These entries have a warning and are not ticked:
 - **A network share or device path** as a favourite, tab, start folder or key file. Opening it sends your Windows sign-in to that
   server.
 
-If a theme or a jump host is missing here, the connection is imported without it. If a port
-forward could not be added, the table says so after the import.
+If a theme or a jump host is missing here, the connection is imported without it. The exception is a way through
+a proxy: if a part of it is missing, the connection is not imported. If a port forward could not be added, the table says so after the import.
 
 A whole file is refused, and nothing changes, if:
 
