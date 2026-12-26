@@ -85,7 +85,7 @@ macOS**. Ctrl then shows as ⌃.
 ## Keys of the panels
 
 These keys work while the active panel shows its files. While it shows a terminal, the keys go to the
-shell, except those marked *also in a terminal*.
+shell, except those marked *also in a terminal* or *only in a terminal*.
 
 *Name* is what you enter for a key's action in a [command of your own](commands).
 
@@ -261,6 +261,7 @@ Some places have no recycle bin at all: see [File operations](panels#file-operat
 | Ctrl+Shift+Ö / Ctrl+Shift+;, Ctrl+Shift+^ / Ctrl+Shift+\` | New terminal, with a shell choice | `terminal.open` |
 | Ctrl+Ä / Ctrl+' | Terminal over the whole window width, and back (also in a terminal) | `terminal.maximize` |
 | Ctrl+Alt+V | Paste the clipboard's image into the terminal as a file path (also in a terminal) | `terminal.paste_image` |
+| Ctrl+Shift+G | Search in the terminal's output (only in a terminal) | `terminal.find` |
 | Ctrl+Enter | Name under the cursor into the command line | `cmdline_insert_name` |
 | Ctrl+Shift+Enter | Full path under the cursor into the command line | `cmdline_insert_path` |
 | Ctrl+P | The panel's folder into the command line | `cmdline_insert_folder` |
@@ -403,6 +404,7 @@ The drive menu lists every drive, also those behind the drive bar's `»`.
 | N | Next file: of the panel, or of the marked files you opened the viewer with |
 | P | Previous file of the same |
 | F2 | Read the file again |
+| Shift+F | Follow the file: show new lines as it grows, or stop |
 | F7, Ctrl+F | Search for text, with or without case, or for hex bytes |
 | F3 | Find next |
 | Shift+F3 | Find previous |
@@ -565,12 +567,13 @@ When you synchronize folders:
 
 ### Terminal (only in rCommander)
 
-Every key goes to the shell, except the keys in this table and these three:
+Every key goes to the shell, except the keys in this table and these four:
 
 - the key that switches between file list and terminal: Ctrl+Ö or Ctrl+^, on a US keyboard Ctrl+; or
   Ctrl+`, on a French one Ctrl+²
 - the terminal over the whole window: Ctrl+Ä, on a US keyboard Ctrl+'
 - the list of the terminal's sessions: Ctrl+Shift+A
+- the search in the terminal's output: Ctrl+Shift+G, on a Mac also Cmd+F
 
 | Key | Action |
 | --- | --- |
@@ -584,6 +587,8 @@ Every key goes to the shell, except the keys in this table and these three:
 | Right click without a selection | Paste (Windows) |
 | Shift+mouse | Select text even while a program such as Claude Code or vim takes the mouse |
 | Shift+PgUp, Shift+PgDn, mouse wheel | Scroll back through the history |
+| Enter, Shift+Enter | In the search bar: the next match, the one before |
+| Esc | In the search bar: close it, the terminal has the keyboard again |
 | 1-9 | In the shell choice: start that shell |
 | Enter | In the shell choice: start the shell under the cursor |
 | Esc | In the shell choice: cancel |
@@ -591,7 +596,8 @@ Every key goes to the shell, except the keys in this table and these three:
 A program that takes the mouse gets the wheel, the middle and the right button itself. Examples are tmux
 with `mouse on`, htop and Midnight Commander. Hold Shift to keep them for the terminal.
 
-You can turn off most of these keys under **Settings > Terminal > Copy and paste**.
+You can turn off most of these keys under **Settings > Terminal > Copy and paste**, and the search
+under **Settings > Terminal > Shell**.
 
 ### Function-key bar and mouse
 

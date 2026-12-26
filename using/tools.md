@@ -104,6 +104,7 @@ The most important keys:
 | --- | --- |
 | N / P | Next / previous file. If files were selected, only those |
 | F7 or Ctrl+F | Search; F3 goes to the next match, Shift+F3 to the previous one |
+| Shift+F | Follow a growing log file, on or off |
 | Ctrl+A, Ctrl+C | Select all, copy. You can also select with the mouse |
 | Ctrl++ / Ctrl+- | Larger / smaller text. Ctrl with the mouse wheel works too |
 | W | Wrap long lines, on or off |
@@ -124,6 +125,17 @@ What Lister shows:
   audio and video.
 
 To use another program for F3, set it under **Settings > Programs > Programs > Viewer (F3)**.
+
+### Follow a log file
+
+1. Open the file with **F3**.
+2. Press **Shift+F** or tick **Follow** at the top right. The view jumps to the end.
+3. New lines now appear by themselves. Press **Shift+F** again to stop.
+
+Scroll up to read in peace: the view stays there. **End** takes you back, and it runs along again.
+
+This works for text files on your computer and on SFTP and FTP servers.
+[More](tools-details#following-a-file)
 
 ## Quick View (Ctrl+Q)
 

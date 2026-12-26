@@ -521,9 +521,8 @@ local time) and the reason. rCommander never switches the check off.
 **How many at once.** Two transfers per server and four in all, unless you change it under
 **Settings > Transfers > Queue**.
 
-**Between two servers** the data streams through rCommander, with no copy on your disk. You can also copy
-between two folders on one server. If the target fails, the error says so (*On the target:*). A connection lost
-on either side is resumed.
+**Between two servers** the data streams through rCommander, with no copy on your disk. If the target fails, the
+error says so (*On the target:*). A connection lost on either side is resumed.
 
 **Resuming** needs a source with the same size and time, and an end of the `.rcpart` part that matches. A move
 compares the whole of a part it did not begin itself, because its source goes afterwards. An FTP server must also
@@ -536,11 +535,36 @@ everyone may read it (644). *Rights of a completed SFTP upload* (**Settings > Tr
 that. A copy that keeps the source's attributes sets those afterwards. A file overwritten in place keeps its own
 rights.
 
+### Copies within one server
+
+Copy or move between two folders of the same SSH connection, and the server does the work. The contents do not
+cross your line. Progress, pause, cancel and the questions about existing files work as always.
+
+The server needs OpenSSH 9.0 or newer, or another server with the SFTP extension `copy-data`. Otherwise rCommander
+copies through this computer, as before. It also does so for:
+
+- files under 1 MiB
+- copies with *Verify after copy*
+- a part file you resume
+- files opened as root
+- two connections, even to the same server
+- a file the server refuses to copy.
+
+- **Pause and cancel** act after the piece the server is working on, usually within a second.
+- **When the connection breaks**, the copy of that file starts again from its beginning.
+- **If rCommander is ended during such a copy**, a hidden file such as `.big.bin.7.rcpart` can stay beside the target.
+  You can delete it.
+- **Moving to another file system** of the server copies the file first. The source goes only when the copy is complete.
+  The server must offer the extension `statvfs@openssh.com`, as OpenSSH does.
+
+To switch it off, clear *Copy directly on the SSH server* under **Settings > Transfers > Servers**.
+
 ### What the speed limit counts
 
 - It holds for SFTP, FTP and connections of a plugin, such as S3.
 - It does not hold for network drives, WSL folders, phones and cameras.
 - A copy from one server to another counts once.
+- A copy that a server makes itself does not count. Its contents do not cross your line.
 - Checking a file after the copy reads it again. Those bytes count too.
 - Packing, unpacking, checksums and virus checks count when their files are on a server.
 - Unpacking onto a server counts the unpacked files, not the archive.

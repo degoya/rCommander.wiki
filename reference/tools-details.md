@@ -187,6 +187,7 @@ counted.
 | N / P | Next / previous file |
 | F2 | Read again |
 | F7, Ctrl+F | Search |
+| Shift+F | Follow the file, on or off |
 | F3 / Shift+F3 | Next / previous match |
 | Ctrl+G | Go to a position: `0x1F`, `$1F`, `1Fh` or decimal |
 | Arrows, PgUp, PgDn, Space, Home, End | Scroll |
@@ -210,6 +211,24 @@ that off. If you open one of several selected files with Shift+F3, they stay on 
 - **Large files:** only the part you see is read, also on servers.
 - **Copying:** from a text over the limit, select a part with the mouse. In binary and hex, Ctrl+A takes only the page
   shown.
+
+### Following a file
+
+- **What is read:** only what was added, never the whole file. Lister looks every second, on servers every two seconds.
+- **Selected text** also stops the view. Press **End** to go on.
+- **The file was shortened or replaced**, as when logs are rotated: Lister shows the new file and says so.
+- **The file is gone:** the text stays. Lister waits until the file is there again.
+- **The connection is lost:** the text stays, and the status line says so. Lister never opens a connection and never asks
+  for a password. Connect again in a panel, and following goes on by itself.
+- **The server refuses the login:** following stops, and the status line gives the reason.
+- **Coloured logs:** the colours go while you follow, and stay away until you open the file again.
+- **Not possible** for pictures, previews, trees, certificates, archives and devices. An FTP server must be able to read
+  from the middle of a file.
+
+A new file goes unnoticed if its size and time are the same as before. It also does if it has the same text just before the
+old end.
+
+Switch it off with **Settings > Viewer > Display > Follow growing text files**.
 
 ### Text size
 

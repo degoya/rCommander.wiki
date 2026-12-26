@@ -89,6 +89,9 @@ More: [every key](connections-details#keys-in-the-connection-manager),
 Copy with **F5** and move with **F6**, as between local folders. You can also copy between two servers: open
 them in the two panels. SFTP and FTP mix freely.
 
+**Within one SSH server** the server copies large files itself, if it can. That is quick even on a slow line. You
+need to do nothing. More: [Copies within one server](connections-details#copies-within-one-server).
+
 Transfers run in the background. A file has a temporary name ending in `.rcpart` until it is complete. A move
 checks the size before it removes the source.
 
@@ -112,7 +115,7 @@ A large transfer can slow down everything else on your line. One speed limit for
 3. Type the limit, for example 512, and press **Enter**. Type 0 to remove it.
 
 The limit takes effect at once, also for running transfers. You also find it under **Settings > Transfers > Queue**.
-Copies on this computer are never slowed. More:
+Copies on this computer are never slowed, nor are copies a server makes itself. More:
 [What the speed limit counts](connections-details#what-the-speed-limit-counts).
 
 ## Editing files on a server

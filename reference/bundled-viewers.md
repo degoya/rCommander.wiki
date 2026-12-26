@@ -234,6 +234,8 @@ addresses, paths, keys, quoted text and stack traces have colours too.
 
 Rotated logs such as `app.log.1` are not opened, because their extension is `1`.
 
+You can [follow a log](tools-details#following-a-file) while it grows. It then shows without colours.
+
 ## Configuration files
 
 ### The config viewer

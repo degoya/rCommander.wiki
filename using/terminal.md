@@ -41,7 +41,8 @@ on the keyboard, not to a letter. For other keyboards, see [Keys on other keyboa
 
 **Every key goes to the shell**, also Tab, the F keys and Ctrl+Tab. Programs such as `vim` and `htop` get the keys
 they need. rCommander keeps only the key for the files, the key for both panels, **Ctrl+Shift+A** for the [list of
-sessions](#terminals-in-folder-tabs) and **Ctrl+Alt+V** for [pictures](#paste-a-screenshot).
+sessions](#terminals-in-folder-tabs), **Ctrl+Alt+V** for [pictures](#paste-a-screenshot) and **Ctrl+Shift+G** for the
+[search](#find-text-in-the-output).
 
 **Shift+Page Up**, **Shift+Page Down** and the mouse wheel scroll back through the output.
 
@@ -58,6 +59,30 @@ about too, because they act like keys such as Ctrl+C.
 
 **Ctrl+Shift+C** and **Ctrl+Shift+V** always copy and paste; on a Mac these are **Cmd+C** and **Cmd+V**. You can
 switch each of the other ways off, or have text copied as soon as you select it. See [Settings](#settings).
+
+### Find text in the output
+
+1. Click into the terminal and press **Ctrl+Shift+G**. On a Mac **Cmd+F** works too.
+2. Type the text. Every match is marked, and the current one has a frame.
+3. Press **Enter** for the next match, **Shift+Enter** for the one before.
+4. Press **Esc** to close the search. The keys go to the shell again.
+
+The search covers the screen and the lines above it that the terminal still keeps. It also finds text that wraps into
+the next line. It looks for exactly what you type, not for a pattern. Tick *Match case* to tell capital letters apart.
+
+New output does not stop the search. The marks stay on their text. When the terminal drops its oldest lines, their
+matches go too.
+
+You can click into the terminal and work on while the bar is open. **Esc** then goes to the program. Click into the bar
+first to close it with **Esc**, or use its **X**.
+
+- **More than 10,000 matches**: the number ends in `+`. Only the newest 10,000 are counted.
+- **Full-screen programs** such as `vim`: only what the program shows is searched.
+- **Your search text** is not stored. It is gone when the bar closes.
+
+The search is also in the menu **Commands**, as *Find in terminal...*. To give the key to your programs, turn off *Search
+in a terminal's output* under **Settings > Terminal > Shell**. You can choose another key under **Settings >
+Keyboard**. Choose one with a letter: a program would get an F key as well.
 
 ### Paste a screenshot
 
